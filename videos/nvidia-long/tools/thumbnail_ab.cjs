@@ -5,6 +5,28 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
   await pg.goto('file://' + path.resolve(__dirname, '..', 'dist', 'nvidia_long.html') + '?render=1'); await pg.waitForFunction(() => window.READY === true);
   const shot = variant => pg.evaluate(v => {
     const cv = document.getElementById('cv'), ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (v === 'D') {
+      // D: wall -> detour -> secret spot. Chips bounce off the wall around China and curve south to Johor; the AI power is used from China over a thin data line.
+      const c = { cx: 106, cy: -mercY(14), z: 26, rot: 0, tilt: 1, sx: W * 0.5, sy: H * 0.5 };
+      drawMap(ctx, c); fillKey(ctx, c, 'chn', 'rgba(230,57,70,0.30)', 1); chinaWall(ctx, c, 1, 0.3, 1.6);
+      const L = pts => pts.map(p => P(c, p[0], p[1]));
+      const glowLine = (sp, col, w, dash) => { ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); sp.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.strokeStyle = col + '55'; ctx.lineWidth = w * 3; ctx.stroke(); ctx.strokeStyle = '#141416'; ctx.lineWidth = w + 8; if (dash) ctx.setLineDash(dash); ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); ctx.restore(); };
+      // thin data line Johor -> Shanghai (the remote login)
+      glowLine(L([[103.9, 1.6], [110, 12], [116, 22], [121.4, 31.2]]), '#25E3FF', 6, [6, 16]);
+      // the chips: in from the Pacific, bounce off the wall, curve south to Johor
+      const inc = L([[152, 21], [132, 21.6], [117.6, 22.9]]), det = L([[117.6, 22.9], [116, 17], [111.5, 10], [107, 4.5], [103.9, 1.6]]);
+      glowLine(inc, '#FFD43B', 16); glowLine(det, '#FFD43B', 16);
+      const [bx, by] = inc[inc.length - 1]; ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.shadowColor = '#FFD43B'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.arc(bx, by, 22, 0, 7); ctx.fill(); ctx.restore();
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; ctx.save(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(bx + 34 * Math.cos(a), by + 34 * Math.sin(a)); ctx.lineTo(bx + 56 * Math.cos(a), by + 56 * Math.sin(a)); ctx.stroke(); ctx.restore(); }
+      const [jx, jy] = det[det.length - 1]; sarrow(ctx, det[det.length - 2][0], det[det.length - 2][1], jx + 30, jy - 26, 1, '#FFD43B', 16);
+      ctx.save(); ctx.strokeStyle = '#FFD43B'; ctx.lineWidth = 12; ctx.shadowColor = '#FFD43B'; ctx.shadowBlur = 40; ctx.beginPath(); ctx.arc(jx, jy, 60, 0, 7); ctx.stroke(); ctx.restore();
+      chipIcon(ctx, ...det[2], 1.7, 1);
+      styledText(ctx, 'THE LOOPHOLE', 560, 130, 170, { fill: '#FFD43B', stroke: '#3A2A08', shadow: 14, rot: -3, maxW: 1000 });
+      person(ctx, 'us_officer', 300, 1070, 470, {});
+      stamp(ctx, 'BANNED', 1560, 470, 10, 0, { size: 90, rot: -8 });
+      const o = document.createElement('canvas'); o.width = 1280; o.height = 720; const gg = o.getContext('2d'); gg.imageSmoothingQuality = 'high'; gg.drawImage(cv, 0, 0, 1280, 720); return o.toDataURL('image/jpeg', 0.92);
+    }
     const bright = () => { ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = '#FFF6D0'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
     const c = { cx: 108, cy: -mercY(14), z: 32, rot: 0, tilt: 1, sx: W * 0.33, sy: H * 0.45 };
     drawMap(ctx, c); bright(); fillKey(ctx, c, 'chn', 'rgba(255,60,60,0.35)', 1); chinaWall(ctx, c, 1, 0.3, 1.5);
@@ -31,6 +53,6 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
     }
     const o = document.createElement('canvas'); o.width = 1280; o.height = 720; const gg = o.getContext('2d'); gg.imageSmoothingQuality = 'high'; gg.drawImage(cv, 0, 0, 1280, 720); return o.toDataURL('image/jpeg', 0.92);
   }, variant);
-  for (const [v, out] of [['A', process.argv[2]], ['B', process.argv[3]], ['C', process.argv[4]]].filter(x => x[1])) { const d = await shot(v); fs.writeFileSync(out, Buffer.from(d.split(',')[1], 'base64')); }
+  for (const [v, out] of [['A', process.argv[2]], ['B', process.argv[3]], ['C', process.argv[4]], ['D', process.argv[5]]].filter(x => x[1])) { const d = await shot(v); fs.writeFileSync(out, Buffer.from(d.split(',')[1], 'base64')); }
   await b.close();
 })();
