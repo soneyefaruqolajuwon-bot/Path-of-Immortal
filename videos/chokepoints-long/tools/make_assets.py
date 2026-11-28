@@ -49,6 +49,18 @@ def main():
     # thumbnail: a panicked ship captain pinching a shipping lane (two finger dots drawn on top of the lane in the canvas)
     p, _ = PR.chibi(dict(coat="#1F3B73", pants="#2B2B33", rarm=-50, larm=125, face="panic", stressed=True, sweat=True))
     open(os.path.join(OUT, "captain_pinch.svg"), "w").write(GM.svg(300, 520, f'<g transform="translate(0,80)">{"".join(p)}{CAP}</g>'))
+    # thumbnail D: a shocked driver at a gas pump; the hand is drawn on top of the nozzle (house rule)
+    ra = -20; rx, ry = hand("rarm", ra)
+    pump = (f'<path d="M{rx + 4:.0f},{ry + 26:.0f} Q{rx + 20:.0f},{FEET - 10} 352,330" fill="none" stroke="#1A1A1E" stroke-width="10" stroke-linecap="round"/>'
+            f'<rect x="330" y="150" width="120" height="270" rx="12" fill="#C8102E" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="345" y="168" width="90" height="74" rx="6" fill="#F4F1EA" stroke="{INK}" stroke-width="5"/>'
+            f'<text x="390" y="218" text-anchor="middle" font-family="Montserrat, Arial" font-weight="800" font-size="34" fill="#C8102E">$$$</text>'
+            f'<rect x="345" y="262" width="90" height="34" rx="4" fill="#1A1A1E"/><rect x="320" y="410" width="140" height="18" rx="4" fill="#5A5A60" stroke="{INK}" stroke-width="4"/>')
+    nozzle = (f'<rect x="{rx - 20:.0f}" y="{ry - 6:.0f}" width="40" height="36" rx="8" fill="#2B2B33" stroke="{INK}" stroke-width="5"/>'
+              f'<path d="M{rx - 16:.0f},{ry - 2:.0f} L{rx - 46:.0f},{ry - 16:.0f}" stroke="#9AA0A6" stroke-width="12" stroke-linecap="round"/>'
+              f'<path d="M{rx - 16:.0f},{ry - 2:.0f} L{rx - 46:.0f},{ry - 16:.0f}" stroke="{INK}" stroke-width="3" fill="none"/>')
+    p, _ = PR.chibi(dict(coat="#2E7D32", pants="#2B2B33", rarm=ra, larm=-150, face="panic", stressed=True, sweat=True))
+    open(os.path.join(OUT, "driver_pump.svg"), "w").write(GM.svg(470, 520, f'<g transform="translate(0,80)">{pump}{"".join(p)}{nozzle}{handdot(rx, ry + 12)}</g>'))
     print(sorted(os.listdir(OUT)))
 
 

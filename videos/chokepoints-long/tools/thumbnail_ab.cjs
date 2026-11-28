@@ -19,6 +19,37 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
       for (const [n, , lo, la] of CP) { const [x, y] = P(c, lo, la); badge(x + off[n][0], y + off[n][1], n, 96); }
       styledText(ctx, '6 TINY GAPS', 960, 140, 190, { fill: '#FFD43B', stroke: '#3A2A08', shadow: 14, rot: -2, maxW: 1700 });
       styledText(ctx, 'CONTROL THE WORLD?', 960, 980, 110, { fill: '#FFFFFF', stroke: '#141416', shadow: 12, rot: -1, maxW: 1700 });
+    } else if (v === 'D') {
+      // D: the story without the title: ships jammed in one tiny gap (left) -> a shocked driver at a $$$ gas pump (right)
+      const c = { cx: 58.6, cy: -mercY(26.0), z: 105, rot: 0, tilt: 1, sx: W * 0.5, sy: H * 0.55 };
+      drawMap(ctx, c);
+      ctx.save(); ctx.fillStyle = 'rgba(8,20,28,0.18)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+      const [gx, gy] = P(c, 56.3, 26.55);
+      // red jam glow at the throat
+      { const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 230); g.addColorStop(0, 'rgba(230,57,70,0.55)'); g.addColorStop(1, 'rgba(230,57,70,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, 230, 0, 7); ctx.fill(); }
+      // the queue: big ships piled up behind the gap, two abreast, slightly skewed
+      const lane = [[50.3, 26.9], [52.2, 26.2], [54.0, 25.9], [55.4, 26.1], [56.2, 26.45]].map(p => P(c, ...p));
+      const r = (i => () => { i = (i * 9301 + 49297) % 233280; return i / 233280; })(7);
+      for (let i = 0; i < 18; i++) { const u = 1 - i / 17, seg = Math.min(3, Math.floor(u * 4)), f = u * 4 - seg, a = lane[seg], b = lane[seg + 1];
+        const x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f + (i % 2 ? 22 : -22), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + (r() - 0.5) * 0.35;
+        if (i % 3 === 1) tanker(ctx, x, y, 140, ang); else topShip(ctx, x, y, 140, ang, { seed: i }); }
+      // ruler across the gap
+      const [r1x, r1y] = P(c, 56.42, 26.36), [r2x, r2y] = P(c, 56.42, 26.95);
+      ctx.save(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.moveTo(r1x, r1y); ctx.lineTo(r2x, r2y); ctx.moveTo(r1x - 24, r1y); ctx.lineTo(r1x + 24, r1y); ctx.moveTo(r2x - 24, r2y); ctx.lineTo(r2x + 24, r2y); ctx.stroke(); ctx.restore();
+      chip(ctx, '21 MILES', r1x + 150, (r1y + r2y) / 2, 1, { size: 44 });
+      // the consequence
+      person(ctx, 'driver_pump', 1560, 905, 620, {});
+      { const ax = 1765, ay = 455 + 0; ctx.save(); ctx.fillStyle = '#E63946'; ctx.strokeStyle = '#141416'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(ax, ay - 90); ctx.lineTo(ax + 70, ay - 10); ctx.lineTo(ax + 30, ay - 10); ctx.lineTo(ax + 30, ay + 60); ctx.lineTo(ax - 30, ay + 60); ctx.lineTo(ax - 30, ay - 10); ctx.lineTo(ax - 70, ay - 10); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); }
+      // text
+      styledText(ctx, 'ONE TINY GAP', 560, 125, 150, { fill: '#FFFFFF', stroke: '#141416', shadow: 12, rot: -3, maxW: 1000 });
+      { ctx.save(); ctx.strokeStyle = '#FFD43B'; ctx.fillStyle = '#FFD43B'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10;
+        const ex = gx + 40, ey = gy - 40; ctx.beginPath(); ctx.moveTo(860, 360); ctx.quadraticCurveTo(820, ey - 60, ex + 30, ey - 20); ctx.stroke();
+        const an = Math.atan2(ey - 20 - (ey - 60), ex + 30 - 820); ctx.translate(ex + 30, ey - 20); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-34, -24); ctx.lineTo(-34, 24); ctx.closePath(); ctx.fill(); ctx.restore(); }
+      styledText(ctx, '1/5 OF ALL OIL', 1080, 290, 120, { fill: '#FFD43B', stroke: '#3A2A08', shadow: 14, rot: -4, maxW: 900 });
+      { const x = 330, y = 975; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.05); setFont(ctx, 'Montserrat', 54); const w = ctx.measureText('AND THERE ARE 6').width + 70;
+        ctx.fillStyle = '#E63946'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-w / 2, -44, w, 88, 18); ctx.fill(); ctx.stroke(); ctx.restore();
+        styledText(ctx, 'AND THERE ARE 6', x, y + 2, 54, { fill: '#FFFFFF', shadow: 0, rot: -3 }); }
     } else if (v === 'C') {
       // C: one panicked captain (bottom-left) pinching the gold lane at Panama; six red target rings; "6 TINY GAPS" top-left. Bottom-right kept clear.
       const c = { cx: -18, cy: -mercY(16), z: 7.4, rot: 0, tilt: 1, sx: W * 0.5, sy: H * 0.56 };
@@ -65,6 +96,6 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
     }
     const o = document.createElement('canvas'); o.width = 1280; o.height = 720; const gg = o.getContext('2d'); gg.imageSmoothingQuality = 'high'; gg.drawImage(cv, 0, 0, 1280, 720); return o.toDataURL('image/jpeg', 0.92);
   }, v);
-  for (const [v, out] of [['A', process.argv[2]], ['B', process.argv[3]], ['C', process.argv[4]]].filter(a => a[1])) fs.writeFileSync(out, Buffer.from((await shot(v)).split(',')[1], 'base64'));
+  for (const [v, out] of [['A', process.argv[2]], ['B', process.argv[3]], ['C', process.argv[4]], ['D', process.argv[5]]].filter(a => a[1])) fs.writeFileSync(out, Buffer.from((await shot(v)).split(',')[1], 'base64'));
   await b.close();
 })();
