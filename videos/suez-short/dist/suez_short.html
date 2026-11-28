@@ -463,10 +463,9 @@ function scene(ctx, t) {
     const k = clamp((t - 62.3) / 0.3) * (1 - clamp((t - 63.9) / 0.3)); ctx.save(); ctx.globalAlpha = 0.74 * k; ctx.fillStyle = '#071318'; ctx.fillRect(0, 0, W, H); ctx.restore();
     ctx.save(); ctx.globalAlpha = clamp(k * 1.4); title(ctx, 'ONE SHIP.\nONE WORLD.', 520, pop(t - 62.35), 130); ctx.restore();
     // YouTube only: point at the related-video link (the long-form). Never in the voice; TikTok has no link, so no cue there.
-    if (window.TIKTOK) { const kc = pop(t - 62.55) * (1 - clamp((t - 63.85) / 0.25));   // TikTok: part 2 lives on the profile (avatar sits top of the right-hand column)
-      chip(ctx, 'PART 2: ALL 6 CHOKEPOINTS', W / 2 - 40, 1200, kc, { size: 46 }); chip(ctx, 'ON MY PAGE', W / 2 - 40, 1290, kc, { size: 46 });
-      if (kc > 0) { const bx = 945 + Math.abs(Math.sin(t * 7)) * 26, by = 1245; ctx.save(); ctx.globalAlpha = clamp(kc); ctx.translate(bx, by); ctx.rotate(-0.35); ctx.fillStyle = C.yellow; ctx.strokeStyle = C.goldDark; ctx.lineWidth = 8;
-        ctx.beginPath(); ctx.moveTo(-50, -26); ctx.lineTo(0, -26); ctx.lineTo(0, -60); ctx.lineTo(66, 0); ctx.lineTo(0, 60); ctx.lineTo(0, 26); ctx.lineTo(-50, 26); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); } }
+    if (window.TIKTOK) { const kc = pop(t - 62.55) * (1 - clamp((t - 63.85) / 0.25));   // TikTok: no link possible, so name the place to search
+      chip(ctx, 'FULL VIDEO ON YOUTUBE', W / 2, 1200, kc, { size: 50 });
+      styledText(ctx, 'SEARCH: MAPHELD', W / 2, 1310, 64, { k: kc * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
     if (!window.TIKTOK) { const kc = pop(t - 62.55) * (1 - clamp((t - 63.85) / 0.25));
       chip(ctx, 'ALL 6 CHOKEPOINTS: FULL VIDEO', W / 2, 1200, kc, { size: 46 });
       if (kc > 0) { const by = 1330 + Math.abs(Math.sin(t * 7)) * 30; ctx.save(); ctx.globalAlpha = clamp(kc); ctx.fillStyle = C.yellow; ctx.strokeStyle = C.goldDark; ctx.lineWidth = 8;
