@@ -33,17 +33,14 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
         ctx.lineWidth = 6; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.beginPath(); ctx.moveTo(x + dx * 34, y + dy * 34); ctx.lineTo(x + dx * 60, y + dy * 60); ctx.stroke(); } ctx.restore(); }
       // captain: hand lands exactly on Panama
       const S = 440 * 0.95, ra = -50 * Math.PI / 180, hx = 150 + S * 0.13 + S * 0.22 * Math.cos(ra), hy = 420 - S * 0.36 + S * 0.22 * Math.sin(ra) + 80;
-      const w = 520, sc = w / 300, [px, py] = P(c, -79.7, 9.1), x = px - (hx - 150) * sc, top = py - hy * sc;
+      const w = 520, sc = w / 300, [px, py] = P(c, -89, 6.92), x = px - (hx - 150) * sc, top = py - hy * sc;
       person(ctx, 'captain_pinch', x, top + 0.96 * 520 * sc, w, {});
       // pinch: thumb above and finger below the lane, drawn on top (hands stay visible)
       for (const dy of [-22, 22]) { ctx.save(); ctx.fillStyle = '#F2C9A0'; ctx.strokeStyle = '#141416'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(px + 4, py + dy * 0.85, 21, 15, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
-      // squeeze marks
-      ctx.save(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (const a of [-0.5, 0, 0.5]) { ctx.beginPath(); ctx.moveTo(px + 70 * Math.cos(a), py - 70 * Math.sin(a) - 10); ctx.lineTo(px + 100 * Math.cos(a), py - 100 * Math.sin(a) - 14); ctx.stroke(); } ctx.restore();
       ctx.save(); ctx.textAlign = 'left'; ctx.restore();
       const offC = { 6: [-95, -60], 5: [80, -95], 4: [-10, 100], 3: [-105, 20], 2: [-70, -100], 1: [90, -70] };
       for (const [n, , lo, la] of CP) { const [bx, by] = P(c, lo, la); badge(bx + offC[n][0], by + offC[n][1], n, 84); }
-      styledText(ctx, '6 TINY GAPS', 560, 150, 180, { fill: '#FFD43B', stroke: '#3A2A08', shadow: 14, rot: -3, maxW: 1050 });
-      styledText(ctx, 'CONTROL THE WORLD?', 560, 290, 92, { fill: '#FFFFFF', stroke: '#141416', shadow: 12, rot: -3, maxW: 1000 });
+      styledText(ctx, '6 TINY GAPS', 680, 165, 230, { fill: '#FFD43B', stroke: '#3A2A08', shadow: 14, rot: -3, maxW: 1200 });
     } else {
       // Hormuz close-up: a queue of ships and a CLOSED barrier across the gap
       const c = { cx: 56.6, cy: -mercY(26.2), z: 150, rot: 0, tilt: 1, sx: W * 0.5, sy: H * 0.55 };
