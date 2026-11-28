@@ -441,6 +441,11 @@ function scene(ctx, t) {
   if (t > 62.2) {
     const k = clamp((t - 62.3) / 0.3) * (1 - clamp((t - 63.9) / 0.3)); ctx.save(); ctx.globalAlpha = 0.74 * k; ctx.fillStyle = '#071318'; ctx.fillRect(0, 0, W, H); ctx.restore();
     ctx.save(); ctx.globalAlpha = clamp(k * 1.4); title(ctx, 'ONE SHIP.\nONE WORLD.', 520, pop(t - 62.35), 130); ctx.restore();
+    // YouTube only: point at the related-video link (the long-form). Never in the voice; TikTok has no link, so no cue there.
+    if (!window.TIKTOK) { const kc = pop(t - 62.55) * (1 - clamp((t - 63.85) / 0.25));
+      chip(ctx, 'ALL 6 CHOKEPOINTS: FULL VIDEO', W / 2, 1200, kc, { size: 46 });
+      if (kc > 0) { const by = 1330 + Math.abs(Math.sin(t * 7)) * 30; ctx.save(); ctx.globalAlpha = clamp(kc); ctx.fillStyle = C.yellow; ctx.strokeStyle = C.goldDark; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 34, by - 50); ctx.lineTo(W / 2 + 34, by - 50); ctx.lineTo(W / 2 + 34, by); ctx.lineTo(W / 2 + 70, by); ctx.lineTo(W / 2, by + 70); ctx.lineTo(W / 2 - 70, by); ctx.lineTo(W / 2 - 34, by); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); } }
   }
 }
 const QUESTION = 'WHICH CHOKEPOINT WOULD\nHURT THE WORLD MOST? 👇';
