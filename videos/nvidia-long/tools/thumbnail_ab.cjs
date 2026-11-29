@@ -22,6 +22,7 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
       const [jx, jy] = det[det.length - 1]; sarrow(ctx, det[det.length - 2][0], det[det.length - 2][1], jx + 30, jy - 26, 1, '#FFD43B', 16);
       ctx.save(); ctx.strokeStyle = '#FFD43B'; ctx.lineWidth = 12; ctx.shadowColor = '#FFD43B'; ctx.shadowBlur = 40; ctx.beginPath(); ctx.arc(jx, jy, 60, 0, 7); ctx.stroke(); ctx.restore();
       chipIcon(ctx, ...det[2], 1.7, 1);
+      styledText(ctx, 'CHINA', 960, 245, 110, { fill: '#FFFFFF', stroke: '#7A0F17', shadow: 10, rot: -3 });
       styledText(ctx, 'THE LOOPHOLE', 560, 130, 170, { fill: '#FFD43B', stroke: '#3A2A08', shadow: 14, rot: -3, maxW: 1000 });
       person(ctx, 'us_officer', 300, 1070, 470, {});
       stamp(ctx, 'BANNED', 1560, 470, 10, 0, { size: 90, rot: -8 });
