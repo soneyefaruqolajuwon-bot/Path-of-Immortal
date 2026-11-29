@@ -12,16 +12,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VO = os.path.join(HERE, "..", "vo")
 RAW = os.path.join(VO, "raw")
 LINES = [
-    "Most people look at a glowing map of Earth at night and assume humans have spread out to fill almost the entire planet",
+    "Look at a map of Earth at night and it feels like humans have spread out to fill almost the entire planet",
     "In reality roughly ninety five percent of all eight billion humans are crammed onto about ten percent of Earth's land",
-    "It is not because we ran out of room to build roads or cities",
-    "Here is how empty Earth really is All eight billion of us could squeeze standing up into the city of Los Angeles packed tighter than the front row at a concert and the rest of the planet would be completely empty",
-    "Back in nineteen thirty five a Chinese geographer named Hu Huanyong drew one single diagonal line across a map of China to see where people lived What he found was striking",
-    "Almost the entire population was stacked onto the flat wet east side while the towering mountains and dry plateaus to the west acted like an invisible brick wall",
-    "Nearly a century later about ninety four percent of China's one point four billion people still live on the eastern side of his line leaving more than half the country almost empty",
-    "And China isn't even the strangest case Canada is bigger than the entire United States yet about two out of three Canadians live within sixty miles of the American border",
+    "Here's how empty the rest really is All eight billion of us could squeeze standing up into the city of Los Angeles packed tighter than the front row at a concert and leave the whole planet empty",
+    "And it's not because we ran out of room It's because most of Earth is blocked by invisible walls",
+    "Back in nineteen thirty five a Chinese geographer named Hu Huanyong found one of them He drew a single diagonal line across a map of China to see where people lived and the result was striking",
+    "Almost everyone was packed onto the flat wet east while towering mountains and dry deserts walled off the west",
+    "Nearly a century later that wall still holds About ninety four percent of China's one point four billion people live east of his line leaving more than half the country almost empty",
+    "And China's wall is made of rock and sand Canada's is made of ice It's bigger than the entire United States yet about two out of three Canadians live within sixty miles of the American border",
 ]
-EXTRA = {"earths": "ER TH S", "huanyong": "HH W AA N Y AO NG", "hu": "HH UW", "chinas": "CH AY N AH Z", "isnt": "IH Z AH N T", "canadians": "K AH N EY D IY AH N Z", "plateaus": "P L AE T OW Z"}
+EXTRA = {"earths": "ER TH S", "huanyong": "HH W AA N Y AO NG", "hu": "HH UW", "chinas": "CH AY N AH Z", "isnt": "IH Z AH N T", "canadians": "K AH N EY D IY AH N Z", "plateaus": "P L AE T OW Z", "heres": "HH IH R Z", "canadas": "K AE N AH D AH Z", "its": "IH T S"}
 
 
 def main():
