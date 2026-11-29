@@ -347,7 +347,7 @@ function scene(ctx, t) {
     kinetic(ctx, '2 OUT OF 3 CANADIANS', 300, win(t, 56.86, 60.9), 78);
     chip(ctx, 'WITHIN ~60 MILES OF THE US BORDER', 540, 420, win(t, 59.10, 60.9), { size: 34 });
     person(ctx, 'canada', 200, 1560, 300, { k: win(t, 53.5, 56.7) });
-    if (t > 60.95) { const kc = clamp((t - 61.01) / 0.3); dim(ctx, 0.74 * kc); title(ctx, '95% OF US\nON 10% OF THE LAND', 520, pop(t - 61.06), 100); person(ctx, 'hu_point', 540, 1560, 340, { k: pop(t - 61.31) }); }
+    if (t > 60.95) { const kc = clamp((t - 61.01) / 0.3); dim(ctx, 0.74 * kc); title(ctx, '95% OF US\nON 10% OF THE LAND', 520, pop(t - 61.06), 100); if (window.TIKTOK) { const kc2 = pop(t - 61.2); chip(ctx, 'FULL VIDEO ON YOUTUBE', W / 2, 1180, kc2, { size: 50 }); styledText(ctx, 'SEARCH: MAPHELD', W / 2, 1290, 64, { k: kc2 * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); } else person(ctx, 'hu_point', 540, 1560, 340, { k: pop(t - 61.31) }); }
   }
   flash(ctx, clamp((t - 3.89) / 0.35)); flash(ctx, clamp((t - 36.16) / 0.35));
 }
