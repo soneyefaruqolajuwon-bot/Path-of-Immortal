@@ -1,6 +1,6 @@
 /* Why 95% of humans live on 10% of the land — Mapheld 9:16 short. */
 'use strict';
-const W = 1080, H = 1920, DURATION = 61.29;
+const W = 1080, H = 1920, DURATION = 62.75;
 const C = {
   ocean: '#1E4D5C', land: '#8A855C', landDim: '#6E6B50', coast: '#2C3531', halo: '#2C6A78', ink: '#141416',
   gold: '#F4D03F', goldDark: '#3A2A08', yellow: '#FFD43B', cyan: '#25E3FF', white: '#FFFFFF', red: '#E63946',
@@ -248,7 +248,8 @@ function scene(ctx, t) {
       // 22.2–29.1: not out of room — invisible walls — the first one, seen with a pencil
       chip(ctx, 'RAN OUT OF ROOM?', 540, 330, win(t, 22.4, 23.95), { size: 48 }); redX(ctx, 540, 330, 130, clamp((t - 23.2) / 0.35) * popOut(23.95 - t));
       if (t > 24.5) { kinetic(ctx, 'INVISIBLE WALLS', 300, win(t, 25.12, 29.0), 96); for (const [lo, la, i] of [[15, 23, 0], [45, 23, 1], [88, 33, 2], [100, 62, 3]]) { const q = orth(lo, la, l0, p0); if (q[2] > 0.1) brickWall(ctx, q[0], q[1], 90, 60, pop(t - 24.65 - i * 0.15) * popOut(29.0 - t)); } }
-      chip(ctx, '✏️ THE FIRST ONE: DRAWN WITH A PENCIL', 540, 1420, win(t, 26.33, 29.0), { size: 36 });
+      chip(ctx, '✏️ ONE WAS DRAWN WITH A PENCIL', 540, 1420, win(t, 26.36, 28.4), { size: 36 });
+      if (t > 26.9 && t < 28.45) { const u = clamp((t - 26.97) / 1.3), ax = 600, ay = 980, bx = 860, by = 700; ctx.save(); ctx.strokeStyle = '#E8E2C8'; ctx.lineWidth = 7; ctx.setLineDash([4, 8]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lerp(ax, bx, u), lerp(ay, by, u)); ctx.stroke(); ctx.restore(); styledText(ctx, '✏️', lerp(ax, bx, u) + 30, lerp(ay, by, u) - 30, 80, { shadow: 0 }); }
     }
   }
   // ===== 13.0–22.3: everyone fits in Los Angeles
@@ -309,41 +310,70 @@ function scene(ctx, t) {
     if (!NAP) NAP = { can: naPath('can'), usa: naPath('usa'), strip: naPath('strip') };
     const k = clamp((t - 50.87) / 0.3);
     ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = C.ocean; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.createPattern(NOISE, 'repeat'); ctx.fillRect(0, 0, W, H);
-    const ice = clamp((t - 54.51) / 0.6);
+    const ice = clamp((t - 53.46) / 0.6);
     ctx.fillStyle = '#8A855C'; ctx.fill(NAP.usa); ctx.fillStyle = mixCol('#8A855C', '#DCEFF5', ice); ctx.fill(NAP.can, 'evenodd');
     ctx.strokeStyle = C.coast; ctx.lineWidth = 2.5; ctx.stroke(NAP.usa); ctx.stroke(NAP.can);
-    const sk = clamp((t - 56.9) / 0.5); if (sk > 0) { ctx.fillStyle = `rgba(255,201,77,${0.9 * sk})`; ctx.fill(NAP.strip, 'evenodd'); ctx.strokeStyle = `rgba(255,236,170,${sk})`; ctx.lineWidth = 3; ctx.stroke(NAP.strip); }
+    const sk = clamp((t - 59.10) / 0.5); if (sk > 0) { ctx.fillStyle = `rgba(255,201,77,${0.9 * sk})`; ctx.fill(NAP.strip, 'evenodd'); ctx.strokeStyle = `rgba(255,236,170,${sk})`; ctx.lineWidth = 3; ctx.stroke(NAP.strip); }
     ctx.restore();
     const M = camMatrix(NA), pt = (lo, la) => { const q = M.transformPoint(new DOMPoint(lo, -mercY(la))); return [q.x, q.y]; };
     // the four walls: one done (rock & sand), one next (ice), two still hidden
-    if (t < 54.6) { const kk = win(t, 51.0, 54.4); kinetic(ctx, 'WALL 1 OF 4', 300, kk, 96);
+    if (t < 53.5) { const kk = win(t, 51.0, 53.3); kinetic(ctx, 'WALL 1 OF 4', 300, kk, 96);
       [['ROCK & SAND', C.gold], ['?', '#5A6A70'], ['?', '#5A6A70'], ['?', '#5A6A70']].forEach(([txt, col], i) => { const x = 180 + i * 240; brickWall(ctx, x, 560, 150, 96, pop(t - 51.44 - i * 0.12) * popOut(54.4 - t), col); chip(ctx, txt, x, 600, pop(t - 51.6 - i * 0.12) * popOut(54.4 - t), { size: 26 }); }); }
-    kinetic(ctx, 'THE ICE WALL', 300, win(t, 54.51, 56.8), 96, -3, '#BFE6F5');
-    goldLabel(ctx, 'CANADA', ...pt(-100, 61), 64, win(t, 54.6, 61.2)); goldLabel(ctx, 'UNITED STATES', ...pt(-99, 39.5), 46, win(t, 55.2, 61.2));
-    kinetic(ctx, '2 OUT OF 3 CANADIANS', 300, win(t, 55.52, 58.8), 78);
-    chip(ctx, 'WITHIN ~60 MILES OF THE US BORDER', 540, 420, win(t, 56.9, 58.8), { size: 34 });
-    person(ctx, 'canada', 200, 1560, 300, { k: win(t, 53.9, 55.4) });
-    if (t > 58.8) { const kc = clamp((t - 58.85) / 0.3); dim(ctx, 0.74 * kc); title(ctx, '95% OF US\nON 10% OF THE LAND', 520, pop(t - 58.9), 100); person(ctx, 'hu_point', 540, 1560, 340, { k: pop(t - 59.15) }); }
+    kinetic(ctx, 'THE ICE WALL', 300, win(t, 53.46, 54.85), 96, -3, '#BFE6F5');
+    if (t > 54.9 && t < 56.9) { const kg = win(t, 54.94, 56.75), [dx0, dy] = pt(-139.43, 64.06), dx = Math.max(150, dx0); ring(ctx, dx, dy, 50, t, C.gold); for (let i = 0; i < 6; i++) { const a = i * 1.05 + t * 0.6; styledText(ctx, '🪙', dx + Math.cos(a) * 70, dy + Math.sin(a) * 50 - 20, 44, { k: kg * pop(t - 54.94 - i * 0.08), shadow: 0 }); }
+      chip(ctx, 'THE KLONDIKE, 1896', dx + 60, dy + 100, kg, { size: 30 }); kinetic(ctx, 'THE BIGGEST GOLD RUSH IN HISTORY', 300, kg, 62); }
+    goldLabel(ctx, 'CANADA', ...pt(-100, 61), 64, win(t, 53.5, 63.4)); goldLabel(ctx, 'UNITED STATES', ...pt(-99, 39.5), 46, win(t, 54.0, 63.4));
+    kinetic(ctx, '2 OUT OF 3 CANADIANS', 300, win(t, 56.86, 60.9), 78);
+    chip(ctx, 'WITHIN ~60 MILES OF THE US BORDER', 540, 420, win(t, 59.10, 60.9), { size: 34 });
+    person(ctx, 'canada', 200, 1560, 300, { k: win(t, 53.5, 56.7) });
+    if (t > 60.95) { const kc = clamp((t - 61.01) / 0.3); dim(ctx, 0.74 * kc); title(ctx, '95% OF US\nON 10% OF THE LAND', 520, pop(t - 61.06), 100); person(ctx, 'hu_point', 540, 1560, 340, { k: pop(t - 61.31) }); }
   }
   flash(ctx, clamp((t - 3.89) / 0.35)); flash(ctx, clamp((t - 36.16) / 0.35));
 }
 function mixCol(a, b, u) { const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(u)).toString(16).padStart(2, '0')).join(''); }
 const QUESTION = 'WOULD YOU LIVE ON THE\nEMPTY SIDE OF EARTH? 👇';
 const CAPTIONS = [
-  [0.0, 1.2, 'Earth at night…'], [1.2, 3.7, 'feels like we spread out everywhere'],
-  [3.85, 5.5, 'But roughly 95%'], [5.5, 6.95, 'of all 8 billion of us'], [6.95, 8.7, 'live on ~10% of the land'], [8.7, 10.2, 'Pause: find where you live'], [10.2, 12.8, "you're almost certainly in the glow"],
-  [13.0, 14.6, 'How empty is the rest?'], [14.6, 16.4, 'All 8 billion of us'], [16.4, 18.6, 'could squeeze into LA'], [18.6, 20.3, 'tighter than a concert front row'], [20.3, 22.1, 'and leave the planet empty'],
-  [22.3, 23.95, 'Not out of room…'], [23.95, 25.55, 'most of Earth is walled off'], [25.55, 26.3, 'invisible walls'], [26.3, 28.9, 'the first one: drawn with a pencil'],
-  [29.15, 30.35, 'In 1935…'], [30.35, 32.2, 'geographer Hu Huanyong'], [32.2, 33.7, "mapped where people lived"], [33.7, 36.1, 'and drew one diagonal line'], [36.1, 38.9, 'east: flat, wet plains, rivers'], [38.9, 41.6, 'west: mountains and deserts'],
-  [41.8, 43.3, 'The result was shocking'], [43.3, 44.3, '…and still is'], [44.3, 46.3, 'today about 94%'], [46.3, 48.0, "of China's 1.4 billion"], [48.0, 49.1, 'live east of his line'], [49.1, 50.75, 'on less than half the land'],
-  [50.95, 53.6, 'just ONE of four invisible walls'], [53.6, 55.0, 'another is made of ice'], [55.0, 56.7, 'it keeps 2 out of 3 Canadians'], [56.7, 58.8, 'within 60 miles of the US border'],
+  [0.0, 1.2, 'Earth at night…'],
+  [1.2, 3.7, 'feels like we spread out everywhere'],
+  [3.85, 5.5, 'But roughly 95%'],
+  [5.5, 6.95, 'of all 8 billion of us'],
+  [6.95, 8.7, 'live on ~10% of the land'],
+  [8.7, 10.2, 'Pause: find where you live'],
+  [10.2, 12.8, "you're almost certainly in the glow"],
+  [13.0, 14.6, 'How empty is the rest?'],
+  [14.6, 16.4, 'All 8 billion of us'],
+  [16.4, 18.6, 'could squeeze into LA'],
+  [18.6, 20.3, 'tighter than a concert front row'],
+  [20.3, 22.1, 'and leave the planet empty'],
+  [22.3, 24.05, 'Not out of room…'],
+  [24.05, 25.65, 'most of Earth is walled off'],
+  [25.65, 26.3, 'invisible walls'],
+  [26.3, 28.3, 'one was drawn with a pencil'],
+  [28.45, 29.65, 'In 1935…'],
+  [29.65, 31.5, 'geographer Hu Huanyong'],
+  [31.5, 33.0, "mapped where people lived"],
+  [33.0, 35.4, 'and drew one diagonal line'],
+  [35.4, 38.2, 'east: flat, wet plains, rivers'],
+  [38.2, 40.9, 'west: mountains and deserts'],
+  [41.1, 42.6, 'The result was shocking'],
+  [42.6, 43.6, '…and still is'],
+  [43.6, 45.6, 'today about 94%'],
+  [45.6, 47.3, "of China's 1.4 billion"],
+  [47.3, 48.4, 'live east of his line'],
+  [48.4, 50.05, 'on less than half the land'],
+  [50.2, 52.6, 'just ONE of four walls'],
+  [52.6, 54.1, 'another is made of ice'],
+  [54.1, 56.0, 'it broke the biggest gold rush'],
+  [56.0, 58.3, 'it keeps 2 out of 3 Canadians'],
+  [58.3, 60.3, 'within 60 miles of the US border'],
 ];
 function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0 === 0 ? (t < t1 ? 1 : 0) * popOut(t1 - t, 0.18) : win(t, t0, t1, .22, .16); if (k > 0) styledText(ctx, txt, W / 2, CAPTION.y + 80, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 1000 }); } }
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  scene(ctx, t); vignette(ctx); if (t < 58.85) drawText(ctx, t);
-  if (t > 55.5) { const y = t < 58.85 ? 1430 : lerp(1430, 870, easeIO((t - 58.85) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 55.5), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
+  const ts = t < 28.41 ? t : t + (t < 50.16 ? 0.70 : 0.71);   // v4 voice: new lines 4 and 7; scenes keep their old clock
+  scene(ctx, ts); vignette(ctx); if (t < 60.3) drawText(ctx, t);
+  if (t > 57.0) { const y = t < 60.3 ? 1430 : lerp(1430, 870, easeIO((t - 60.3) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 57.0), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;
