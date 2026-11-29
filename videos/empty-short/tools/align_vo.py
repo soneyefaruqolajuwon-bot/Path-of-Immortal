@@ -12,16 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VO = os.path.join(HERE, "..", "vo")
 RAW = os.path.join(VO, "raw")
 LINES = [
-    "Look at a map of Earth at night and it feels like humans have spread out to fill almost the entire planet",
-    "In reality roughly ninety five percent of all eight billion humans are crammed onto about ten percent of Earth's land",
-    "Here's how empty the rest really is All eight billion of us could squeeze standing up into the city of Los Angeles packed tighter than the front row at a concert and leave the whole planet empty",
-    "And it's not because we ran out of room It's because most of Earth is blocked by invisible walls",
-    "Back in nineteen thirty five a Chinese geographer named Hu Huanyong found one of them He drew a single diagonal line across a map of China to see where people lived and the result was striking",
-    "Almost everyone was packed onto the flat wet east while towering mountains and dry deserts walled off the west",
-    "Nearly a century later that wall still holds About ninety four percent of China's one point four billion people live east of his line leaving more than half the country almost empty",
-    "And China's wall is made of rock and sand Canada's is made of ice It's bigger than the entire United States yet about two out of three Canadians live within sixty miles of the American border",
+    "Look at Earth at night and it feels like humans have spread out everywhere",
+    "But roughly ninety five percent of all eight billion of us live on just ten percent of the land Pause and find where you live you're almost certainly inside that glowing ten percent",
+    "Here's how empty the rest is All eight billion of us could squeeze standing up into the city of Los Angeles tighter than a concert front row and leave the whole planet empty",
+    "And it's not because we ran out of room Most of Earth is blocked by invisible walls and the first man to see one clearly drew it with a pencil",
+    "In nineteen thirty five a Chinese geographer named Hu Huanyong marked where China's people lived then drew one diagonal line across the map East of it flat wet plains and great rivers West of it towering mountains and dry deserts",
+    "The result was shocking and it still is Today about ninety four percent of China's one point four billion people live east of his line on less than half the land",
+    "And that's just one of Earth's four invisible walls Another one is made of ice and it keeps two out of three Canadians living within sixty miles of the US border",
 ]
-EXTRA = {"earths": "ER TH S", "huanyong": "HH W AA N Y AO NG", "hu": "HH UW", "chinas": "CH AY N AH Z", "isnt": "IH Z AH N T", "canadians": "K AH N EY D IY AH N Z", "plateaus": "P L AE T OW Z", "heres": "HH IH R Z", "canadas": "K AE N AH D AH Z", "its": "IH T S"}
+EXTRA = {"earths": "ER TH S", "huanyong": "HH W AA N Y AO NG", "hu": "HH UW", "chinas": "CH AY N AH Z", "isnt": "IH Z AH N T", "canadians": "K AH N EY D IY AH N Z", "plateaus": "P L AE T OW Z", "heres": "HH IH R Z", "canadas": "K AE N AH D AH Z", "its": "IH T S", "youre": "Y UH R", "thats": "DH AE T S"}
 
 
 def main():
