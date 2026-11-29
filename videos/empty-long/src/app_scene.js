@@ -291,7 +291,7 @@ const QUESTION = 'WHICH OF THESE 4 WALLS WOULD YOU LIVE BEHIND? 👇';
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .5, H * .45, W / 2, H * .5, H * .95); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 const NOSUBS = new URLSearchParams(location.search).has('nosubs');
 function drawText(ctx, t) { if (NOSUBS) return; for (const [t0, t1, txt] of CAPTIONS) { const k = win(t, t0, t1, .2, .14); if (k > 0) styledText(ctx, txt, W / 2, CAPTION.y + 80, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 1700 }); } }
-function renderAt(t, ctx) {
+function renderAtOld(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   scene(ctx, t); vignette(ctx); if (t < 268.05) drawText(ctx, t);
   if (t > 265.9) { const y = t < 268.05 ? 720 : lerp(720, 560, easeIO((t - 268.05) / 0.5)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 265.9), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1800 }); }
