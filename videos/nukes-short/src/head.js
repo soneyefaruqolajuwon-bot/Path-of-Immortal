@@ -1,6 +1,6 @@
 /* The nuclear vaults hidden under Europe (NATO nuclear sharing) — Mapheld 9:16 short. */
 'use strict';
-const W = 1080, H = 1920, DURATION = 55.89;
+const W = 1080, H = 1920, DURATION = 62.97;
 const C = {
   ocean: '#1E4D5C', land: '#8A855C', landDim: '#6E6B50', coast: '#2C3531', halo: '#2C6A78', ink: '#141416',
   gold: '#F4D03F', goldDark: '#3A2A08', yellow: '#FFD43B', cyan: '#25E3FF', white: '#FFFFFF', red: '#E63946',

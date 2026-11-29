@@ -12,14 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VO = os.path.join(HERE, "..", "vo")
 RAW = os.path.join(VO, "raw")
 LINES = [
-    "In a quiet pine forest in western Germany sits an air base with no missile silos no launchpads and no signs warning about nuclear weapons",
-    "Yet under the floor of its aircraft shelters sit steel vaults widely believed to hold American nuclear bombs",
-    "Officially Germany does not own nuclear weapons Neither do Italy Belgium the Netherlands or Turkey But under a Cold War deal called nuclear sharing the United States is estimated to keep about one hundred nuclear bombs across those five countries",
-    "The idea was simple If America parked its own bombs in Europe its allies wouldn't feel the need to build their own",
-    "And so nobody could use one alone control was split in two American troops guard the vaults and hold the arming codes while at most of these bases the host country owns the jets built to carry them",
-    "But the strangest vault is in Turkey In twenty sixteen during a coup attempt the base believed to hold up to half of these bombs had its power cut and its own commander was arrested",
+    "Pull up a satellite map of western Germany zoom into a quiet pine forest and you'll find an air base with no missile silos no launchpads and no signs warning about nuclear weapons",
+    "But the strangest vault is in Turkey In twenty sixteen during a coup attempt Turkish officials said the tanker planes refuelling the rebel fighter jets took off from the base believed to hold up to half of these bombs Its power was cut and its own commander was arrested",
 ]
-EXTRA = {"launchpads": "L AO N CH P AE D Z", "wouldnt": "W UH D AH N T", "its": "IH T S"}
+EXTRA = {"refuelling": "R IY F Y UW AH L IH NG", "youll": "Y UW L", "launchpads": "L AO N CH P AE D Z", "wouldnt": "W UH D AH N T", "its": "IH T S"}
 
 
 def main():
