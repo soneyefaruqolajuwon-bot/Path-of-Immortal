@@ -1,0 +1,310 @@
+
+// ================================================================== 4 WALLS — helpers
+function cam(lon, lat, z, sx = W / 2, sy = H / 2) { return { cx: lon, cy: -mercY(lat), z, rot: 0, tilt: 1, sx, sy }; }
+function camLerp(a, b, u) { const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), u)); return { cx: lerp(a.cx, b.cx, u), cy: lerp(a.cy, b.cy, u), z, rot: 0, tilt: 1, sx: lerp(a.sx, b.sx, u), sy: lerp(a.sy, b.sy, u) }; }
+function mixCol(a, b, u) { const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(u)).toString(16).padStart(2, '0')).join(''); }
+function fillKeyC(ctx, c, key, col, a = 1, stroke) { if (a <= 0 || !PATHS[key]) return; const M = camMatrix(c); ctx.save(); ctx.globalAlpha = clamp(a); ctx.setTransform(M); ctx.fillStyle = col; { const all = new Path2D(); for (const p of PATHS[key]) all.addPath(p); ctx.fill(all, 'evenodd'); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3 / c.z; for (const p of PATHS[key]) ctx.stroke(p); } ctx.restore(); }
+function glowKey(ctx, c, key, col, a, w = 5) { if (a <= 0 || !PATHS[key]) return; const M = camMatrix(c); ctx.save(); ctx.globalAlpha = clamp(a); ctx.setTransform(M); ctx.strokeStyle = col; ctx.lineWidth = w / c.z; ctx.shadowColor = col; ctx.shadowBlur = 16; for (const p of PATHS[key]) ctx.stroke(p); ctx.restore(); }
+function night(ctx, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = 0.78 * clamp(k); ctx.fillStyle = '#04101A'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function mapLights(ctx, c, k, filter) {   // night lights on the Mercator map
+  if (k <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const s = Math.min(1.6, Math.max(0.6, c.z / 8));
+  for (const [lo, la] of GEO.dense) { if (filter && !filter(lo, la)) continue; const [x, y] = P(c, lo, la); if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue; ctx.globalAlpha = 0.5 * k; ctx.fillStyle = '#FFC94D'; ctx.beginPath(); ctx.arc(x, y, 1.8 * s, 0, 7); ctx.fill(); }
+  for (const [lo, la, pop] of GEO.cities) { if (filter && !filter(lo, la)) continue; const [x, y] = P(c, lo, la); if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue; const r = (2.5 + Math.sqrt(pop) * 1.9) * s, g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
+    g.addColorStop(0, 'rgba(255,236,170,0.95)'); g.addColorStop(0.3, 'rgba(255,190,70,0.5)'); g.addColorStop(1, 'rgba(255,170,40,0)'); ctx.globalAlpha = k; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, 7); ctx.fill(); }
+  ctx.restore(); }
+// orthographic night globe
+const GX = 960, GY = 540, GR = 420;
+function orth(lon, lat, l0, p0) { const d = Math.PI / 180, la = lat * d, dl = (lon - l0) * d, pp = p0 * d; const cc = Math.sin(pp) * Math.sin(la) + Math.cos(pp) * Math.cos(la) * Math.cos(dl);
+  let x = Math.cos(la) * Math.sin(dl), y = Math.cos(pp) * Math.sin(la) - Math.sin(pp) * Math.cos(la) * Math.cos(dl); if (cc < 0) { const n = Math.hypot(x, y) || 1; x /= n; y /= n; } return [GX + x * GR, GY - y * GR, cc]; }
+function starfield(ctx, t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#040C12'); g.addColorStop(1, '#0B2430'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const r = rnd(5); for (let i = 0; i < 160; i++) { const x = r() * W, y = r() * H, s = 1 + r() * 2, ph = r() * 6.28; ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(t * (0.6 + r()) + ph)); ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+function globe(ctx, t, o) { const k = o.k; if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k);
+  const ga = ctx.createRadialGradient(GX, GY, GR * 0.95, GX, GY, GR * 1.18); ga.addColorStop(0, 'rgba(90,170,220,0.45)'); ga.addColorStop(1, 'rgba(90,170,220,0)'); ctx.fillStyle = ga; ctx.beginPath(); ctx.arc(GX, GY, GR * 1.18, 0, 7); ctx.fill();
+  const go = ctx.createRadialGradient(GX - GR * 0.3, GY - GR * 0.3, GR * 0.1, GX, GY, GR); go.addColorStop(0, '#163A4C'); go.addColorStop(1, '#081822'); ctx.fillStyle = go; ctx.beginPath(); ctx.arc(GX, GY, GR, 0, 7); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(GX, GY, GR, 0, 7); ctx.clip();
+  const p = new Path2D(); for (const r of GEO.wide) { let any = false; const pts = []; for (let i = 0; i < r.length; i += 2) { const q = orth(r[i], r[i + 1], o.l0, o.p0); pts.push(q); if (q[2] > 0) any = true; } if (!any) continue; pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); }
+  ctx.fillStyle = o.land || '#22343A'; ctx.fill(p, 'evenodd'); ctx.strokeStyle = 'rgba(120,170,180,0.35)'; ctx.lineWidth = 1.5; ctx.stroke(p);
+  const L = o.lights || 0; if (L > 0) { ctx.globalCompositeOperation = 'lighter';
+    for (const [lo, la] of GEO.dense) { const q = orth(lo, la, o.l0, o.p0); if (q[2] <= 0.05) continue; ctx.globalAlpha = 0.55 * L * q[2]; ctx.fillStyle = '#FFC94D'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.2, 0, 7); ctx.fill(); }
+    for (const [lo, la, pop] of GEO.cities) { const q = orth(lo, la, o.l0, o.p0); if (q[2] <= 0.05) continue; const r = 3 + Math.sqrt(pop) * 2.3, g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 3);
+      g.addColorStop(0, 'rgba(255,236,170,0.95)'); g.addColorStop(0.3, 'rgba(255,190,70,0.55)'); g.addColorStop(1, 'rgba(255,170,40,0)'); ctx.globalAlpha = L * q[2]; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], r * 3, 0, 7); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over'; }
+  ctx.restore(); ctx.globalAlpha = clamp(k) * 0.5; ctx.strokeStyle = 'rgba(160,210,230,0.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(GX, GY, GR, 0, 7); ctx.stroke(); ctx.restore(); }
+// the four walls
+const WALLS = [['ICE', '❄️', '#BFE6F5'], ['SAND', '☀️', '#F4A300'], ['SKY', '⛰️', '#B8B8C8'], ['JUNGLE', '🌿', '#5BBF5B']];
+function emojiDisc(ctx, e, x, y, r, k, ring = C.gold) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = 'rgba(11,13,18,0.88)'; ctx.strokeStyle = ring; ctx.lineWidth = Math.max(3, r * 0.09); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke();
+  setFont(ctx, 'Montserrat', r * 1.05); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, 0, r * 0.06); ctx.restore(); }
+function wallRow(ctx, t, lit, k = 1) {   // 4 badges along the top; the active one glows, done ones dim
+  if (k <= 0) return; WALLS.forEach(([name, e, col], i) => { const x = W / 2 - 330 + i * 220, on = i + 1 === lit, done = lit > 0 && i + 1 < lit;
+    ctx.save(); ctx.globalAlpha = k * (done ? 0.5 : 1); emojiDisc(ctx, e, x, 64, on ? 40 : 32, 1, on ? col : C.gold); ctx.restore();
+    setFont(ctx, 'Montserrat', 22); ctx.save(); ctx.globalAlpha = k * (done ? 0.5 : 1); ctx.fillStyle = on ? col : '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(`${i + 1} · ${name}`, x, 128); ctx.restore(); }); }
+function wallCard(ctx, t, t0, t1, n, name, e, col) {
+  const k = win(t, t0, t1, 0.3, 0.3); if (k <= 0) return; ctx.save(); ctx.globalAlpha = 0.6 * clamp(k); ctx.fillStyle = '#071318'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  emojiDisc(ctx, e, W / 2, 430, 150, k, col); styledText(ctx, `WALL #${n}`, W / 2, 640, 70, { k, fill: col, stroke: C.ink, rot: -2 }); styledText(ctx, name, W / 2, 735, 92, { k, fill: '#FFFFFF', stroke: C.ink, rot: -2 }); }
+function brickWall(ctx, x, y, w, h, k, col = '#B5523B', crack = 0) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+  const rows = 3, bh = h / rows; for (let rI = 0; rI < rows; rI++) { const off = rI % 2 ? w / 6 : 0; for (let xx = -w / 2 - off; xx < w / 2; xx += w / 3) { const x0 = Math.max(-w / 2, xx), x1 = Math.min(w / 2, xx + w / 3); ctx.fillRect(x0, -h + rI * bh, x1 - x0, bh); ctx.strokeRect(x0, -h + rI * bh, x1 - x0, bh); } }
+  if (crack > 0) { ctx.strokeStyle = '#FFF6D8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -h); ctx.lineTo(-w * 0.1, -h * 0.66); ctx.lineTo(w * 0.12, -h * 0.4); ctx.lineTo(-w * 0.05, -h * 0.1 * crack); ctx.stroke(); }
+  ctx.restore(); }
+function mountainIcon(ctx, x, y, s, k, snow = true) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k); ctx.fillStyle = '#7E786C'; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-50, 30); ctx.lineTo(-10, -40); ctx.lineTo(10, -10); ctx.lineTo(25, -30); ctx.lineTo(55, 30); ctx.closePath(); ctx.fill(); ctx.stroke(); if (snow) { ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(-10, -40); ctx.lineTo(-22, -18); ctx.lineTo(0, -22); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+function treeIcon(ctx, x, y, s, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k); ctx.fillStyle = '#5A3A1A'; ctx.fillRect(-4, -4, 8, 18); ctx.fillStyle = '#2E8B3E'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -16, 16, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function cityIcon(ctx, x, y, s, k, col = '#F4F1EA') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k); ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+  for (const [dx, h] of [[-24, 36], [-8, 56], [8, 44], [24, 30]]) { ctx.fillRect(dx - 8, -h, 16, h); ctx.strokeRect(dx - 8, -h, 16, h); } ctx.restore(); }
+function geoCircle(lon0, lat0, km) { const R = 6371, d = km / R, la1 = lat0 * Math.PI / 180, lo1 = lon0 * Math.PI / 180, o = [];
+  for (let i = 0; i <= 180; i++) { const b = i / 180 * 2 * Math.PI, la2 = Math.asin(Math.sin(la1) * Math.cos(d) + Math.cos(la1) * Math.sin(d) * Math.cos(b)), lo2 = lo1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la1), Math.cos(d) - Math.sin(la1) * Math.sin(la2)); o.push([lo2 * 180 / Math.PI, la2 * 180 / Math.PI]); } return o; }
+const CIRCLE = geoCircle(98.5, 22.5, 4000);
+function drawCircle(ctx, c, k, t) { if (k <= 0) return; const sp = CIRCLE.map(p => P(c, p[0], p[1])); const path = partial(sp, k); if (!path) return; ctx.save(); ctx.lineWidth = 7; ctx.setLineDash([22, 12]); ctx.lineDashOffset = -t * 30; ctx.strokeStyle = C.yellow; ctx.shadowColor = C.yellow; ctx.shadowBlur = 18; ctx.stroke(path); ctx.restore(); }
+function bigCountChip(ctx, x, y, label, val, k, col) { if (k <= 0) return; styledText(ctx, label, x, y - 46, 40, { k, fill: '#FFFFFF', stroke: C.ink }); styledText(ctx, val, x, y + 18, 72, { k, fill: col || C.yellow, stroke: C.goldDark }); }
+function balance(ctx, x, y, tilt, k) {   // a pan balance; tilt > 0 = left pan down
+  if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.fillStyle = C.gold;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 160); ctx.stroke(); ctx.fillRect(-60, 160, 120, 18); ctx.strokeRect(-60, 160, 120, 18);
+  ctx.save(); ctx.rotate(-tilt * 0.25); ctx.beginPath(); ctx.moveTo(-220, 0); ctx.lineTo(220, 0); ctx.stroke(); for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * 220, 0); ctx.rotate(tilt * 0.25); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-50, 80); ctx.moveTo(0, 0); ctx.lineTo(50, 80); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, 86, 70, 16, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, 14, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+// true-scale outlines (local km projection) for size comparisons
+function kmPath(key, lon0, lat0, s, x0, y0) { const p = new Path2D(); let mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9; const pts = GEO[key].map(r => { const o = []; for (let i = 0; i < r.length; i += 2) { const x = (r[i] - lon0) * 111.32 * Math.cos(r[i + 1] * Math.PI / 180), y = -(r[i + 1] - lat0) * 110.57; o.push([x, y]); mnx = Math.min(mnx, x); mxx = Math.max(mxx, x); mny = Math.min(mny, y); mxy = Math.max(mxy, y); } return o; });
+  const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2; for (const r of pts) { r.forEach(([x, y], i) => i ? p.lineTo(x0 + (x - cx) * s, y0 + (y - cy) * s) : p.moveTo(x0 + (x - cx) * s, y0 + (y - cy) * s)); p.closePath(); } return p; }
+let KMP = null;
+function boat(ctx, x, y, s, k, cargo) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k); ctx.fillStyle = '#7A4A2A'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, 0); ctx.lineTo(40, 0); ctx.lineTo(30, 14); ctx.lineTo(-30, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+  setFont(ctx, 'Montserrat', 26); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cargo, 0, 0); ctx.restore(); }
+const AMAZON_R = [[-73, -4.2], [-69, -3.6], [-65, -3.4], [-62, -3.3], [-60, -3.15], [-57, -2.6], [-54.5, -2.3], [-52, -1.6], [-50, -0.6], [-49, 0.1]];
+const BR319 = [[-60.0, -3.2], [-61.0, -4.8], [-62.2, -6.5], [-63.9, -8.76]];
+
+// ================================================================== storyboard (real time = voice time)
+function scene(ctx, t) {
+  // ---------- 0–19.2: night globe → 95% on 10% → everyone fits in Los Angeles
+  if (t < 19.5) {
+    starfield(ctx, t);
+    const l0 = lerp(-85, 95, easeIO(clamp(t / 12.2))), p0 = 22, gk = t < 12.2 ? 1 : (t > 16.4 ? clamp((t - 16.42) / 0.5) : 1 - clamp((t - 12.2) / 0.3));
+    if (t < 12.5 || t > 16.3) globe(ctx, t, { l0: t > 16.3 ? -100 : l0, p0: t > 16.3 ? 30 : p0, k: gk * (t > 18.9 ? 1 - clamp((t - 18.9) / 0.3) : 1), lights: t > 16.3 ? 0 : 1, land: t > 16.3 ? '#2A3E44' : undefined });
+    kinetic(ctx, 'WHERE DO 8 BILLION PEOPLE LIVE?', 120, t < 3.5 ? 1 : popOut(3.7 - t), 66);
+    odometer(ctx, t, 3.67, 1.1, 0, 8e9, v => `${fmt(v)} PEOPLE`, W / 2, 120, 72, { k: t < 8.3 ? 1 : popOut(8.5 - t) });
+    chip(ctx, 'ENDLESS CITIES', 360, 470, win(t, 4.91, 8.3), { size: 40 }); chip(ctx, 'HIGHWAYS COAST TO COAST', 1560, 610, win(t, 5.81, 8.3), { size: 40 });
+    odometer(ctx, t, 9.05, 1.0, 0, 95, v => `${Math.round(v)}% OF HUMANS`, W / 2, 110, 92, { k: t < 12.1 ? 1 : popOut(12.3 - t) });
+    styledText(ctx, 'ON ~10% OF THE LAND', W / 2, 200, 60, { k: win(t, 10.77, 12.2), fill: '#FFFFFF', stroke: C.ink, rot: 2 });
+    // Los Angeles squeeze (12.3–17.3)
+    if (t > 12.25 && t < 17.6) {
+      const k = clamp((t - 12.3) / 0.3), shrink = easeIO((t - 16.42) / 0.9), la = orth(-118.25, 34.05, -100, 30);
+      const side = lerp(560, 10, shrink), cx = lerp(W / 2, la[0], shrink), cy = lerp(560, la[1], shrink);
+      ctx.save(); ctx.globalAlpha = k * (1 - clamp((t - 17.3) / 0.3)); ctx.translate(cx, cy);
+      ctx.fillStyle = 'rgba(244,208,63,0.12)'; ctx.fillRect(-side / 2, -side / 2, side, side); ctx.setLineDash([16, 10]); ctx.strokeStyle = C.gold; ctx.lineWidth = Math.max(2, 6 * (1 - shrink)); ctx.strokeRect(-side / 2, -side / 2, side, side); ctx.setLineDash([]);
+      const n = 50, fillK = easeOut((t - 12.6) / 2.2), cell = side / n, r = rnd(3); ctx.fillStyle = '#FFD43B'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (r() > fillK * 1.05) continue; ctx.beginPath(); ctx.arc(-side / 2 + (i + 0.5) * cell, -side / 2 + (j + 0.5) * cell, cell * 0.38, 0, 7); ctx.fill(); }
+      ctx.restore();
+      if (shrink < 0.3) { goldLabel(ctx, 'LOS ANGELES', W / 2, 220, 70, win(t, 15.4, 16.5)); chip(ctx, 'CITY AREA ≈ 500 SQ MI', W / 2, 860, win(t, 15.6, 16.5), { size: 34 }); }
+      odometer(ctx, t, 12.63, 1.4, 0, 8e9, v => `${fmt(v)} PEOPLE`, W / 2, 120, 72, { k: t < 16.3 ? 1 : popOut(16.5 - t) });
+    }
+    if (t > 16.8) { ring(ctx, ...orth(-118.25, 34.05, -100, 30).slice(0, 2), 30, t, C.gold); chip(ctx, 'THE REST OF THE PLANET: EMPTY', W / 2, 120, win(t, 17.1, 19.1), { size: 46 }); }
+  }
+  // ---------- 19.2–47.5: the night map → 4 walls → the circle
+  if (t > 19.1 && t < 47.7) {
+    const k = clamp((t - 19.22) / 0.4) * (t > 47.3 ? 1 - clamp((t - 47.3) / 0.3) : 1);
+    const cA = cam(15, 20, 5.6), cB = cam(98, 22, 9.5), c = t < 34.4 ? cA : camLerp(cA, cB, easeIO((t - 34.5) / 1.6));
+    ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c);
+    const nk = t < 34.5 ? clamp((t - 19.3) / 0.6) : 1 - clamp((t - 34.5) / 0.8); night(ctx, nk);
+    const dark = clamp((t - 21.0) / 1.2) * (t < 34.5 ? 1 : 0); if (dark > 0) { ctx.globalAlpha = k * dark * 0.55; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = k; }
+    mapLights(ctx, c, nk * (1 + 0.3 * dark));
+    ctx.restore();
+    if (t < 34.6) {
+      chip(ctx, 'LIGHTS OFF ON 90% OF THE LAND', W / 2, 110, win(t, 21.0, 24.2), { size: 40 });
+      chip(ctx, 'COASTLINES', ...P(c, -75, 37), win(t, 25.35, 27.8), { size: 34 }); chip(ctx, 'RIVER VALLEYS', ...P(c, 82, 25), win(t, 26.02, 27.8), { size: 34 }); chip(ctx, 'MILD PLAINS', ...P(c, 10, 50), win(t, 26.85, 27.8), { size: 34 });
+      styledText(ctx, '4 INVISIBLE WALLS', W / 2, 110, 84, { k: win(t, 29.19, 34.3), fill: C.yellow, stroke: C.goldDark, rot: -2 });
+      [[95, 64, 30.81], [10, 23, 31.31], [88, 33, 31.99], [-62, -5, 32.81]].forEach(([lo, la, t0], i) => { const [x, y] = P(c, lo, la); emojiDisc(ctx, WALLS[i][1], x, y, 46, pop(t - t0) * popOut(34.4 - t), WALLS[i][2]); chip(ctx, WALLS[i][0], x, y + 70, pop(t - t0 - 0.1) * popOut(34.4 - t), { size: 28 }); });
+    } else {
+      drawCircle(ctx, c, clamp((t - 37.13) / 1.4), t);
+      chip(ctx, 'CENTRED NEAR MYANMAR', ...P(c, 98.5, 22.5), win(t, 38.3, 42.0), { size: 32 });
+      chip(ctx, 'RADIUS ≈ 2,500 MI (4,000 KM)', W / 2, 110, win(t, 39.63, 42.0), { size: 40 });
+      if (t > 42.0) { const kk = win(t, 42.07, 47.2); balance(ctx, 360, 560, Math.sin(clamp((t - 42.9) / 0.8) * Math.PI / 2), kk); styledText(ctx, 'INSIDE', 140, 720, 44, { k: kk, fill: C.yellow, stroke: C.goldDark }); styledText(ctx, 'OUTSIDE', 580, 600, 40, { k: kk, fill: '#FFFFFF', stroke: C.ink });
+        styledText(ctx, 'MORE PEOPLE INSIDE THE CIRCLE', W / 2, 110, 64, { k: win(t, 43.43, 47.2), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
+    }
+  }
+  // ---------- 47.4–89.8: WALL 1 — ICE
+  if (t > 47.3 && t < 90.0) {
+    if (t < 53.6) { const c = cam(20, 52, 4.3), k = clamp((t - 47.45) / 0.3); ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c);
+      const ik = clamp((t - 49.57) / 0.6); fillKeyC(ctx, c, 'can', '#DCEFF5', 0.85 * ik, C.coast); fillKeyC(ctx, c, 'rusW', '#DCEFF5', 0.85 * ik, C.coast); fillKeyC(ctx, c, 'rusE', '#DCEFF5', 0.85 * ik, C.coast); ctx.restore();
+      chip(ctx, 'CANADA', ...P(c, -105, 62), win(t, 50.26, 53.3), { size: 34 }); chip(ctx, 'RUSSIA', ...P(c, 95, 64), win(t, 50.3, 53.3), { size: 34 });
+      wallCard(ctx, t, 47.5, 49.2, 1, 'THE ICE WALL', '❄️', WALLS[0][2]); chip(ctx, 'WHY ARE THE 2 BIGGEST COUNTRIES SO EMPTY?', W / 2, 200, win(t, 49.24, 53.3), { size: 40 }); }
+    // Canada (53.5–73.5)
+    if (t > 53.4 && t < 73.6) {
+      const k = clamp((t - 53.47) / 0.3); const cC = cam(-96, 57, 9.2, W / 2, 560), cN = cam(-92, 66, 11.5, W / 2, 560), c = t < 65.4 ? cC : camLerp(cC, cN, easeIO((t - 65.45) / 1.2));
+      ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); fillKeyC(ctx, c, 'usa', C.land, 1, C.coast); fillKeyC(ctx, c, 'can', '#C9D7C9', 1, C.coast);
+      const sk = clamp((t - 58.73) / 0.5); fillKeyC(ctx, c, 'strip', '#FFC94D', 0.9 * sk); glowKey(ctx, c, 'strip', '#FFE7A0', sk, 4);
+      const nk = clamp((t - 61.13) / 0.5) * (t < 65.3 ? 1 : 1 - clamp((t - 65.3) / 0.4)); night(ctx, nk); mapLights(ctx, c, nk, (lo, la) => lo < -50 && la > 41);
+      const nu = clamp((t - 65.73) / 0.5); fillKeyC(ctx, c, 'nu', '#9FD3EC', 0.9 * nu, '#FFFFFF'); glowKey(ctx, c, 'nu', '#FFFFFF', nu, 4);
+      ctx.restore();
+      wallRow(ctx, t, 1, k);
+      goldLabel(ctx, 'CANADA', ...P(c, -110, 60), 60, win(t, 53.82, 65.3)); goldLabel(ctx, 'UNITED STATES', ...P(c, -100, 40), 46, win(t, 54.6, 65.3));
+      chip(ctx, 'BIGGER THAN THE ENTIRE US', W / 2, 200, win(t, 54.67, 57.2), { size: 42 });
+      styledText(ctx, '2 OUT OF 3 CANADIANS', W / 2, 200, 70, { k: win(t, 57.58, 61.0), fill: C.yellow, stroke: C.goldDark, rot: -2 }); chip(ctx, 'WITHIN ~60 MI (100 KM) OF THE US BORDER', W / 2, 290, win(t, 58.91, 61.0), { size: 34 });
+      chip(ctx, '⏸ PAUSE: LOOK AT THE NORTH', W / 2, 200, win(t, 61.13, 62.8), { size: 42, stroke: C.yellow }); chip(ctx, 'BARELY A SINGLE LIGHT', W / 2, 200, win(t, 62.88, 65.3), { size: 42 });
+      person(ctx, 'canada', 1700, 1000, 260, { k: win(t, 53.9, 65.2) });
+      // Nunavut vs Mexico, then the stadium (65.5–73.4)
+      goldLabel(ctx, 'NUNAVUT', ...P(c, -92, 68), 64, win(t, 65.9, 67.9));
+      if (t > 67.9) { if (!KMP) KMP = { nu: kmPath('nu', -92, 68, 0.15, 620, 560), mex: kmPath('mex', -102, 23, 0.15, 1320, 560) };
+        const kc = clamp((t - 68.0) / 0.3) * (t > 73.2 ? 1 - clamp((t - 73.2) / 0.3) : 1); cutWorld(ctx, kc, 'blueprint', t);
+        ctx.save(); ctx.globalAlpha = kc; ctx.fillStyle = '#9FD3EC'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.fill(KMP.nu, 'evenodd'); ctx.stroke(KMP.nu); ctx.fillStyle = '#C9A227'; ctx.fill(KMP.mex, 'evenodd'); ctx.stroke(KMP.mex); ctx.restore();
+        styledText(ctx, 'NUNAVUT', 620, 230, 56, { k: kc, fill: '#FFFFFF', stroke: C.ink }); styledText(ctx, 'MEXICO', 1320, 230, 56, { k: kc, fill: '#FFFFFF', stroke: C.ink });
+        chip(ctx, '≈ 808,000 SQ MI', 620, 300, kc, { size: 30 }); chip(ctx, '≈ 761,000 SQ MI', 1320, 300, kc, { size: 30 });
+        if (t > 69.4) { const ks = win(t, 69.53, 73.3); chip(ctx, 'NUNAVUT: ~37,000 PEOPLE', 620, 860, ks, { size: 38, stroke: '#9FD3EC' }); chip(ctx, '🏟️ ONE SOLD-OUT STADIUM: 60,000–100,000', 1300, 860, pop(t - 70.55) * popOut(73.3 - t), { size: 34 }); } }
+    }
+    // Permafrost cutaway (73.5–79.7) then Russia (79.7–89.7)
+    if (t > 73.4 && t < 79.9) { const kc = clamp((t - 73.48) / 0.3) * (t > 79.6 ? 1 - clamp((t - 79.6) / 0.3) : 1); cutWorld(ctx, kc, 'ice', t);
+      if (kc > 0) { ctx.save(); ctx.globalAlpha = kc; ctx.fillStyle = '#6E6152'; ctx.fillRect(0, 640, W, 120); ctx.fillStyle = '#BFE6F5'; ctx.fillRect(0, 760, W, H - 760); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; for (let i = 0; i < 30; i++) { const x = (i * 97) % W; ctx.beginPath(); ctx.moveTo(x, 780); ctx.lineTo(x + 40, 860); ctx.stroke(); }
+        ctx.fillStyle = '#3A3A40'; ctx.fillRect(0, 620, W, 24); const cr = clamp((t - 76.13) / 0.4); ctx.strokeStyle = '#141416'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(600, 620); ctx.lineTo(620 + 20 * cr, 600 * 0 + 640); ctx.lineTo(560, 644); ctx.moveTo(1100, 620); ctx.lineTo(1080, 644); ctx.stroke();
+        const sink = clamp((t - 76.96) / 0.8); ctx.save(); ctx.translate(1400, 620 + 30 * sink); ctx.rotate(0.18 * sink); ctx.fillStyle = '#C9A27A'; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.fillRect(-90, -150, 180, 150); ctx.strokeRect(-90, -150, 180, 150); ctx.fillStyle = '#7A1F1F'; ctx.beginPath(); ctx.moveTo(-110, -150); ctx.lineTo(0, -230); ctx.lineTo(110, -150); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+        ctx.restore(); }
+      styledText(ctx, 'PERMAFROST', W / 2, 820, 72, { k: win(t, 75.11, 79.5), fill: '#FFFFFF', stroke: '#2C6A78' }); chip(ctx, 'CRACKED ROADS', 600, 520, win(t, 76.13, 79.5), { size: 34 }); chip(ctx, 'SINKING BUILDINGS', 1400, 340, win(t, 76.96, 79.5), { size: 34 }); chip(ctx, '🌱 ALMOST NO GROWING SEASON', W / 2, 200, win(t, 78.13, 79.5), { size: 40 });
+      wallRow(ctx, t, 1, kc); }
+    if (t > 79.6) { const k = clamp((t - 79.73) / 0.3) * (t > 89.5 ? 1 - clamp((t - 89.5) / 0.3) : 1), c = cam(95, 61, 6.8, W / 2, 600);
+      ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); fillKeyC(ctx, c, 'rusE', '#DCEFF5', 1, C.coast); fillKeyC(ctx, c, 'rusW', mixCol('#DCEFF5', '#F4D03F', clamp((t - 85.32) / 0.6)), 1, C.coast);
+      const tz = clamp((t - 83.66) / 1.2); if (tz > 0) { ctx.strokeStyle = 'rgba(20,20,22,0.55)'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); for (let i = 1; i < 11; i++) { if (i / 11 > tz) break; const lo = 27 + i * 14.6, [x0, y0] = P(c, lo, 78), [x1, y1] = P(c, lo, 45); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); } ctx.setLineDash([]); }
+      ctx.restore(); wallRow(ctx, t, 1, k);
+      goldLabel(ctx, 'RUSSIA', ...P(c, 100, 64), 70, win(t, 80.4, 89.4)); chip(ctx, 'THE SAME TRAP', W / 2, 200, win(t, 81.3, 83.2), { size: 42 });
+      odometer(ctx, t, 83.66, 1.0, 0, 11, v => `${Math.round(v)} TIME ZONES`, W / 2, 200, 70, { k: t < 85.2 ? 1 : popOut(85.4 - t) });
+      styledText(ctx, '~3/4 OF RUSSIANS', ...P(c, 42, 56), 50, { k: win(t, 85.32, 89.4), fill: C.yellow, stroke: C.goldDark }); chip(ctx, 'THE SMALLER WESTERN SIDE, NEAR EUROPE', W / 2, 200, win(t, 86.84, 89.4), { size: 36 }); }
+  }
+  // ---------- 89.7–126.4: WALL 2 — SAND
+  if (t > 89.6 && t < 126.6) {
+    if (t < 112.4) {
+      const k = clamp((t - 89.74) / 0.3) * (t > 112.0 ? 1 - clamp((t - 112.0) / 0.3) : 1), c = cam(15, 8, 4.9, W / 2, 560);
+      ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c);
+      const dk = clamp((t - 105.81) / 0.6); fillKeyC(ctx, c, 'sahara', '#E3A85B', 0.9 * dk, '#7A4A1A');
+      for (const [lo, la, rx, ry, t0] of [[48, 22, 10, 7, 106.91], [-112, 33, 6, 4, 107.89], [131, -24, 13, 7, 109.28]]) { const kk = clamp((t - t0) / 0.5); if (kk <= 0) continue; const [x, y] = P(c, lo, la); ctx.fillStyle = `rgba(227,168,91,${0.85 * kk})`; ctx.strokeStyle = '#7A4A1A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, rx * c.z, ry * c.z * 1.1, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+      for (const [la, t0] of [[30, 97.61], [-30, 98.72]]) { const kk = clamp((t - t0) / 0.6); if (kk <= 0) continue; const [, y] = P(c, 0, la); ctx.strokeStyle = '#FF4D5E'; ctx.lineWidth = 6; ctx.setLineDash([24, 12]); ctx.shadowColor = '#FF4D5E'; ctx.shadowBlur = 12; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W * kk, y); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+        setFont(ctx, 'Montserrat', 30); ctx.fillStyle = '#FFFFFF'; ctx.fillText(la > 0 ? '30° N' : '30° S', 30, y - 14); }
+      ctx.restore();
+      if (t < 112.1) wallRow(ctx, t, 2, k * (t > 91.9 ? 1 : 0));
+      wallCard(ctx, t, 89.8, 91.8, 2, 'THE SAND WALL', '☀️', WALLS[1][2]); chip(ctx, 'WHY DO THE DESERTS LINE UP?', W / 2, 200, win(t, 91.99, 96.8), { size: 42 });
+      for (const [n, lo, la, t0] of [['SAHARA', 5, 36, 106.22], ['ARABIAN DESERT', 52, 33, 106.91], ['US SOUTHWEST', -112, 42, 107.89], ['OUTBACK', 132, -36, 109.28]]) chip(ctx, n, ...P(c, lo, la), win(t, t0, 111.9), { size: 30, stroke: '#E3A85B' });
+      // Hadley-cell cutaway (100.4–105.7)
+      if (t > 100.3 && t < 105.9) { const kc = clamp((t - 100.4) / 0.3) * (t > 105.6 ? 1 - clamp((t - 105.6) / 0.3) : 1); cutWorld(ctx, kc, 'blueprint', t);
+        if (kc > 0) { ctx.save(); ctx.globalAlpha = kc; ctx.fillStyle = '#8A855C'; ctx.fillRect(0, 820, W, 60); setFont(ctx, 'Montserrat', 30); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
+          [['30° S', 360], ['EQUATOR', 960], ['30° N', 1560]].forEach(([s, x]) => ctx.fillText(s, x, 930));
+          for (const sx of [-1, 1]) { const u = (t * 0.6) % 1; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.setLineDash([18, 14]); ctx.lineDashOffset = -t * 60 * sx; ctx.beginPath(); ctx.ellipse(960 + sx * 300, 520, 300, 260, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+          // rain at the equator, sun at 30°
+          for (let i = 0; i < 18; i++) { const x = 900 + (i % 6) * 22, y = 300 + ((t * 300 + i * 53) % 500); ctx.strokeStyle = '#7FD3FF'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 22); ctx.stroke(); }
+          setFont(ctx, 'Montserrat', 90); ctx.fillText('☁️', 960, 270); ctx.fillText('☀️', 360, 770); ctx.fillText('☀️', 1560, 770); ctx.restore(); }
+        chip(ctx, 'HEAVY RAIN NEAR THE EQUATOR', W / 2, 160, win(t, 101.37, 105.5), { size: 36 }); chip(ctx, 'BONE-DRY AIR SINKS AT ~30°', W / 2, 1000 - 120, win(t, 103.4, 105.5), { size: 36 }); }
+    }
+    // Sahara vs US (112.3–115.9), then Australia (115.9–126.4)
+    if (t > 112.2 && t < 116.1) { const kc = clamp((t - 112.3) / 0.3) * (t > 115.8 ? 1 - clamp((t - 115.8) / 0.3) : 1); cutWorld(ctx, kc, 'blueprint', t);
+      if (kc > 0) { const u = easeOut((t - 112.9) / 1.2); ctx.save(); ctx.globalAlpha = kc; for (const [lab, val, y, col] of [['SAHARA', 3.6, 420, '#E3A85B'], ['ENTIRE UNITED STATES', 3.8, 620, '#3C3B6E']]) { const w = 1300 * val / 3.8 * u; ctx.fillStyle = col; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; ctx.fillRect(310, y - 50, w, 100); ctx.strokeRect(310, y - 50, w, 100);
+          setFont(ctx, 'Montserrat', 40); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.fillText(lab, 310, y - 70); ctx.textAlign = 'right'; ctx.fillText(`≈ ${val}M SQ MI`, 310 + w - 16, y + 14); } ctx.restore(); }
+      styledText(ctx, 'NEARLY THE SAME SIZE', W / 2, 200, 70, { k: win(t, 113.4, 115.7), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
+    if (t > 115.8) { const k = clamp((t - 115.97) / 0.3) * (t > 126.2 ? 1 - clamp((t - 126.2) / 0.3) : 1), c = cam(134, -27, 24, W / 2, 580);
+      ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); fillKeyC(ctx, c, 'aus', mixCol(C.land, '#C2502E', clamp((t - 121.51) / 0.6)), 1, C.coast);
+      const ck = clamp((t - 117.72) / 0.6); fillKeyC(ctx, c, 'ausCoast', '#FFC94D', 0.9 * ck); glowKey(ctx, c, 'ausCoast', '#FFE7A0', ck * 0.7, 3);
+      const town = 1 - clamp((t - 122.88) / 1.4); mapLights(ctx, c, k * 0.9, (lo, la) => lo > 110 && la < -10); if (town > 0) for (const [lo, la] of [[133.9, -23.7], [134.2, -19.6], [119.7, -23.4], [137.6, -32.5], [140.5, -20.7]]) cityIcon(ctx, ...P(c, lo, la), 0.7, town);
+      ctx.restore(); wallRow(ctx, t, 2, k);
+      chip(ctx, 'AUSTRALIA: THE ULTIMATE PROOF', W / 2, 200, win(t, 116.0, 117.6), { size: 42 });
+      styledText(ctx, '~85% OF AUSTRALIANS', W / 2, 200, 70, { k: win(t, 117.72, 121.3), fill: C.yellow, stroke: C.goldDark, rot: -2 }); chip(ctx, 'WITHIN ~30 MI (50 KM) OF THE COAST', W / 2, 290, win(t, 119.64, 121.3), { size: 36 });
+      chip(ctx, 'THE RED CENTRE', ...P(c, 134, -25), win(t, 121.51, 126.0), { size: 36, stroke: '#FF7A59' }); person(ctx, 'aus_point', 1660, 1000, 260, { k: win(t, 121.6, 126.0) });
+      chip(ctx, 'TOWNS VANISH FOR HUNDREDS OF MILES', W / 2, 200, win(t, 122.88, 126.0), { size: 38 }); }
+  }
+  // ---------- 126.4–167.2: WALL 3 — SKY
+  if (t > 126.3 && t < 167.4) {
+    if (t < 151.4) { const cT = cam(92, 31, 30, W / 2, 560), cA = cam(-70, -18, 12, W / 2, 560), k = clamp((t - 126.42) / 0.3) * (t > 151.0 ? 1 - clamp((t - 151.0) / 0.3) : 1);
+      const andes = clamp((t - 146.04) / 1.0), c = andes > 0 ? camLerp(cT, cA, easeIO(andes)) : cT;
+      ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); if (andes < 1) { fillKeyC(ctx, c, 'tibet', '#B8B8C8', 0.85 * (1 - andes), '#FFFFFF'); for (const [lo, la, d] of [[84, 31, 0], [90, 33, 0.1], [96, 31.5, 0.2], [100, 33.5, 0.3], [87, 35, 0.4]]) mountainIcon(ctx, ...P(c, lo, la), 1.1, pop(t - 134.6 - d) * (1 - andes)); }
+      if (t > 143.4 && andes < 1) { const rt = [[72, 33], [80, 39], [90, 43], [100, 42], [110, 39], [116.4, 39.9]].map(p => P(c, p[0], p[1])); const pth = partial(rt, clamp((t - 143.47) / 2.0)); if (pth) { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.setLineDash([14, 10]); ctx.stroke(pth); ctx.setLineDash([]); const pa = pointAlong(rt, clamp((t - 143.47) / 2.0)); setFont(ctx, 'Montserrat', 54); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✈️', pa[0], pa[1]); } }
+      if (andes > 0) for (let i = 0; i < 9; i++) { const la = 5 - i * 5.5, lo = -76 + (i > 4 ? (i - 4) * 0.9 : 0) - (i < 2 ? 2 : 0); mountainIcon(ctx, ...P(c, lo + 2, la), 0.9, pop(t - 147.26 - i * 0.08)); }
+      ctx.restore(); if (t > 128.5) wallRow(ctx, t, 3, k);
+      wallCard(ctx, t, 126.5, 128.5, 3, 'THE SKY WALL', '⛰️', WALLS[2][2]); chip(ctx, 'TOO HIGH TO FARM, OR EVEN BREATHE EASILY?', W / 2, 200, win(t, 128.64, 134.2), { size: 40 });
+      goldLabel(ctx, 'TIBETAN PLATEAU', ...P(c, 90, 28.5), 52, win(t, 134.6, 145.9) * (1 - andes));
+      odometer(ctx, t, 136.12, 1.2, 0, 15000, (v, u) => u < 1 ? `${fmt(v)} FT` : '~15,000 FT (4,500 M)', W / 2, 200, 72, { k: t < 138.4 ? 1 : popOut(138.6 - t) });
+      chip(ctx, 'THIN AIR', ...P(c, 82, 36.5), win(t, 138.72, 142.3), { size: 32 }); chip(ctx, 'ROCKY SOIL', ...P(c, 98, 36.5), win(t, 139.58, 142.3), { size: 32 }); chip(ctx, 'BRUTAL WINTERS', W / 2, 200, win(t, 140.89, 142.3), { size: 40 });
+      chip(ctx, 'MOST AIRLINE ROUTES AVOID IT', W / 2, 200, win(t, 143.47, 145.9), { size: 40 }); goldLabel(ctx, 'THE ANDES', ...P(c, -62, -20), 64, win(t, 147.26, 150.9)); }
+    // China & the Hu Line (151.3–167.2)
+    if (t > 151.2) { const k = clamp((t - 151.28) / 0.3) * (t > 166.9 ? 1 - clamp((t - 166.9) / 0.3) : 1), c = cam(104, 35.5, 22, W / 2 + 160, 560);
+      ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); const g = clamp((t - 159.6) / 0.8); fillKeyC(ctx, c, 'chnW', mixCol(C.land, '#5E5B44', g * 0.6), 1, C.coast); fillKeyC(ctx, c, 'chnE', mixCol(C.land, '#C9A227', g), 1, C.coast);
+      mapLights(ctx, c, clamp((t - 158.4) / 0.6) * 0.8, (lo, la) => lo > 73 && lo < 135 && la > 18 && la < 54);
+      const a = P(c, 98.49, 25.02), b = P(c, 127.49, 50.25), lk = clamp((t - 157.17) / 1.2); if (lk > 0) { ctx.strokeStyle = '#C0392B'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], lk), lerp(a[1], b[1], lk)); ctx.stroke(); }
+      ctx.restore(); wallRow(ctx, t, 3, k);
+      chip(ctx, 'ONE PENCIL LINE', W / 2, 200, win(t, 152.4, 154.7), { size: 42 }); stamp(ctx, '1935', 1560, 300, t, 154.88, { size: 90, color: '#C0392B', rot: -6, until: 158.9 });
+      chip(ctx, 'HU HUANYONG · GEOGRAPHER', W / 2, 200, win(t, 155.83, 158.9), { size: 38 }); person(ctx, 'hu', 260, 1000, 300, { k: win(t, 154.8, 166.8) });
+      odometer(ctx, t, 159.79, 1.0, 0, 94, v => `${Math.round(v)}%`, ...P(c, 115, 30), 110, { k: t < 166.6 ? 1 : popOut(166.8 - t) }); odometer(ctx, t, 160.4, 0.8, 0, 6, v => `${Math.round(v)}%`, ...P(c, 88, 37), 90, { k: t < 166.6 ? 1 : popOut(166.8 - t), fill: '#E8E2C8' });
+      chip(ctx, "OF CHINA'S 1.4 BILLION", W / 2, 200, win(t, 161.16, 164.3), { size: 42 }); chip(ctx, 'ON LESS THAN HALF THE LAND', W / 2, 200, win(t, 164.52, 166.7), { size: 42 }); }
+  }
+  // ---------- 167.2–202.4: WALL 4 — JUNGLE
+  if (t > 167.1 && t < 202.6) {
+    const k = clamp((t - 167.15) / 0.3) * (t > 202.2 ? 1 - clamp((t - 202.2) / 0.3) : 1), cS = cam(-60, -10, 13, W / 2, 560), cM = cam(-61, -5, 30, W / 2, 560), c = t < 191.7 ? cS : camLerp(cS, cM, easeIO((t - 191.7) / 1.2));
+    ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); const ak = clamp((t - 168.5) / 0.8); fillKeyC(ctx, c, 'amazon', '#2E7D32', 0.75 * ak, '#1B4D1F');
+    if (t > 175.3 && t < 191.8) { const r = rnd(8); for (let i = 0; i < 60; i++) { const lo = -77 + r() * 30, la = -12 + r() * 17; treeIcon(ctx, ...P(c, lo, la), 0.9, pop(t - 175.4 - i * 0.01) * (t > 181.45 && i % 3 === 0 ? 1 - clamp((t - 181.45) / 0.6) : 1)); } }
+    const rv = AMAZON_R.map(p => P(c, p[0], p[1])); ctx.strokeStyle = '#3FA9E0'; ctx.lineWidth = t > 185.2 ? 9 + 5 * clamp((t - 185.26) / 0.6) : 7; ctx.lineCap = 'round'; ctx.beginPath(); rv.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+    if (t > 191.7) { const mk = clamp((t - 191.81) / 0.4); cityIcon(ctx, ...P(c, -60.02, -3.1), 1.2, mk); const rd = BR319.map(p => P(c, p[0], p[1])); const pth = partial(rd, clamp((t - 194.73) / 1.4)); if (pth) { ctx.strokeStyle = '#B07A3A'; ctx.lineWidth = 7; ctx.setLineDash([16, 12]); ctx.stroke(pth); ctx.setLineDash([]); }
+      if (t > 198.1) ['🍞', '🚗', '📦'].forEach((e, i) => { const u = ((t - 198.13 - i * 0.5) * 0.12) % 1; if (t < 198.13 + i * 0.5) return; const q = pointAlong(rv, 0.95 - u * 0.4); boat(ctx, q[0], q[1] - 6, 1.2, pop(t - 198.13 - i * 0.5)); }); }
+    ctx.restore(); if (t > 169.3) wallRow(ctx, t, 4, k);
+    wallCard(ctx, t, 167.2, 169.3, 4, 'THE GREEN WALL', '🌿', WALLS[3][2]); styledText(ctx, 'WAIT…', W / 2, 200, 90, { k: win(t, 169.68, 171.7), fill: C.yellow, stroke: C.goldDark, rot: -3 }); chip(ctx, 'IF PLANTS LOVE RAINFORESTS… WHY SO EMPTY?', W / 2, 200, win(t, 171.83, 175.1), { size: 40 });
+    goldLabel(ctx, 'THE AMAZON', ...P(c, -62, -4), 70, win(t, 175.5, 178.0)); chip(ctx, '2 MILLION+ SQ MI', W / 2, 200, win(t, 176.42, 178.0), { size: 42 });
+    // soil cutaway (178.1–185.0)
+    if (t > 178.0 && t < 185.2) { const kc = clamp((t - 178.17) / 0.3) * (t > 184.9 ? 1 - clamp((t - 184.9) / 0.3) : 1); cutWorld(ctx, kc, 'blueprint', t);
+      if (kc > 0) { ctx.save(); ctx.globalAlpha = kc; ctx.fillStyle = mixCol('#7A4A2A', '#8C8C8C', clamp((t - 182.82) / 0.6)); ctx.fillRect(160, 560, 1600, 300); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; ctx.strokeRect(160, 560, 1600, 300);
+        const r = rnd(12), drain = clamp((t - 179.28) / 2.0); for (let i = 0; i < 90; i++) { const x = 180 + r() * 1560, y0 = 580 + r() * 120; ctx.fillStyle = C.gold; ctx.globalAlpha = kc * (1 - drain * 0.9); ctx.beginPath(); ctx.arc(x, y0 + drain * 300, 7, 0, 7); ctx.fill(); }
+        ctx.globalAlpha = kc; for (let i = 0; i < 40; i++) { const x = 180 + (i * 41) % 1560, y = 160 + ((t * 420 + i * 67) % 380); ctx.strokeStyle = '#7FD3FF'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 24); ctx.stroke(); }
+        const cut = clamp((t - 181.45) / 0.5); for (let i = 0; i < 8; i++) { const x = 300 + i * 190; if (cut < 1 || i % 2) treeIcon(ctx, x, 556, 3.0, 1); else { ctx.fillStyle = '#5A3A1A'; ctx.fillRect(x - 12, 530, 24, 26); } } ctx.restore(); }
+      chip(ctx, 'RAIN WASHES THE NUTRIENTS AWAY', W / 2, 140, win(t, 179.28, 181.4), { size: 40 }); chip(ctx, 'CLEAR THE TREES → POOR DIRT IN A FEW YEARS', W / 2, 140, win(t, 181.45, 184.8), { size: 38 }); }
+    chip(ctx, 'FLOODING RIVERS', ...P(c, -56, -1), win(t, 185.26, 189.8), { size: 32 }); chip(ctx, 'HUMIDITY', ...P(c, -70, -8), win(t, 186.5, 189.8), { size: 32 }); chip(ctx, 'ENDLESS FOREST', ...P(c, -66, 1), win(t, 187.23, 189.8), { size: 32 });
+    chip(ctx, 'ROADS = A BATTLE AGAINST NATURE', W / 2, 200, win(t, 188.31, 191.5), { size: 40 });
+    goldLabel(ctx, 'MANAUS', ...P(c, -60.02, -2.2), 56, win(t, 191.9, 202.0)); chip(ctx, '2 MILLION PEOPLE', W / 2, 200, win(t, 192.83, 194.6), { size: 40 });
+    chip(ctx, 'NO FULLY PAVED ROAD SOUTH', W / 2, 200, win(t, 195.26, 197.9), { size: 40 }); chip(ctx, 'BR-319: STILL LARGELY UNPAVED', ...P(c, -63, -7.2), win(t, 195.6, 201.9), { size: 28 });
+    chip(ctx, 'IT ALL ARRIVES BY RIVER', W / 2, 200, win(t, 200.29, 202.0), { size: 42 }); }
+  // ---------- 202.4–219.8: the jackpots (night world)
+  if (t > 202.3 && t < 220.0) { const k = clamp((t - 202.42) / 0.3) * (t > 219.6 ? 1 - clamp((t - 219.6) / 0.3) : 1), c = cam(30, 25, 5.8);
+    ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c); night(ctx, 1); mapLights(ctx, c, 1); ctx.restore(); wallRow(ctx, t, 0, k * (1 - clamp((t - 203.5) / 0.6)));
+    [[95, 64, 0], [10, 23, 1], [88, 33, 2], [-62, -5, 3]].forEach(([lo, la, i]) => { const [x, y] = P(c, lo, la); emojiDisc(ctx, WALLS[i][1], x, y, 44, (1 - clamp((t - 203.5) / 0.6)) * k, WALLS[i][2]); });
+    chip(ctx, 'THE MAP SUDDENLY MAKES SENSE', W / 2, 140, win(t, 204.16, 207.2), { size: 42 }); styledText(ctx, 'THE GEOGRAPHIC JACKPOTS', W / 2, 140, 70, { k: win(t, 207.34, 211.5), fill: C.yellow, stroke: C.goldDark, rot: -2 });
+    for (const [n, lo, la, t0] of [["EUROPE'S MILD PLAINS", 12, 50, 208.71], ['US MIDWEST & COASTS', -90, 40, 210.03]]) { const [x, y] = P(c, lo, la); ring(ctx, x, y, 60, t, C.gold); chip(ctx, n, x, y + 70, win(t, t0, 219.4), { size: 30 }); }
+    drawCircle(ctx, c, clamp((t - 211.66) / 1.2), t);
+    for (const [n, lo, la, t0] of [['MONSOON RAINS', 82, 14, 213.66], ['HIMALAYAN RIVERS', 85, 30, 214.58], ['RICE', 108, 22, 215.58]]) chip(ctx, n, ...P(c, lo, la), win(t, t0, 219.4), { size: 28 });
+    chip(ctx, 'MORE PEOPLE THAN THE REST OF THE PLANET', W / 2, 140, win(t, 216.01, 219.4), { size: 40 }); }
+  // ---------- 219.8–253.6: the twist — smashing through the walls, and the bill
+  if (t > 219.7 && t < 228.6) { const k = clamp((t - 219.75) / 0.3) * (t > 228.3 ? 1 - clamp((t - 228.3) / 0.3) : 1); cutWorld(ctx, k, 'blueprint', t);
+    styledText(ctx, 'THE TWIST', W / 2, 200, 110, { k: win(t, 220.57, 228.2), fill: C.yellow, stroke: C.goldDark, rot: -3 });
+    WALLS.forEach(([n, e, col], i) => { const x = 330 + i * 420, kk = pop(t - 221.4 - i * 0.12) * k, sm = clamp((t - 226.33 - i * 0.12) / 0.4); if (kk <= 0) return;
+      if (sm < 1) { brickWall(ctx, x, 700, 300 * (1 - sm * 0.3), 220, kk, col, clamp((t - 223.53) / 0.6)); } else { const r = rnd(i + 3); for (let j = 0; j < 8; j++) { ctx.save(); ctx.globalAlpha = k * (1 - clamp((t - 226.7) / 1.2)); ctx.fillStyle = col; ctx.translate(x + (r() - 0.5) * 300, 700 - r() * 80 + (t - 226.5) * 200 * r()); ctx.rotate(r() * 3); ctx.fillRect(-30, -15, 60, 30); ctx.restore(); } }
+      emojiDisc(ctx, e, x, 400, 50, kk, col); });
+    chip(ctx, 'UNBREAKABLE FOR THOUSANDS OF YEARS', W / 2, 900 - 50, win(t, 221.38, 224.4), { size: 40 }); chip(ctx, 'THE LAST CENTURY: SMASHED', W / 2, 850, win(t, 224.49, 228.2), { size: 42, stroke: '#FF7A59' }); }
+  if (t > 228.3 && t < 242.7) { const k = clamp((t - 228.43) / 0.3) * (t > 242.4 ? 1 - clamp((t - 242.4) / 0.3) : 1), cD = cam(-40, 30, 5.6), cR = cam(90, 70, 6.5, W / 2, 620), c = t < 234.6 ? cD : camLerp(cD, cR, easeIO((t - 234.64) / 1.2));
+    ctx.save(); ctx.globalAlpha = k; drawMap(ctx, c);
+    if (t < 236) for (const [n, lo, la, t0] of [['PHOENIX', -112.1, 33.45, 232.71], ['LAS VEGAS', -115.1, 36.2, 233.24], ['RIYADH', 46.7, 24.7, 233.98]]) { const [x, y] = P(c, lo, la); cityIcon(ctx, x, y, 1.0, pop(t - t0)); chip(ctx, n, x, y + 40, win(t, t0, 235.4), { size: 26 }); emojiDisc(ctx, '❄️', x + 50, y - 60, 24, pop(t - 228.68), '#7FD3FF'); }
+    if (t > 235) { const ice = 1 - 0.6 * clamp((t - 235.14) / 3); ctx.fillStyle = `rgba(230,245,250,${0.7 * ice})`; const [, y80] = P(c, 0, 76); ctx.fillRect(0, 0, W, y80);
+      for (const route of [[[-170, 71], [-140, 70.5], [-120, 72], [-100, 74], [-80, 74], [-62, 70]], [[30, 70], [55, 73], [80, 74.5], [105, 77], [130, 73], [160, 70], [180, 68]]]) { const sp = route.map(p => P(c, p[0], p[1])), pk = clamp((t - 236.54) / 2.5), pth = partial(sp, pk); if (!pth) continue; ctx.strokeStyle = '#25E3FF'; ctx.lineWidth = 6; ctx.setLineDash([16, 10]); ctx.stroke(pth); ctx.setLineDash([]); const q = pointAlong(sp, pk); topShip(ctx, q[0], q[1], 70, Math.atan2(sp[1][1] - sp[0][1], sp[1][0] - sp[0][0]) * 0, {}); } }
+    ctx.restore();
+    chip(ctx, '❄️ AIR CONDITIONING + 🚰 GIANT PIPELINES', W / 2, 140, win(t, 228.54, 232.4), { size: 38 }); chip(ctx, 'DESERTS → BOOMING CITIES', W / 2, 140, win(t, 232.5, 234.5), { size: 42 });
+    chip(ctx, 'WARMING OPENS ARCTIC SHIPPING ROUTES', W / 2, 140, win(t, 235.14, 240.2), { size: 40 }); chip(ctx, 'ONCE LOCKED IN ICE YEAR-ROUND', W / 2, 140, win(t, 239.84, 242.2), { size: 40 }); }
+  if (t > 242.4 && t < 253.8) { const k = clamp((t - 242.5) / 0.3) * (t > 253.5 ? 1 - clamp((t - 253.5) / 0.3) : 1); cutWorld(ctx, k, 'blueprint', t);
+    if (k > 0) { // the bill: a receipt printing, then the river gauge and the rising sea
+      const rp = clamp((t - 243.79) / 1.0); ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; const rh = 380 * rp; ctx.fillRect(160, 260, 300, rh); ctx.strokeRect(160, 260, 300, rh);
+      setFont(ctx, 'Montserrat', 28); ctx.fillStyle = C.ink; ctx.textAlign = 'left'; if (rp > 0.3) ctx.fillText('GEOGRAPHY', 190, 310); if (rp > 0.5) ctx.fillText('WATER ........ $$$', 190, 380); if (rp > 0.7) ctx.fillText('SEAS ........ $$$', 190, 440); if (rp > 0.9) ctx.fillText('TOTAL: DUE', 190, 540);
+      const lvl = 1 - 0.55 * clamp((t - 247.54) / 1.6); ctx.fillStyle = '#123A46'; ctx.fillRect(760, 280, 120, 420); ctx.fillStyle = '#3FA9E0'; ctx.fillRect(760, 280 + 420 * (1 - lvl), 120, 420 * lvl); ctx.strokeStyle = '#FFFFFF'; ctx.strokeRect(760, 280, 120, 420);
+      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText('COLORADO RIVER', 820, 750);
+      const sea = clamp((t - 249.11) / 2.4); for (const [x, n] of [[1280, 'MIAMI'], [1620, 'SYDNEY']]) { cityIcon(ctx, x, 680, 2.4, pop(t - 249.3)); ctx.fillStyle = 'rgba(63,169,224,0.85)'; ctx.fillRect(x - 130, 680 - 40 * sea, 260, 40 * sea + 20); ctx.fillStyle = '#FFFFFF'; ctx.fillText(n, x, 750); } ctx.restore(); }
+    styledText(ctx, 'GEOGRAPHY ALWAYS SENDS A BILL', W / 2, 160, 66, { k: win(t, 242.73, 253.3), fill: C.yellow, stroke: C.goldDark, rot: -2 }); chip(ctx, 'SHRINKING', 820, 840, win(t, 247.54, 253.3), { size: 32, stroke: '#FF7A59' }); chip(ctx, 'RISING SEAS', 1450, 840, win(t, 251.43, 253.3), { size: 32, stroke: '#FF7A59' }); }
+  // ---------- 253.6–274.05: the quiet planet, the 4 walls, the question, the end card
+  if (t > 253.5) { starfield(ctx, t); globe(ctx, t, { l0: lerp(-30, 60, clamp((t - 253.6) / 20)), p0: 18, k: clamp((t - 253.64) / 0.4), lights: 1 });
+    styledText(ctx, 'WILD. QUIET. EMPTY.', W / 2, 120, 84, { k: win(t, 256.35, 259.3), fill: '#FFFFFF', stroke: C.ink, rot: -2 });
+    if (t > 259.4) { dim(ctx, 0.55 * clamp((t - 259.47) / 0.4)); WALLS.forEach(([n, e, col], i) => { const x = 390 + i * 380, t0 = [262.6, 263.21, 263.93, 264.83][i]; emojiDisc(ctx, e, x, 330, 76, pop(t - t0), col); styledText(ctx, ['ICE', 'DESERT', 'HIGH MOUNTAINS', 'DEEP JUNGLE'][i], x, 440, 34, { k: pop(t - t0 - 0.1), fill: col, stroke: C.ink }); }); }
+    if (t > 268.0) { const k = clamp((t - 268.05) / 0.4); ctx.save(); ctx.globalAlpha = 0.6 * k; ctx.fillStyle = '#071318'; ctx.fillRect(0, 0, W, H); ctx.restore(); title(ctx, '95% OF US · 10% OF THE LAND', 190, pop(t - 268.1), 96); seal(ctx, 1700, 860, pop(t - 268.7));
+      chip(ctx, '🔔 SUBSCRIBE FOR MORE MAP STORIES', W / 2, 860, pop(t - 269.1), { size: 40, bg: '#E62117', fill: '#FFFFFF', stroke: '#7A0C08' }); }
+  }
+  flash(ctx, clamp((t - 9.0) / 0.35)); flash(ctx, clamp((t - 226.33) / 0.35));
+}
+const QUESTION = 'WHICH OF THESE 4 WALLS WOULD YOU LIVE BEHIND? 👇';
+function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .5, H * .45, W / 2, H * .5, H * .95); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+const NOSUBS = new URLSearchParams(location.search).has('nosubs');
+function drawText(ctx, t) { if (NOSUBS) return; for (const [t0, t1, txt] of CAPTIONS) { const k = win(t, t0, t1, .2, .14); if (k > 0) styledText(ctx, txt, W / 2, CAPTION.y + 80, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 1700 }); } }
+function renderAt(t, ctx) {
+  ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  scene(ctx, t); vignette(ctx); if (t < 268.05) drawText(ctx, t);
+  if (t > 265.9) { const y = t < 268.05 ? 720 : lerp(720, 560, easeIO((t - 268.05) / 0.5)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 265.9), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1800 }); }
+  ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+window.renderAt = renderAt; window.READY = false;
+loadAssets().then(() => {
+  window.READY = true; if (new URLSearchParams(location.search).has('render')) return;
+  const ctl = document.getElementById('ctl'), bar = document.getElementById('bar'), btn = document.getElementById('play');
+  ctl.style.display = 'flex'; let playing = false, t = 0, last = 0;
+  const draw = () => { renderAt(t); bar.value = t; };
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? '❚❚' : '▶'; last = performance.now(); };
+  bar.max = DURATION; bar.oninput = () => { t = +bar.value; draw(); };
+  const tick = now => { if (playing) { t += (now - last) / 1000; if (t >= DURATION) t = 0; last = now; draw(); } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); draw();
+});
