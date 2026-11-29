@@ -8,8 +8,8 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
   const d = await pg.evaluate(() => {
     const cv = document.getElementById('cv'), ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0);
     const c = cam(58, 6, 5.5, W / 2, 520);
-    drawMap(ctx, c); night(ctx, 1); fillKeyC(ctx, c, 'wide', '#26404A', 0.9, '#3E6470');
-    mapLights(ctx, c, 1.5);
+    drawMap(ctx, c); ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#0B2A3A'; ctx.fillRect(0, 0, W, H); ctx.restore(); fillKeyC(ctx, c, 'wide', '#5E7A6A', 0.75, '#8FB0A0');
+    mapLights(ctx, c, 1.8);
     // glow arrow to the brightest patch (South & East Asia)
     const [ax, ay] = P(c, 92, 26); ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 12;
     ctx.beginPath(); ctx.moveTo(ax - 330, ay - 170); ctx.quadraticCurveTo(ax - 170, ay - 220, ax - 40, ay - 50); ctx.stroke(); ctx.fillStyle = C.yellow; ctx.translate(ax - 40, ay - 50); ctx.rotate(0.95); ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-30, -26); ctx.lineTo(-30, 26); ctx.closePath(); ctx.fill(); ctx.restore();
