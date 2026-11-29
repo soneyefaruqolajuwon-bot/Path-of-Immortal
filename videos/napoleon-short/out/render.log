@@ -1,19 +1,18 @@
-/home/user/Path-of-Immortal/videos/napoleon-short/tools/../dist/napoleon_short.html 281 KB
-duration 57.95s, VO lines: 7/7
-  150/1738 frames (5s)
-  300/1738 frames (11s)
-  450/1738 frames (17s)
-  600/1738 frames (22s)
-  750/1738 frames (28s)
-node:internal/process/promises:394
-    triggerUncaughtException(err, true /* fromPromise */);
-    ^
-
-page.evaluate: Target page, context or browser has been closed
-    at grab (/home/user/Path-of-Immortal/videos/napoleon-short/tools/render.cjs:16:25)
-    at /home/user/Path-of-Immortal/videos/napoleon-short/tools/render.cjs:43:27
-    at async /home/user/Path-of-Immortal/videos/napoleon-short/tools/render.cjs:36:5 {
-  log: []
-}
-
-Node.js v22.23.5
+/home/user/Path-of-Immortal/videos/napoleon-short/tools/../dist/napoleon_short.html 311 KB
+duration 73.80s, VO lines: 9/9
+  150/2214 frames (5s)
+  300/2214 frames (11s)
+  450/2214 frames (17s)
+  600/2214 frames (23s)
+  750/2214 frames (29s)
+  900/2214 frames (35s)
+  1050/2214 frames (41s)
+  1200/2214 frames (47s)
+  1350/2214 frames (53s)
+  1500/2214 frames (58s)
+  1650/2214 frames (63s)
+  1800/2214 frames (68s)
+  1950/2214 frames (74s)
+  2100/2214 frames (81s)
+wrote /home/user/Path-of-Immortal/videos/napoleon-short/out/napoleon_short_v2.mp4 13.0 MB in 134s
+EXIT 0

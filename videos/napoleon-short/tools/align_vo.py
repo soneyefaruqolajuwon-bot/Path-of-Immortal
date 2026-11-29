@@ -12,16 +12,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VO = os.path.join(HERE, "..", "vo")
 RAW = os.path.join(VO, "raw")
 LINES = [
-    "Look at a map of Europe and Germany sits right in the middle one solid block that feels like it's always been there",
-    "But two hundred twenty years ago Germany did not exist as a country And the man who made it possible was France's greatest conqueror Napoleon",
-    "Not a German hero A Frenchman who was trying to keep them weak",
-    "Back then central Europe was a puzzle of over three hundred tiny states kingdoms duchies church lands and free cities all inside the Holy Roman Empire",
-    "Starting in eighteen oh three Napoleon let bigger states he could control swallow up their tiny neighbors And in eighteen oh six under his pressure that thousand year old empire was dissolved for good",
-    "It's like trying to keep your rival weak by gluing three hundred pebbles together into one giant brick",
-    "Over three hundred pieces squeezed down to roughly three dozen And even after Napoleon fell Europe kept his simpler map just thirty nine German states",
-    "Sixty five years later Germany was finally born as one empire and the ceremony didn't happen in Berlin It happened inside France's own palace at Versailles",
+    "Look at a map of Europe and Germany looks like it's always been there one big solid block right in the middle",
+    "But two hundred twenty years ago Germany did not exist as a country And the man who made it possible was the one man who should have hated the idea most France's greatest conqueror Napoleon",
+    "Back then central Europe was a mess of over three hundred tiny states kingdoms duchies church lands and free cities all inside the Holy Roman Empire",
+    "Which as the French writer Voltaire joked was neither holy nor Roman nor an empire",
+    "Some of these states were smaller than a single county in Texas",
+    "Napoleon wanted them weak but useful So starting in eighteen oh three he let his favorite German rulers swallow up their tiny neighbors and handed out promotions Bavaria Wurttemberg Congratulations you're kingdoms now",
+    "Then in eighteen oh six under his pressure the thousand year old empire was dissolved Gone",
+    "Over three hundred pieces squeezed down to roughly three dozen And when Napoleon finally fell Europe tried to turn back the clock and couldn't The new kings refused to give their land back Only thirty nine German states were left",
+    "Sixty five years later Germany was born as one empire and the party didn't happen in Berlin It happened inside France's own palace at Versailles",
 ]
-EXTRA = {"frances": "F R AE N S IH Z", "frenchman": "F R EH N CH M AH N", "duchies": "D AH CH IY Z", "versailles": "V ER S AY", "didnt": "D IH D AH N T", "oh": "OW", "gluing": "G L UW IH NG"}
+EXTRA = {"frances": "F R AE N S IH Z", "duchies": "D AH CH IY Z", "versailles": "V ER S AY", "didnt": "D IH D AH N T", "couldnt": "K UH D AH N T", "oh": "OW", "voltaire": "V OW L T EH R", "wurttemberg": "V ER T AH M B ER G", "youre": "Y UH R"}
 
 
 def main():

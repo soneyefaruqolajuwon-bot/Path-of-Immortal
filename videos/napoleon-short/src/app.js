@@ -1,6 +1,6 @@
 /* How Napoleon accidentally created Germany — Mapheld 9:16 short. */
 'use strict';
-const W = 1080, H = 1920, DURATION = 57.95;
+const W = 1080, H = 1920, DURATION = 73.8;
 const C = {
   ocean: '#1E4D5C', land: '#8A855C', landDim: '#6E6B50', coast: '#2C3531', halo: '#2C6A78', ink: '#141416',
   gold: '#F4D03F', goldDark: '#3A2A08', yellow: '#FFD43B', cyan: '#25E3FF', white: '#FFFFFF', red: '#E63946',
@@ -254,91 +254,116 @@ function pebbleBrick(ctx, t) {   // 300 pebbles glued into one brick that tips o
 
 // ------------------------------------------------------------------ storyboard (real time = voice time)
 const PL = { bav: [11.6, 48.9], wue: [9.2, 48.7], bad: [8.2, 48.4] };
+function crownDrop(ctx, x, y, s, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y - (1 - easeOut(k)) * 260); ctx.scale(s, s); ctx.fillStyle = '#F4D03F'; ctx.strokeStyle = C.ink; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-50, 30); ctx.lineTo(-56, -26); ctx.lineTo(-24, 4); ctx.lineTo(0, -36); ctx.lineTo(24, 4); ctx.lineTo(56, -26); ctx.lineTo(50, 30); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function texasCut(ctx, t, k) {   // Texas at true scale, one average county (~1,050 sq mi ≈ 32 mi square) in gold
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k); ctx.fillStyle = '#123A46'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.createPattern(NOISE, 'repeat'); ctx.fillRect(0, 0, W, H);
+  const lat0 = 31, s = 1.05, cx = 540, cy = 860, kx = 111.32 * Math.cos(lat0 * Math.PI / 180) * s / 1.609, ky = 110.57 * s / 1.609;   // px per degree at 1.05 px per mile
+  const p = new Path2D(); for (const r of GEO.tex) { for (let i = 0; i < r.length; i += 2) { const x = cx + (r[i] + 99.3) * kx, y = cy - (r[i + 1] - lat0) * ky; i ? p.lineTo(x, y) : p.moveTo(x, y); } p.closePath(); }
+  ctx.fillStyle = '#B86B3A'; ctx.fill(p); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke(p);
+  styledText(ctx, 'TEXAS', 540, 560, 90, { fill: '#FFFFFF', stroke: C.ink, shadow: 6 });
+  const sq = 32.4 * s, qx = 700, qy = 960; ctx.fillStyle = C.gold; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.fillRect(qx - sq / 2, qy - sq / 2, sq, sq); ctx.strokeRect(qx - sq / 2, qy - sq / 2, sq, sq);
+  ring(ctx, qx, qy, 46, t, C.gold); ctx.restore();
+  chip(ctx, 'ONE TEXAS COUNTY', 700, 1060, win(t, 32.2, 33.7) * k, { size: 36 });
+  chip(ctx, 'SOME GERMAN STATES WERE SMALLER', 540, 1260, win(t, 32.7, 33.7) * k, { size: 34, stroke: C.red });
+}
 function scene(ctx, t) {
   initPaths();
-  // ===== map scenes: 0–37.7 and 42.6–57.4
-  const onMap = t < 37.75 || (t > 42.55 && t < 57.5);
+  const onMap = t < 30.6 || (t > 33.7 && t < 68.4);
   if (onMap) {
     const c = cam(t), M = drawEurope(ctx, c);
-    const mapK = t < 37.4 ? 1 : 1 - clamp((t - 37.4) / 0.3);
-    // modern Germany, glowing (0–8.2)
-    if (t < 8.6) { const kg = clamp((t - 0.2) / 0.4) * (1 - clamp((t - 8.15) / 0.3)); kinetic(ctx, 'WAS GERMANY ALWAYS HERE?', 250, t < 6.2 ? 1 : popOut(6.4 - t), 72); fillAll(ctx, M, MP.deu, C.gold, 0.85 * kg); strokeAll(ctx, M, MP.deu, '#FFF3B0', 5 / c.z, kg);
-      chip(ctx, 'GERMANY', ...P(c, 10.3, 51.2), win(t, 1.55, 8.0), { size: 40 }); chip(ctx, 'FRANCE', ...P(c, 2.4, 46.8), win(t, 2.2, 8.0), { size: 30 }); chip(ctx, 'UK', ...P(c, -2.0, 53.2), win(t, 2.5, 8.0), { size: 30 }); }
-    // the 300-piece mosaic (from 8.15), merging to ~36 (29.4–32.0) and 39 (48.1–49.4), then flying into one (53.8)
-    if (t > 8.1 && t < 54.6) {
-      const one = clamp((t - 53.8) / 0.6);
-      ctx.save(); ctx.globalAlpha = 1 - one; mosaic(ctx, M, t, { k: clamp((t - 8.15) / 0.7), m36: easeIO((t - 29.4) / 2.6), m39: easeIO((t - 48.1) / 1.3) }); ctx.restore();
+    if (t < 8.4) { const kg = clamp((t - 0.2) / 0.4) * (1 - clamp((t - 7.83) / 0.3)); kinetic(ctx, 'WAS GERMANY ALWAYS HERE?', 250, t < 5.8 ? 1 : popOut(6.0 - t), 72);
+      fillAll(ctx, M, MP.deu, C.gold, 0.85 * kg); strokeAll(ctx, M, MP.deu, '#FFF3B0', 5 / c.z, kg);
+      chip(ctx, 'GERMANY', ...P(c, 10.3, 51.2), win(t, 1.44, 7.7), { size: 40 }); chip(ctx, 'FRANCE', ...P(c, 2.4, 46.8), win(t, 2.0, 7.7), { size: 30 }); chip(ctx, 'UK', ...P(c, -2.0, 53.2), win(t, 2.3, 7.7), { size: 30 }); }
+    // the mosaic: shatters at 7.83, merges to ~36 (37.6–40.4), 39 (60.4–61.4), flies into one (64.9)
+    if (t > 7.8 && t < 65.7) { const one = clamp((t - 64.9) / 0.6); ctx.save(); ctx.globalAlpha = 1 - one; mosaic(ctx, M, t, { k: clamp((t - 7.83) / 0.7), m36: easeIO((t - 37.6) / 2.8), m39: easeIO((t - 60.4) / 1.0) }); ctx.restore(); }
+    // 6–16.7: rewind, not a country, the twist man
+    odometer(ctx, t, 6.3, 1.2, 2026, 1806, v => `${Math.round(v)}`, 540, 250, 150, { k: t < 16.6 ? 1 : popOut(16.8 - t) });
+    stamp(ctx, 'NOT A COUNTRY', 540, 760, t, 9.15, { size: 70, until: 11.2 });
+    chip(ctx, 'THE ONE MAN WHO SHOULD HATE IT', 540, 400, win(t, 11.3, 13.8), { size: 36, stroke: C.red });
+    chip(ctx, "FRANCE'S GREATEST CONQUEROR", 540, 400, win(t, 13.9, 16.6), { size: 40 });
+    // 16.7–25.6: the 300-piece puzzle
+    odometer(ctx, t, 18.8, 1.2, 0, 300, (v, u) => u < 1 ? `${Math.round(v)} STATES` : '300+ STATES', 540, 260, 110, { k: t < 24.0 ? 1 : popOut(24.2 - t) });
+    for (const [txt, lo, la, t0] of [['KINGDOMS', 8.0, 52.8, 20.79], ['DUCHIES', 13.2, 52.0, 21.39], ['CHURCH LANDS', 7.6, 49.6, 21.96], ['FREE CITIES', 14.6, 49.2, 22.66]]) chip(ctx, txt, ...P(c, lo, la), win(t, t0, 25.5), { size: 32 });
+    // 24.2–30.5: the Holy Roman Empire… neither holy, nor Roman, nor an empire (Voltaire)
+    if (t > 24.1 && t < 30.6) {
+      strokeAll(ctx, M, MP.hre, C.gold, 7 / c.z, win(t, 24.17, 30.4) * (0.6 + 0.4 * Math.sin(t * 9)));
+      const words = [['HOLY', 300, 28.02], ['ROMAN', 420, 28.80], ['EMPIRE', 540, 29.67]];
+      for (const [w, y, tx] of words) { goldLabel(ctx, w, 540, y, 96, win(t, 24.17, 30.4)); redX(ctx, 540 + w.length * 34 + 70, y, 80, clamp((t - tx) / 0.3) * popOut(30.4 - t)); }
+      person(ctx, 'voltaire', 230, 1560, 330, { k: win(t, 26.4, 30.4) }); chip(ctx, 'VOLTAIRE', 230, 1000, win(t, 26.77, 30.4), { size: 34 });
+      if (t > 27.2 && t < 30.4) bubble(ctx, 600, 1080, 'NONE OF THE ABOVE!', 44, [-150, 90], pop(t - 27.3) * popOut(30.4 - t));
     }
-    // labels and counters
-    odometer(ctx, t, 6.5, 1.2, 2026, 1806, v => `${Math.round(v)}`, 540, 250, 150, { k: t < 14.4 ? 1 : popOut(14.6 - t) });
-    stamp(ctx, 'NOT A COUNTRY', 540, 760, t, 9.35, { size: 70, until: 12.0 });
-    chip(ctx, "FRANCE'S GREATEST CONQUEROR", 540, 400, win(t, 11.6, 14.4), { size: 40 });
-    if (t > 14.5 && t < 18.3) { chip(ctx, 'A GERMAN HERO?', 540, 330, win(t, 14.6, 16.0), { size: 46 }); redX(ctx, 540, 330, 120, clamp((t - 15.2) / 0.4) * popOut(16.0 - t));
-      chip(ctx, 'A FRENCHMAN', 540, 330, win(t, 15.85, 18.2), { size: 46, stroke: '#0055A4' }); kinetic(ctx, 'KEEP THEM WEAK', 470, win(t, 17.0, 18.2), 84); }
-    odometer(ctx, t, 20.4, 1.2, 0, 300, (v, u) => u < 1 ? `${Math.round(v)} STATES` : '300+ STATES', 540, 260, 110, { k: t < 27.3 ? 1 : popOut(27.5 - t) });
-    for (const [txt, lo, la, t0] of [['KINGDOMS', 8.0, 52.8, 22.43], ['DUCHIES', 13.2, 52.0, 23.0], ['CHURCH LANDS', 7.6, 49.6, 23.65], ['FREE CITIES', 14.6, 49.2, 24.39]]) chip(ctx, txt, ...P(c, lo, la), win(t, t0, 27.3), { size: 32 });
-    if (t > 25.9 && t < 27.5) { const [hx, hy] = P(c, 11.5, 55.7); goldLabel(ctx, 'HOLY ROMAN EMPIRE', 540, hy - 20, 64, win(t, 25.97, 27.4)); strokeAll(ctx, M, MP.hre, C.gold, 7 / c.z, win(t, 25.97, 27.4) * (0.6 + 0.4 * Math.sin(t * 9))); }
-    stamp(ctx, '1803', 540, 260, t, 27.9, { size: 110, color: '#F4D03F', rot: -6, until: 32.6 });
-    for (const [txt, key, t0, dy] of [['BAVARIA', 'bav', 29.5, 0], ['WÜRTTEMBERG', 'wue', 29.9, -90], ['BADEN', 'bad', 30.3, -180]]) { const [x, y] = P(c, ...PL[key]); const kk = win(t, t0, 37.3); if (kk > 0) { chip(ctx, txt, x + (key === 'bad' ? -60 : 0), y + dy, kk, { size: 32 }); if (t < t0 + 0.8) styledText(ctx, 'GULP!', x + 40, y - 70 + dy, 54, { k: pop(t - t0) * popOut(t0 + 0.8 - t), fill: C.yellow, stroke: C.goldDark, rot: -8 }); } }
-    stamp(ctx, '1806', 540, 260, t, 32.8, { size: 110, color: '#F4D03F', rot: -6, until: 37.3 });
-    if (t > 34.6 && t < 37.6) { strokeAll(ctx, M, MP.hre, C.red, 8 / c.z, win(t, 34.7, 37.3) * (0.6 + 0.4 * Math.sin(t * 12))); chip(ctx, '~1,000-YEAR EMPIRE', 540, 400, win(t, 34.8, 37.3), { size: 40 }); stamp(ctx, 'DISSOLVED', 660, 1020, t, 36.2, { size: 90, until: 37.3 }); }
-    // 42.6–51.5: 300+ → ~36, Napoleon falls, 39 states
-    if (t > 42.6 && t < 51.5) {
-      odometer(ctx, t, 43.3, 2.4, 300, 36, (v, u) => u < 1 ? `${Math.round(v)} STATES` : '~36 STATES', 540, 260, 110, { k: t < 47.7 ? 1 : popOut(47.9 - t) });
-      chip(ctx, 'NAPOLEON FALLS · 1815', 540, 400, win(t, 46.9, 48.6), { size: 38 });
-      kinetic(ctx, '39 GERMAN STATES', 260, win(t, 49.5, 51.4), 96); chip(ctx, 'GERMAN CONFEDERATION · 1815', 540, 400, win(t, 49.9, 51.4), { size: 36 });
+    // 33.8–45.3: weak but useful → 1803 swallowing → promotions
+    if (t > 33.7 && t < 45.4) {
+      kinetic(ctx, 'WEAK… BUT USEFUL', 420, win(t, 34.8, 36.4), 80);
+      stamp(ctx, '1803', 540, 260, t, 36.6, { size: 110, color: '#F4D03F', rot: -6, until: 45.2 });
+      for (const [txt, key, t0, dy] of [['BAVARIA', 'bav', 38.9, 0], ['WÜRTTEMBERG', 'wue', 39.2, -90], ['BADEN', 'bad', 39.5, -180]]) { const [x, y] = P(c, ...PL[key]); const kk = win(t, t0, 45.2); if (kk > 0) { chip(ctx, txt, x + (key === 'bad' ? -60 : 0), y + dy, kk, { size: 32 }); if (t < t0 + 0.8) styledText(ctx, 'GULP!', x + 40, y - 70 + dy, 54, { k: pop(t - t0) * popOut(t0 + 0.8 - t), fill: C.yellow, stroke: C.goldDark, rot: -8 }); } }
+      const nk = win(t, 33.9, 45.2); person(ctx, 'napoleon', 200, 1560, 300, { k: nk });
+      person(ctx, 'bavaria_king', 560, 1560, 290, { k: win(t, 41.75, 45.2) }); person(ctx, 'wurttemberg_king', 870, 1560, 290, { k: win(t, 42.45, 45.2) });
+      chip(ctx, 'BAVARIA', 560, 1590, win(t, 41.75, 45.2), { size: 28 }); chip(ctx, 'WÜRTTEMBERG', 870, 1590, win(t, 42.45, 45.2), { size: 28 });
+      stamp(ctx, 'PROMOTED!', 715, 1020, t, 43.1, { size: 80, color: '#2E7D32', rot: -8, until: 45.2 });
+      kinetic(ctx, 'KINGDOMS NOW!', 420, win(t, 44.0, 45.2), 84);
     }
-    // 51.5–57.4: 65 years later → one empire, not Berlin
-    if (t > 51.4) {
-      odometer(ctx, t, 51.6, 1.0, 1806, 1871, v => `${Math.round(v)}`, 540, 250, 150, { k: t < 57.2 ? 1 : popOut(57.4 - t) });
-      const kf = pop(t - 54.2); if (kf > 0) { ctx.save(); ctx.globalAlpha = 0.55 * clamp((t - 53.9) / 0.4); ctx.fillStyle = '#071318'; ctx.fillRect(0, 0, W, H); ctx.restore(); imperialFlag(ctx, 540, 860, 520, t, kf); kinetic(ctx, 'ONE EMPIRE · 1871', 1180, win(t, 54.3, 57.3), 84); }
-      chip(ctx, 'BERLIN?', 540, 470, win(t, 56.5, 57.3), { size: 50 }); redX(ctx, 540, 470, 140, clamp((t - 56.9) / 0.3));
+    // 45.3–50.8: 1806, dissolved, gone
+    if (t > 45.3 && t < 50.9) {
+      stamp(ctx, '1806', 540, 260, t, 45.83, { size: 110, color: '#F4D03F', rot: -6, until: 50.7 });
+      strokeAll(ctx, M, MP.hre, C.red, 8 / c.z, win(t, 47.7, 50.6) * (0.6 + 0.4 * Math.sin(t * 12))); chip(ctx, '~1,000-YEAR EMPIRE', 540, 400, win(t, 47.8, 50.6), { size: 40 });
+      stamp(ctx, 'DISSOLVED', 660, 1020, t, 49.19, { size: 90, until: 50.7 }); kinetic(ctx, 'GONE.', 1250, win(t, 50.07, 50.75), 110, -4, '#FF4D5E');
+      person(ctx, 'napoleon', 200, 1560, 300, { k: win(t, 45.4, 50.6) });
     }
-    // Napoleon (bottom): reveal 13.4 (silhouette tease from 12.1), stays to 18.2; returns 28.9–37.3 and 42.7–48.6 (falls at 46.9)
-    const nx = 540, nfeet = 1530, nw = 420;
-    if (t > 12.0 && t < 18.3) { const rev = clamp((t - 13.35) / 0.35), kk = (t < 12.4 ? pop(t - 12.05) : 1) * popOut(18.25 - t);
+    // 50.8–63.1: 300 → ~36, Napoleon falls, the clock won't turn back, the kings say NOPE, 39 states
+    if (t > 50.8 && t < 63.2) {
+      odometer(ctx, t, 51.1, 2.6, 300, 36, (v, u) => u < 1 ? `${Math.round(v)} STATES` : '~36 STATES', 540, 260, 110, { k: t < 60.2 ? 1 : popOut(60.4 - t) });
+      const fall = easeIn(clamp((t - 55.55) / 0.5)); person(ctx, fall > 0 ? 'napoleon_panic' : 'napoleon', 200, 1560 - 150 * fall, 300, { k: win(t, 50.9, 57.0), rot: 90 * fall });
+      chip(ctx, 'NAPOLEON FALLS', 540, 400, win(t, 55.55, 57.0), { size: 40 });
+      if (t > 56.2 && t < 58.7) { const kk = win(t, 56.3, 58.6); chip(ctx, 'TURN BACK THE CLOCK?', 540, 400, kk, { size: 40 });
+        ctx.save(); ctx.translate(540, 1150); ctx.scale(kk, kk); ctx.fillStyle = '#F4F1EA'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, 110, 0, 7); ctx.fill(); ctx.stroke();
+          const a = -t * 9; ctx.lineCap = 'round'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a) * 80, -Math.cos(a) * 80); ctx.stroke(); ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a / 12) * 50, -Math.cos(a / 12) * 50); ctx.stroke(); ctx.restore();
+        if (t > 57.94) redX(ctx, 540, 1150, 220, clamp((t - 57.94) / 0.35)); }
+      if (t > 58.6 && t < 61.0) { const kk = win(t, 58.85, 60.9); person(ctx, 'bavaria_nope', 330, 1560, 300, { k: kk }); person(ctx, 'wurttemberg_nope', 750, 1560, 300, { k: kk });
+        bubble(ctx, 330, 1000, 'NOPE.', 46, [20, 80], pop(t - 59.2) * popOut(60.9 - t)); bubble(ctx, 750, 1000, 'OUR LAND NOW.', 40, [-20, 80], pop(t - 59.7) * popOut(60.9 - t)); }
+      kinetic(ctx, '39 GERMAN STATES', 260, win(t, 60.9, 63.0), 96); chip(ctx, 'GERMAN CONFEDERATION · 1815', 540, 400, win(t, 61.3, 63.0), { size: 36 });
+    }
+    // 63.1–68.4: 65 years later → one empire, not Berlin
+    if (t > 63.0) {
+      odometer(ctx, t, 63.3, 1.0, 1806, 1871, v => `${Math.round(v)}`, 540, 250, 150, { k: t < 68.2 ? 1 : popOut(68.4 - t) });
+      const kf = pop(t - 65.07); if (kf > 0) { ctx.save(); ctx.globalAlpha = 0.55 * clamp((t - 64.9) / 0.4); ctx.fillStyle = '#071318'; ctx.fillRect(0, 0, W, H); ctx.restore(); imperialFlag(ctx, 540, 860, 520, t, kf); kinetic(ctx, 'ONE EMPIRE · 1871', 1180, win(t, 65.88, 68.3), 84); }
+      chip(ctx, 'BERLIN?', 540, 470, win(t, 67.5, 68.3), { size: 50 }); redX(ctx, 540, 470, 140, clamp((t - 67.9) / 0.3));
+    }
+    // Napoleon reveal (silhouette tease from 14.1, reveal at 15.71)
+    if (t > 13.9 && t < 16.8) { const nx = 540, nfeet = 1530, nw = 420, rev = clamp((t - 15.65) / 0.35), kk = (t < 14.3 ? pop(t - 13.95) : 1) * popOut(16.75 - t);
       ctx.save(); ctx.translate(nx, nfeet); ctx.scale(kk, kk); ctx.translate(-nx, -nfeet); silhouette(ctx, g => person(g, 'napoleon', nx, nfeet, nw, {}), rev); ctx.restore();
-      goldLabel(ctx, 'NAPOLEON', 540, 740, 96, win(t, 13.41, 14.45)); }
-    if (t > 28.8 && t < 37.4) person(ctx, 'napoleon', 230, 1560, 340, { k: win(t, 28.93, 37.3) });
-    if (t > 42.6 && t < 48.7) { const fall = easeIn(clamp((t - 46.9) / 0.5)); person(ctx, fall > 0 ? 'napoleon_panic' : 'napoleon', 230, 1560 - 170 * fall, 340, { k: win(t, 42.7, 48.6), rot: 90 * fall }); }
+      goldLabel(ctx, 'NAPOLEON', 540, 740, 96, win(t, 15.71, 16.7)); }
   }
-  // ===== 37.7–42.6: the pebbles-into-a-brick gag
-  if (t > 37.6 && t < 42.6) {
-    const k = clamp((t - 37.65) / 0.3) * (t > 42.5 ? 1 - clamp((t - 42.5) / 0.3) : 1);
-    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#123A46'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.createPattern(NOISE, 'repeat'); ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#0E2E38'; ctx.fillRect(0, 1260, W, H - 1260); ctx.restore();
-    ctx.save(); ctx.globalAlpha = k; pebbleBrick(ctx, t); ctx.restore();
-    person(ctx, t < 42.1 ? 'napoleon_glue' : 'napoleon_panic', 230, 1500, 380, { k });
-    chip(ctx, '300 PEBBLES', 760, 560, win(t, 39.75, 41.3), { size: 44 }); kinetic(ctx, 'ONE GIANT BRICK', 560, win(t, 41.7, 42.5), 84);
+  // 30.55–33.8: Texas, true scale
+  if (t > 30.5 && t < 33.9) texasCut(ctx, t, clamp((t - 30.55) / 0.3) * (t > 33.6 ? 1 - clamp((t - 33.6) / 0.3) : 1));
+  // 68.3–73.8: Versailles, then the card
+  if (t > 68.2) {
+    const k = clamp((t - 68.27) / 0.35); versailles(ctx, t, k); imperialFlag(ctx, 540, 640, 280, t, k);
+    chip(ctx, "FRANCE'S OWN PALACE", 540, 330, win(t, 68.66, 71.4), { size: 44 });
+    goldLabel(ctx, 'VERSAILLES', 540, 450, 110, win(t, 70.64, 71.45) * k);
+    if (t > 71.4) { const kc = clamp((t - 71.45) / 0.3); dim(ctx, 0.74 * kc); title(ctx, 'THE FRENCHMAN\nWHO BUILT GERMANY', 520, pop(t - 71.5), 100); person(ctx, 'napoleon_panic', 540, 1560, 360, { k: pop(t - 71.75) }); }
   }
-  // ===== 57.4–62.96: Versailles, then the card
-  if (t > 57.3) {
-    const k = clamp((t - 57.35) / 0.35); versailles(ctx, t, k);
-    imperialFlag(ctx, 540, 640, 280, t, k);
-    chip(ctx, "FRANCE'S OWN PALACE", 540, 330, win(t, 57.8, 60.5), { size: 44 });
-    goldLabel(ctx, 'VERSAILLES', 540, 450, 110, win(t, 59.75, 60.55) * k);
-    if (t > 60.5) { const kc = clamp((t - 60.55) / 0.3); dim(ctx, 0.74 * kc); title(ctx, 'THE FRENCHMAN\nWHO BUILT GERMANY', 520, pop(t - 60.6), 100); person(ctx, 'napoleon_panic', 540, 1560, 360, { k: pop(t - 60.85) }); }
-  }
-  flash(ctx, clamp((t - 8.15) / 0.35)); flash(ctx, clamp((t - 54.2) / 0.35));
+  flash(ctx, clamp((t - 7.83) / 0.35)); flash(ctx, clamp((t - 65.07) / 0.35));
 }
 const QUESTION = 'WOULD GERMANY EXIST\nWITHOUT NAPOLEON? 👇';
 const CAPTIONS = [
-  [0.0, 1.5, 'Look at a map of Europe…'], [1.5, 3.25, 'Germany sits in the middle'], [3.25, 4.6, 'one solid block'], [4.6, 6.1, '…always been there?'],
-  [6.35, 8.1, 'But 220 years ago…'], [8.1, 9.95, "Germany didn't exist"], [10.05, 11.5, 'The man who made it possible?'], [11.5, 13.35, "France's greatest conqueror…"], [13.35, 14.4, 'NAPOLEON'],
-  [14.55, 15.75, 'Not a German hero.'], [15.75, 16.65, 'A Frenchman…'], [16.65, 18.1, '…trying to keep them WEAK'],
-  [18.3, 20.2, 'Back then, central Europe…'], [20.2, 22.35, '300+ tiny states'], [22.35, 23.6, 'kingdoms, duchies'], [23.6, 25.1, 'church lands, free cities'], [25.1, 27.3, 'the Holy Roman Empire'],
-  [27.5, 28.85, 'From 1803…'], [28.85, 30.8, 'Napoleon let bigger states'], [30.8, 32.55, 'swallow their tiny neighbors'], [32.6, 34.6, 'In 1806, under his pressure…'], [34.6, 37.5, 'the 1,000-year empire: dissolved'],
-  [37.7, 38.85, 'Like keeping your rival weak…'], [38.85, 41.0, 'by gluing 300 pebbles'], [41.0, 42.5, 'into one giant brick'],
-  [42.7, 44.3, '300+ pieces…'], [44.3, 46.3, 'down to about three dozen'], [46.35, 47.8, 'Even after Napoleon fell…'], [47.8, 49.3, 'Europe kept his map'], [49.3, 51.3, 'just 39 German states'],
-  [51.5, 52.85, '65 years later…'], [52.85, 55.35, 'Germany: ONE empire'], [55.35, 57.3, 'not born in Berlin…'], [57.3, 59.6, "…but inside France's palace"], [59.6, 60.5, 'VERSAILLES'],
+  [0.0, 1.4, 'Look at a map of Europe…'], [1.4, 3.4, '…ALWAYS been there?'], [3.4, 5.9, 'one big, solid block'],
+  [6.05, 7.75, 'But 220 years ago…'], [7.75, 9.8, "Germany didn't exist"], [9.8, 11.2, 'who made it possible?'], [11.2, 13.8, 'the man who should hate it'], [13.8, 15.65, 'the greatest conqueror…'], [15.65, 16.65, 'NAPOLEON'],
+  [16.8, 18.7, 'Back then, central Europe…'], [18.7, 20.7, '300+ tiny states'], [20.7, 21.9, 'kingdoms, duchies'], [21.9, 23.4, 'church lands, free cities'], [23.4, 25.5, 'the Holy Roman Empire'],
+  [25.65, 27.6, 'which, as Voltaire joked…'], [27.6, 28.75, 'was neither holy…'], [28.75, 29.55, 'nor Roman…'], [29.55, 30.45, 'nor an empire'],
+  [30.6, 32.3, 'Some of these states…'], [32.3, 33.7, 'smaller than a Texas county'],
+  [33.85, 35.2, 'He wanted them weak…'], [35.2, 36.05, '…but useful'], [36.05, 37.5, 'From 1803…'], [37.5, 40.4, 'allies swallowed neighbors'], [40.4, 41.7, '…and got promotions'], [41.7, 43.0, 'Bavaria? Württemberg?'], [43.0, 45.2, 'Congrats: KINGDOMS now!'],
+  [45.35, 47.7, 'In 1806, under his pressure…'], [47.7, 50.0, '1,000-year empire: dissolved'], [50.0, 50.75, 'GONE'],
+  [50.85, 52.4, '300+ pieces…'], [52.4, 54.45, 'down to about three dozen'], [54.45, 56.0, 'When Napoleon fell…'], [56.0, 57.9, 'Europe tried to rewind…'], [57.9, 58.6, "…and couldn't"], [58.6, 60.65, 'new kings kept the land'], [60.65, 63.0, 'only 39 German states left'],
+  [63.15, 64.5, '65 years later…'], [64.5, 66.5, 'Germany: ONE empire'], [66.5, 68.2, 'the party? Not in Berlin…'], [68.2, 70.55, "…but in France's own palace"], [70.55, 71.4, 'VERSAILLES'],
 ];
 function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0 === 0 ? (t < t1 ? 1 : 0) * popOut(t1 - t, 0.18) : win(t, t0, t1, .22, .16); if (k > 0) styledText(ctx, txt, W / 2, CAPTION.y + 80, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 1000 }); } }
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  if (t >= 37.63) t += 5.01;   // v2: skip the pebbles-and-brick gag (37.63–42.64 of the original timeline)
-  scene(ctx, t); vignette(ctx); if (t < 60.55) drawText(ctx, t);
-  if (t > 57.8) { const y = t < 60.55 ? 1430 : lerp(1430, 870, easeIO((t - 60.55) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 57.8), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
+  scene(ctx, t); vignette(ctx); if (t < 71.45) drawText(ctx, t);
+  if (t > 68.7) { const y = t < 71.45 ? 1430 : lerp(1430, 870, easeIO((t - 71.45) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 68.7), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;
