@@ -1,16 +1,19 @@
-/home/user/Path-of-Immortal/videos/napoleon-short/tools/../dist/napoleon_short.html 280 KB
-duration 62.96s, VO lines: 8/8
-  150/1889 frames (4s)
-  300/1889 frames (10s)
-  450/1889 frames (15s)
-  600/1889 frames (20s)
-  750/1889 frames (25s)
-  900/1889 frames (30s)
-  1050/1889 frames (36s)
-  1200/1889 frames (41s)
-  1350/1889 frames (46s)
-  1500/1889 frames (51s)
-  1650/1889 frames (56s)
-  1800/1889 frames (63s)
-wrote /home/user/Path-of-Immortal/videos/napoleon-short/out/napoleon_short.mp4 11.6 MB in 103s
-EXIT 0
+/home/user/Path-of-Immortal/videos/napoleon-short/tools/../dist/napoleon_short.html 281 KB
+duration 57.95s, VO lines: 7/7
+  150/1738 frames (5s)
+  300/1738 frames (11s)
+  450/1738 frames (17s)
+  600/1738 frames (22s)
+  750/1738 frames (28s)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at grab (/home/user/Path-of-Immortal/videos/napoleon-short/tools/render.cjs:16:25)
+    at /home/user/Path-of-Immortal/videos/napoleon-short/tools/render.cjs:43:27
+    at async /home/user/Path-of-Immortal/videos/napoleon-short/tools/render.cjs:36:5 {
+  log: []
+}
+
+Node.js v22.23.5

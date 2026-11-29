@@ -1,6 +1,6 @@
 /* How Napoleon accidentally created Germany — Mapheld 9:16 short. */
 'use strict';
-const W = 1080, H = 1920, DURATION = 62.96;
+const W = 1080, H = 1920, DURATION = 57.95;
 const C = {
   ocean: '#1E4D5C', land: '#8A855C', landDim: '#6E6B50', coast: '#2C3531', halo: '#2C6A78', ink: '#141416',
   gold: '#F4D03F', goldDark: '#3A2A08', yellow: '#FFD43B', cyan: '#25E3FF', white: '#FFFFFF', red: '#E63946',
@@ -303,7 +303,7 @@ function scene(ctx, t) {
     if (t > 42.6 && t < 48.7) { const fall = easeIn(clamp((t - 46.9) / 0.5)); person(ctx, fall > 0 ? 'napoleon_panic' : 'napoleon', 230, 1560 - 170 * fall, 340, { k: win(t, 42.7, 48.6), rot: 90 * fall }); }
   }
   // ===== 37.7–42.6: the pebbles-into-a-brick gag
-  if (t > 37.6 && t < 42.8) {
+  if (t > 37.6 && t < 42.6) {
     const k = clamp((t - 37.65) / 0.3) * (t > 42.5 ? 1 - clamp((t - 42.5) / 0.3) : 1);
     ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#123A46'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.createPattern(NOISE, 'repeat'); ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#0E2E38'; ctx.fillRect(0, 1260, W, H - 1260); ctx.restore();
@@ -336,6 +336,7 @@ function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  if (t >= 37.63) t += 5.01;   // v2: skip the pebbles-and-brick gag (37.63–42.64 of the original timeline)
   scene(ctx, t); vignette(ctx); if (t < 60.55) drawText(ctx, t);
   if (t > 57.8) { const y = t < 60.55 ? 1430 : lerp(1430, 870, easeIO((t - 60.55) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 57.8), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
