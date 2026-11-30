@@ -104,6 +104,7 @@ def main():
     GM.caped_person("soldier", flag_pru, dict(coat="#22306E", pants="#2B2B33", head=SKIN, rarm=ra, larm=150, face="flat", crossbelt=True), arms_extra=PICKEL + rifle + handdot(rx, ry))
     # Wilhelm I, proclaimed emperor (black-white-red imperial cape, white whiskers)
     GM.caped_person("wilhelm", flag_imp, dict(coat="#22306E", pants="#F1EAD6", head=SKIN, rarm=-40, larm=-140, face="smile", beard="chops", beard_c="#ECECEC"), arms_extra=CROWN + stache("#ECECEC", 0.6))
+    GM.caped_person("wilhelm_k", flag_pru, dict(coat="#22306E", pants="#F1EAD6", head=SKIN, rarm=-40, larm=150, face="smile", beard="chops", beard_c="#ECECEC"), arms_extra=CROWN + stache("#ECECEC", 0.6))
     # France: furious in 1870, pointing at the room in 1919
     GM.caped_person("fr_angry", GM.flag_fra, dict(coat="#22306E", pants="#C8102E", head=SKIN, rarm=-70, larm=-110, face="panic", stressed=True), arms_extra=KEPI)
     GM.caped_person("fr_point", GM.flag_fra, dict(coat="#2B2B33", pants="#2B2B33", head=SKIN, rarm=-10, larm=150, face="flat"), arms_extra=stache("#ECECEC", 0.6) + f'<path d="M{CX - HR:.0f},{HY - HR * 0.3:.0f} Q{CX:.0f},{HY - HR * 1.3:.0f} {CX + HR:.0f},{HY - HR * 0.3:.0f}" fill="#ECECEC" stroke="{INK}" stroke-width="4"/>')

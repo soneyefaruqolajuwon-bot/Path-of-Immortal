@@ -28,7 +28,7 @@ canvas{{{"height:calc(100% - 64px);max-width:100%;aspect-ratio:9/16;" if SHORT e
 body.render #wrap{{padding:0}} body.render canvas{{height:auto;width:{1080 if SHORT else 1920}px;border-radius:0;box-shadow:none}}
 </style></head><body>
 <div id="wrap"><canvas id="cv" width="{1080 if SHORT else 1920}" height="{1920 if SHORT else 1080}"></canvas>
-<div id="ctl"><button id="play" aria-label="Play">▶</button><input id="bar" type="range" min="0" max="377.98" step="0.01" value="0"></div></div>
+<div id="ctl"><button id="play" aria-label="Play">▶</button><input id="bar" type="range" min="0" max="379.05" step="0.01" value="0"></div></div>
 <audio id="aud" preload="auto"></audio>
 <script>if(location.search.includes('render'))document.body.classList.add('render');
 window.ASSETS={json.dumps(assets)};{'window.VERTICAL=true;window.SHORT_END=74.6;' if SHORT else audio_js}</script>

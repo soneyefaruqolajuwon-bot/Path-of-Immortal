@@ -434,12 +434,12 @@ function chWar(ctx, t) {   // 251.33–335.54  (#1)
     pinLabel(ctx, c, 8.68, 50.11, 'FRANKFURT PARLIAMENT', pop(t - 259.8) * popOut(273.6 - t), { dy: 60 });
     person(ctx, 'liberal', 420, 920, 240, { k: win(t, 256.62, 273.6) });
     scrollDoc(ctx, 700, 520, 0.7, win(t, 260.6, 262.0), 'CONSTITUTION', { rot: -6 });
-    person(ctx, 'fw4', 1500, 920, 240, { k: win(t, 262.48, 273.6) }); chip(ctx, 'KING OF PRUSSIA', 1250, 700, win(t, 262.48, 266.4), { size: 28 });
+    person(ctx, t < 270.65 ? 'fw4' : 'wilhelm_k', 1500, 920, 240, { k: win(t, 262.48, 273.6) * (t > 270.65 ? 1 + 0.06 * Math.max(0, 1 - (t - 270.65) * 5) : 1) }); puff(ctx, 1500, 640, 200, clamp((t - 270.6) / 0.4), 4); chip(ctx, 'KING OF PRUSSIA', 1250, 700, win(t, 262.48, 266.4), { size: 28 });
     chip(ctx, 'OFFERED: THE CROWN 👑', W / 2, 150, win(t, 261.58, 263.4), { size: 40, stroke: C.yellow });
     bubble(ctx, 1500, 420, 'A CROWN FROM THE GUTTER!', 32, [20, 70], win(t, 264.29, 268.5)); stamp(ctx, 'REFUSED', 1500, 300, t, 263.48, { size: 60, until: 268.5, bg: 'rgba(255,255,255,0.9)' });
     chip(ctx, 'NOT FROM ORDINARY PEOPLE', W / 2, 150, win(t, 266.54, 269.2), { size: 40 });
     kinetic(ctx, 'SO PRUSSIA WAITED… ⏳', 160, win(t, 269.32, 270.4), 80);
-    if (t > 270.3) { for (let i = 0; i < 7; i++) person(ctx, 'soldier', -150 + i * 150 + easeOut((t - 270.4) / 1.5) * 260, 940, 150, { k: pop(t - 270.4 - i * 0.05), sq: 0.04 * Math.sin(t * 10 + i) }); kinetic(ctx, '…FOR A CROWN FROM AN ARMY', 160, win(t, 270.48, 273.6), 76); chip(ctx, '(IT WENT TO HIS BROTHER, WILHELM I)', W / 2, 260, win(t, 271.3, 273.6), { size: 30, stroke: C.yellow }); }
+    if (t > 270.3) { for (let i = 0; i < 7; i++) person(ctx, 'soldier', -150 + i * 150 + easeOut((t - 270.4) / 1.5) * 260, 940, 150, { k: pop(t - 270.4 - i * 0.05), sq: 0.04 * Math.sin(t * 10 + i) }); kinetic(ctx, '…ITS NEXT KING GOT ONE FROM AN ARMY', 160, win(t, 270.48, 273.6), 76); chip(ctx, 'HIS BROTHER, WILHELM I', 1500, 470, win(t, 270.75, 273.6), { size: 30, stroke: C.yellow }); }
   } else if (t < 285.32) {   // Bismarck: iron and blood
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3A1418'); g.addColorStop(1, '#14080A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     for (let r = 0; r < 4; r++) { ctx.fillStyle = `rgba(122,31,31,${0.5 - r * 0.08})`; ctx.beginPath(); ctx.ellipse(W / 2, 1200 + r * 40, 1100 - r * 120, 420 - r * 40, 0, Math.PI, 2 * Math.PI); ctx.fill(); }
@@ -545,10 +545,12 @@ const QUESTION = 'WHICH MOMENT MATTERED MOST? 👇';
 const NOSUBS = new URLSearchParams(location.search).has('nosubs');
 function drawText(ctx, t) { if (NOSUBS) return; for (const [t0, t1, txt] of CAPTIONS) { const k = win(t, t0, t1, .2, .14); if (k > 0) styledText(ctx, txt, W / 2, CAPTION.y + 80, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 1700 }); } }
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .5, H * .45, W / 2, H * .5, H * 1.0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+// v2 voice: the 1848 line was re-recorded ('So Prussia waited… and its next king…'), 1.070 s longer; scenes keep their original clock
+function storyT(t) { if (t <= 269.175) return t; if (t <= 274.89) return 269.175 + (t - 269.175) * (4.645 / 5.715); return t - 1.07; }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  scene(ctx, t); vignette(ctx); if (t < 371.3) drawText(ctx, t);
-  if (t > 371.6) styledText(ctx, QUESTION, W / 2, 620, 64, { k: pop(t - 371.6), fill: C.yellow, stroke: C.goldDark, rot: -2 });
+  const ts = storyT(t); scene(ctx, ts); vignette(ctx); if (ts < 371.3) drawText(ctx, t);
+  if (ts > 371.6) styledText(ctx, QUESTION, W / 2, 620, 64, { k: pop(ts - 371.6), fill: C.yellow, stroke: C.goldDark, rot: -2 });
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;
