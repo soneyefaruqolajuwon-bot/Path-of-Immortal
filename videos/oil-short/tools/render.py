@@ -21,6 +21,7 @@ VO_DELAY, VO_TAIL = 0.06, 0.25
 END_HOLD = 2.2          # ~1.5 s card (question already on screen during the last line) + 0.7 s glide into frame 1
 
 SFX_CUES = [
+    (57.25, "boing", 0),
     (0.05, "whoosh", 0),
     (0.22, "slap", 0),
     (0.50, "tick", 0),

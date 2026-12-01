@@ -353,6 +353,7 @@ function sCrash(ctx, t) {   // 48.02–56.82: the crash and hyperinflation
 function sBots(ctx, t) {   // 56.82–66.15: the twist — Botswana
   const c = { ...CAM.afr, z: CAM.afr.z * (1 + 0.02 * clamp((t - 56.8) / 9)) }; baseMap(ctx, c, 'afr');
   fillC(ctx, c, 'bwa', '#75AADB', 0.85 * clamp((t - 58.34) / 0.4), '#E0F2FF');
+  if (t > 57.2 && t < 58.7) { silhouette(ctx, g => fillC(g, c, 'bwa', '#75AADB', 1), clamp((t - 58.34) / 0.3)); const [qx, qy] = P(c, 24.0, -22.2); styledText(ctx, '?', qx, qy, 150, { k: pop(t - 57.3) * popOut(58.3 - t), fill: C.yellow, stroke: C.goldDark }); }
   goldLabel(ctx, 'BOTSWANA', ...P(c, 23.2, -23.4), 72, pop(t - 58.34)); flagPin(ctx, 'bwa', ...P(c, 24.0, -19.4), 44, pop(t - 58.5));
   [[24.73, -24.6, 'JWANENG'], [25.37, -21.31, 'ORAPA']].forEach(([lo, la, n], i) => { const [x, y] = P(c, lo, la); emo(ctx, '💎', x, y, 70, pop(t - 59.71 - i * 0.15)); chip(ctx, n, x, y + 70, pop(t - 59.9 - i * 0.15), { size: 26 }); });
   kinetic(ctx, 'THE STRANGE PART…', 300, win(t, 57.06, 58.3), 80);
