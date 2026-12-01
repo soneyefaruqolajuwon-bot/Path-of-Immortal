@@ -299,10 +299,11 @@ function drawText(ctx, t) { if (NOSUBS) return; for (const [t0, t1, txt] of CAPT
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .5, H * .45, W / 2, H * .5, H * 1.0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  t = t < 38.51 ? t : t + 19.47;   // the 'giants' list was cut: the rest of the storyboard keeps its old clock
   const st = t < SUB0 ? t : t < SUB0 + SUBD ? -1 : t - SUBD;
   if (st < 0) chSubscribe(ctx, t); else scene(ctx, st);
-  for (const tc of [SUB0, SUB0 + SUBD]) { const d = t - tc; if (d > -0.15 && d < 0.15) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.15; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
-  vignette(ctx); if (st < 423.2) drawText(ctx, t);
+  for (const tc of [38.51 + 19.47, SUB0, SUB0 + SUBD]) { const d = t - tc; if (d > -0.15 && d < 0.15) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.15; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+  vignette(ctx); if (st < 423.2) drawText(ctx, t < 38.51 + 19.47 ? t : t - 19.47);
   if (st > 423.6) styledText(ctx, QUESTION, W / 2, 620, 58, { k: pop(st - 423.6), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1700 });
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }

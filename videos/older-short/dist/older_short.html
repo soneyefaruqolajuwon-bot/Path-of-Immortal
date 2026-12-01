@@ -319,18 +319,19 @@ function highChair(ctx, x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate
   ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(-60, -330); ctx.moveTo(90, 0); ctx.lineTo(60, -330); ctx.stroke(); ctx.fillRect(-120, -360, 240, 30); ctx.strokeRect(-120, -360, 240, 30); ctx.restore(); }
 
 // ------------------------------------------------------------------ the party (all times on the voiceover clock)
-const CAMS = { gb: { ...cam(-2.5, 54.5, 120, 1060), key: 'eur' }, np: { ...cam(84, 28.3, 150, 1000), key: 'asia' }, atl: { ...cam(-35, 33, 11, 900), key: 'wide' }, ita: { ...cam(12.4, 43.0, 260, 860), key: 'ita' } };
+let RT = 0;   // raw voice clock, so idle motion never slows down during a time-stretched beat
+const CAMS = { mo: { ...cam(-6.5, 31.5, 95, 1000), key: 'eur' }, gb: { ...cam(-2.5, 54.5, 120, 1060), key: 'eur' }, np: { ...cam(84, 28.3, 150, 1000), key: 'asia' }, atl: { ...cam(-35, 33, 11, 900), key: 'wide' }, ita: { ...cam(12.4, 43.0, 260, 860), key: 'ita' } };
 const POS = { gb: 380, np: 545, ma: 715, us: 905, sm: 610 }, GW = 290;
 const SMX = t => t > 28.39 ? lerp(DOOR.x + DOOR.w / 2, POS.sm, easeOut(clamp((t - 28.39) / 1.6))) : DOOR.x + DOOR.w / 2;
 function guests(ctx, t, al) {
   const top = FLOOR - GW * 1.86;
-  if (t > 7.74) { const [x, b] = enter(t, 7.74, POS.gb); person(ctx, 'gb', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4) }); ageBadge(ctx, POS.gb, top, '319', pop(t - 10.3) * al); sparkle(ctx, t, 7.74, 145, 1000); }
-  if (t > 14.09) { const [x, b] = enter(t, 14.09, POS.np); person(ctx, 'np', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 1) }); ageBadge(ctx, POS.np, top - 20, '258', pop(t - 16.6) * al); sparkle(ctx, t, 14.09, 145, 1000); }
-  if (t > 19.77) { const [x, b] = enter(t, 19.77, POS.ma); person(ctx, 'ma', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 2) }); ageBadge(ctx, POS.ma, top, '1,238', pop(t - 20.6) * al); sparkle(ctx, t, 19.77, 145, 1000); }
+  if (t > 7.74) { const [x, b] = enter(t, 7.74, POS.gb); person(ctx, 'gb', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(RT * 4) }); ageBadge(ctx, POS.gb, top, '319', pop(t - 10.3) * al); sparkle(ctx, t, 7.74, 145, 1000); }
+  if (t > 14.09) { const [x, b] = enter(t, 14.09, POS.np); person(ctx, 'np', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(RT * 4 + 1) }); ageBadge(ctx, POS.np, top - 20, '258', pop(t - 16.6) * al); sparkle(ctx, t, 14.09, 145, 1000); }
+  if (t > 19.77) { const [x, b] = enter(t, 19.77, POS.ma); person(ctx, 'ma', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(RT * 4 + 2) }); ageBadge(ctx, POS.ma, top, '1,238', pop(t - 20.6) * al); sparkle(ctx, t, 19.77, 145, 1000); }
 }
 function america(ctx, t) {
   const u = clamp((t - 5.0) / 1.4), x = lerp(640, POS.us, easeIO(u)), w = lerp(380, 330, easeIO(u));
-  if (t <= 41.19) { const sh = t > 39.2 ? lerp(1, 0.8, clamp((t - 39.2) / 1.8)) : 1; person(ctx, 'us_party', x, FLOOR, w * sh, { sq: 0.02 * Math.sin(t * 5) }); ageBadge(ctx, x, FLOOR - w * sh * 1.9, '250', t < 5 ? pop(t - 1.02) : 1, '#FFFFFF'); }
+  if (t <= 41.19) { const sh = t > 39.2 ? lerp(1, 0.8, clamp((t - 39.2) / 1.8)) : 1; person(ctx, 'us_party', x, FLOOR, w * sh, { sq: 0.02 * Math.sin(RT * 5) }); ageBadge(ctx, x, FLOOR - w * sh * 1.9, '250', t < 5 ? pop(t - 1.02) : 1, '#FFFFFF'); }
   else { highChair(ctx, x, FLOOR, pop(t - 41.1)); person(ctx, 'us_baby', x, FLOOR - 330, 210, { k: pop(t - 41.19), sq: 0.03 * Math.sin(t * 7) }); ageBadge(ctx, x, FLOOR - 750, '250 👶', pop(t - 41.4), '#FFFFFF'); }
 }
 function sParty(ctx, t, extra, bg) {
@@ -449,7 +450,8 @@ function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  const st = storyT(t); scene(ctx, st); vignette(ctx); if (st < QT) drawText(ctx, t);
+  RT = t; const st = storyT(t); scene(ctx, st); vignette(ctx); if (st < QT) drawText(ctx, t);
+  if (t > 20.0 && t < 23.0) mapCard(ctx, 640, 470, 380, 280, CAMS.mo, pop(t - 20.1) * popOut(22.95 - t), g => { fillC(g, CAMS.mo, 'mar', '#E0B43A', 0.95, '#FFF2B0'); });
   bigAge(ctx, t, 21.1, 0.9, 1238, 22.8, 'YEARS OLD', 310);
   if (st > QT) { const y = st < END ? 1440 : lerp(1440, 830, easeIO((st - END) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 54, { k: pop(st - QT), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1000 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
