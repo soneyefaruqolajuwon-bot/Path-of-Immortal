@@ -271,6 +271,19 @@ function chRule(ctx, t) {   // 397.87–429.91
   kinetic(ctx, 'STILL THE NEW PART OF TOWN', 160, pop(t - 421.89), 80);
   if (t > 423.2) { const kc = clamp((t - 423.3) / 0.4); dim(ctx, 0.88 * kc); title(ctx, 'OLDER THAN THE USA', 300, pop(t - 423.4), 110); seal(ctx, 1700, 860, pop(t - 424.0)); chip(ctx, 'SUBSCRIBE FOR MORE MAP MYSTERIES', 640, 900, pop(t - 424.2), { size: 34, stroke: C.yellow }); }
 }
+// ------------------------------------------------------------------ the subscribe break (raw clock 193.06–202.53)
+const SUB0 = 193.06, SUBD = 9.47;
+function chSubscribe(ctx, t) {
+  darkBg(ctx, '#3A1418', '#160A0C'); countRow(ctx, t, 4);
+  person(ctx, 'sultan', 420, 1000, 300, { k: pop(t - 193.3), sq: 0.02 * Math.sin(t * 5) }); chip(ctx, '1777: ONE OF THE FIRST TO RECOGNIZE THE US', 420, 470, win(t, 194.15, 196.8), { size: 28 });
+  seal(ctx, 1560, 330, pop(t - 196.94)); chip(ctx, 'RECOGNIZE THIS CHANNEL 👀', 1500, 500, pop(t - 197.43), { size: 34, stroke: C.yellow });
+  const press = clamp((t - 198.15) / 0.25), done = t > 199.13, k = pop(t - 197.58);
+  if (k > 0) { ctx.save(); ctx.translate(1000, 720); ctx.scale(k * (1 - 0.08 * press * (1 - clamp((t - 198.4) / 0.3))), k); ctx.fillStyle = done ? '#5A5A5F' : '#E62117'; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-300, -80, 600, 160, 80); ctx.fill(); ctx.stroke(); ctx.restore();
+    styledText(ctx, done ? 'SUBSCRIBED ✓' : '▶ SUBSCRIBE', 1000, 724, 64, { k, fill: '#FFF', shadow: 0 }); }
+  if (t > 198.0 && t < 198.9) emo(ctx, '👆', 1080, 820 - 30 * Math.sin(clamp((t - 198.0) / 0.4) * Math.PI), 110, 1);
+  chip(ctx, '1 SECOND · FREE', 1000, 900, pop(t - 199.8), { size: 40, stroke: C.yellow });
+  if (t > 200.3) { scrollDoc(ctx, 1560, 760, 0.9, pop(t - 200.34), 'TREATY'); redX(ctx, 1560, 760, 170, clamp((t - 200.5) / 0.3)); chip(ctx, 'NO TREATY REQUIRED', 1560, 930, pop(t - 200.78), { size: 32 }); }
+}
 // ------------------------------------------------------------------ storyboard
 const CUTS = [22.93, 38.51, 50.8, 57.98, 62.77, 74.56, 84.53, 94.02, 98.03, 114.99, 130.44, 140.98, 145.43, 162.89, 179.39, 186.9, 193.06, 198.21, 220.95, 243.53, 250.2, 258.33, 265.24, 327.75, 332.9, 349.14, 360.17, 375.62, 385.79, 397.87, 417.92];
 function scene(ctx, t) {
@@ -286,8 +299,11 @@ function drawText(ctx, t) { if (NOSUBS) return; for (const [t0, t1, txt] of CAPT
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .5, H * .45, W / 2, H * .5, H * 1.0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  scene(ctx, t); vignette(ctx); if (t < 423.2) drawText(ctx, t);
-  if (t > 423.6) styledText(ctx, QUESTION, W / 2, 620, 58, { k: pop(t - 423.6), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1700 });
+  const st = t < SUB0 ? t : t < SUB0 + SUBD ? -1 : t - SUBD;
+  if (st < 0) chSubscribe(ctx, t); else scene(ctx, st);
+  for (const tc of [SUB0, SUB0 + SUBD]) { const d = t - tc; if (d > -0.15 && d < 0.15) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.15; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+  vignette(ctx); if (st < 423.2) drawText(ctx, t);
+  if (st > 423.6) styledText(ctx, QUESTION, W / 2, 620, 58, { k: pop(st - 423.6), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1700 });
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;

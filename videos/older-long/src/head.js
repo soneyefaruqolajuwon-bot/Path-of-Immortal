@@ -1,6 +1,6 @@
 /* The resource curse — Mapheld 16:9 long-form. */
 'use strict';
-const W = 1920, H = 1080, DURATION = 429.91;
+const W = 1920, H = 1080, DURATION = 439.38;
 const C = {
   ocean: '#1E4D5C', land: '#8A855C', landDim: '#6E6B50', coast: '#2C3531', halo: '#2C6A78', ink: '#141416',
   gold: '#F4D03F', goldDark: '#3A2A08', yellow: '#FFD43B', cyan: '#25E3FF', white: '#FFFFFF', red: '#E63946',
