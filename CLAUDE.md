@@ -1,5 +1,6 @@
 # House rules for this repo's video projects (videos/)
 
+- **Use your own judgment, every time.** Pick and do what is genuinely best for the video's performance, even when it differs from what the user suggested or pasted (briefs, other AI feedback, palettes, titles). Say plainly what you chose instead and why, in one line. Give one clear recommendation, not a menu, unless the choice is genuinely the user's (e.g. titles, where options plus a recommended pick are the rule).
 - **Fix script mistakes immediately.** When the user's script contains a factual error, correct it directly in the
   script you hand back (voiceover lines, captions, aligner text) and briefly say what changed and why. Don't just flag it.
 - **Voice speed is always 1.2x.** Every ElevenLabs recording is sped up 1.2x (pitch-preserving) before syncing.
