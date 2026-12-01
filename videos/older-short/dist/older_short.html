@@ -266,133 +266,151 @@ function vault(ctx, x, y, s, k, t) { if (k <= 0) return; ctx.save(); ctx.transla
   ctx.save(); ctx.rotate(t * 0.8); ctx.lineWidth = 9; for (let i = 0; i < 3; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-80, 0); ctx.lineTo(80, 0); ctx.stroke(); } ctx.restore();
   ctx.fillStyle = '#2B2F33'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, 7); ctx.fill(); ctx.fillStyle = '#1E1E22'; ctx.fillRect(-120, 150, 40, 22); ctx.fillRect(80, 150, 40, 22); ctx.restore(); }
 
-// ------------------------------------------------------------------ party kit
-const DOOR = { x: 30, y: 640, w: 230, h: 650 }, FLOOR = 1290;
+// ------------------------------------------------------------------ party kit (the room lives in "world" coords; a camera pushes in and out)
+const DOOR = { x: 30, y: 600, w: 230, h: 650 }, FLOOR = 1250;
+const KEYS = [[0, 1.4, 600, 1000], [4.6, 1.4, 600, 1000], [5.8, 1.1, 560, 960],
+  [7.45, 1.1, 560, 960], [7.9, 1.45, 300, 1010], [9.2, 1.45, 330, 1010], [10.0, 1.1, 560, 960],
+  [11.0, 1.1, 560, 960], [11.5, 1.4, 500, 1010], [13.4, 1.4, 500, 1010], [13.9, 1.1, 560, 960],
+  [14.0, 1.1, 560, 960], [14.4, 1.45, 400, 1010], [15.8, 1.45, 470, 1010], [16.6, 1.1, 560, 960],
+  [19.5, 1.1, 560, 960], [19.9, 1.45, 520, 1010], [20.85, 1.45, 600, 1010], [21.2, 1.1, 560, 960],
+  [26.5, 1.1, 560, 960], [28.2, 1.35, 300, 1000], [29.8, 1.35, 460, 1000], [31.5, 1.4, 590, 990], [33.15, 1.4, 590, 990], [36.0, 1.1, 560, 960],
+  [38.5, 1.1, 560, 960], [40.6, 1.55, 870, 950], [42.1, 1.55, 870, 950], [42.7, 1.1, 560, 960], [43.4, 1.1, 560, 960], [44.2, 1.4, 340, 1000], [47.2, 1.4, 380, 1000], [48.6, 1.1, 560, 960], [99, 1.1, 560, 960]];
+function camAt(t) { let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++; const [t0, z0, x0, y0] = KEYS[i], [t1, z1, x1, y1] = KEYS[i + 1]; const u = easeIO(clamp((t - t0) / Math.max(0.01, t1 - t0)));
+  return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)) * (1 + 0.006 * Math.sin(t * 0.9)), lerp(x0, x1, u) + 4 * Math.sin(t * 0.7), lerp(y0, y1, u)]; }
+function worldM(t) { const [z, fx, fy] = camAt(t); return new DOMMatrix().translate(W / 2, H / 2).scale(z).translate(-fx, -fy); }
 function room(ctx, t) {
-  const g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#3E2A4F'); g.addColorStop(1, '#6A4A6E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, FLOOR);
-  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#FFF'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 0, 30, FLOOR); ctx.restore();
-  ctx.fillStyle = '#7A4E2D'; ctx.fillRect(0, FLOOR, W, H - FLOOR); ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 4; for (let y = FLOOR + 40; y < H; y += 70) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  ctx.fillStyle = '#4A2E1A'; ctx.fillRect(0, FLOOR - 16, W, 20);
-  for (let row = 0; row < 2; row++) { const y0 = 170 + row * 70; ctx.strokeStyle = '#2A1A30'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, y0); ctx.quadraticCurveTo(W / 2, y0 + 60, W, y0); ctx.stroke();
-    for (let i = 0; i < 14; i++) { const u = (i + 0.5) / 14, x = u * W, y = y0 + 60 * 4 * u * (1 - u) * 0.5 + Math.sin(t * 2 + i) * 3; ctx.fillStyle = ['#E63946', '#F4D03F', '#3A86FF', '#2A9D8F'][(i + row) % 4]; ctx.beginPath(); ctx.moveTo(x - 26, y); ctx.lineTo(x + 26, y); ctx.lineTo(x, y + 46); ctx.closePath(); ctx.fill(); } }
+  const g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#4B2F63'); g.addColorStop(1, '#8A5A86'); ctx.fillStyle = g; ctx.fillRect(-700, -700, W + 1400, FLOOR + 700);
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#FFF'; for (let x = -690; x < W + 700; x += 90) ctx.fillRect(x, -700, 30, FLOOR + 700); ctx.restore();
+  ctx.fillStyle = '#8A5A33'; ctx.fillRect(-700, FLOOR, W + 1400, H); ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 4; for (let y = FLOOR + 40; y < H + 400; y += 70) { ctx.beginPath(); ctx.moveTo(-700, y); ctx.lineTo(W + 700, y); ctx.stroke(); }
+  ctx.fillStyle = '#4A2E1A'; ctx.fillRect(-700, FLOOR - 16, W + 1400, 20);
+  // bunting + a big banner + balloon bunches
+  for (let row = 0; row < 2; row++) { const y0 = 380 + row * 70; ctx.strokeStyle = '#2A1A30'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-300, y0); ctx.quadraticCurveTo(W / 2, y0 + 80, W + 300, y0); ctx.stroke();
+    for (let i = 0; i < 18; i++) { const u = (i + 0.5) / 18, x = -300 + u * (W + 600), y = y0 + 80 * 4 * u * (1 - u) * 0.5 + Math.sin(t * 2 + i) * 3; ctx.fillStyle = ['#E63946', '#F4D03F', '#3A86FF', '#2A9D8F'][(i + row) % 4]; ctx.beginPath(); ctx.moveTo(x - 26, y); ctx.lineTo(x + 26, y); ctx.lineTo(x, y + 46); ctx.closePath(); ctx.fill(); } }
+  for (const [bx, by, ph] of [[330, 760, 0], [1010, 720, 1.7]]) for (let i = 0; i < 3; i++) { const x = bx + (i - 1) * 46 + Math.sin(t * 1.5 + ph + i) * 6, y = by - i % 2 * 50 + Math.cos(t * 1.3 + i) * 5; ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 44); ctx.lineTo(bx, by + 200); ctx.stroke(); ctx.fillStyle = ['#E63946', '#F4D03F', '#3A86FF'][i]; ctx.beginPath(); ctx.ellipse(x, y, 34, 42, 0, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.stroke(); }
 }
 function door(ctx, t, open) {   // open 0..1
   const { x, y, w, h } = DOOR; ctx.fillStyle = '#4A2E1A'; ctx.fillRect(x - 18, y - 18, w + 36, h + 18);
-  ctx.fillStyle = '#1A1014'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = '#1A1014'; ctx.fillRect(x, y, w, h); if (open > 0.05) { ctx.save(); ctx.globalAlpha = 0.5 * open; const g = ctx.createRadialGradient(x + w / 2, y + h * 0.6, 20, x + w / 2, y + h * 0.6, 260); g.addColorStop(0, '#FFE9A8'); g.addColorStop(1, 'rgba(255,233,168,0)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.restore(); }
   const ww = w * Math.cos(open * 1.35); ctx.fillStyle = '#A8673A'; ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.fillRect(x, y, ww, h); ctx.strokeRect(x, y, ww, h);
   if (ww > 30) { ctx.strokeRect(x + ww * 0.15, y + 60, ww * 0.7, 220); ctx.strokeRect(x + ww * 0.15, y + 340, ww * 0.7, 240); ctx.fillStyle = '#F4D03F'; ctx.beginPath(); ctx.arc(x + ww * 0.85, y + h * 0.52, 12, 0, 7); ctx.fill(); ctx.stroke(); } }
-function knock(ctx, t, t0) { const e = t - t0; if (e < 0 || e > 1.4) return 0; return Math.sin(e * 40) * 4 * (e < 0.25 || (e > 0.45 && e < 0.7) ? 1 : 0); }
+function knock(t, t0) { const e = t - t0; if (e < 0 || e > 1.4) return 0; return Math.sin(e * 40) * 5 * (e < 0.25 || (e > 0.45 && e < 0.7) ? 1 : 0); }
 function cake(ctx, x, y, s, t, k = 1) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k); ctx.strokeStyle = C.ink; ctx.lineWidth = 5;
   ctx.fillStyle = '#E9D9B4'; ctx.fillRect(-150, 0, 300, 20); ctx.strokeRect(-150, 0, 300, 20); ctx.fillStyle = '#6B3A1A'; ctx.fillRect(-120, 20, 18, 160); ctx.fillRect(102, 20, 18, 160);
   ctx.fillStyle = '#F7A8C4'; ctx.beginPath(); ctx.roundRect(-110, -110, 220, 110, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.roundRect(-80, -190, 160, 80, 12); ctx.fill(); ctx.stroke();
   setFont(ctx, 'Montserrat', 54); ctx.fillStyle = '#B22234'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('250', 0, -56);
   for (let i = 0; i < 5; i++) { const cx = -60 + i * 30; ctx.fillStyle = ['#3A86FF', '#E63946', '#F4D03F', '#2A9D8F', '#3A86FF'][i]; ctx.fillRect(cx - 5, -240, 10, 50); ctx.strokeRect(cx - 5, -240, 10, 50); const f = 1 + 0.2 * Math.sin(t * 15 + i); ctx.fillStyle = '#FFB13B'; ctx.beginPath(); ctx.ellipse(cx, -254, 7, 13 * f, 0, 0, 7); ctx.fill(); }
   ctx.restore(); }
-function ageTag(ctx, t, t0, dur, n, x, y, size = 64, col = C.yellow) { odometer(ctx, t, t0, dur, 0, n, v => fmt(Math.round(v)), x, y, size, { fill: col, stroke: C.goldDark, rot: -4 }); }
-function enter(t, t0, x1, d = 0.7) { const u = clamp((t - t0) / d); return [lerp(DOOR.x + DOOR.w / 2, x1, easeOut(u)), u < 1 ? -Math.abs(Math.sin(u * Math.PI * 3)) * 26 : 0]; }
-function mapCard(ctx, x, y, w, h, c, k, draw) {   // a little framed map inset
-  if (k <= 0.001) return; ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(k, k); ctx.translate(-x - w / 2, -y - h / 2);
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.roundRect(x + 8, y + 10, w, h, 22); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.clip(); ctx.translate(x, y); ctx.scale(w / W, h / H);
+function ageBadge(ctx, x, y, txt, k, col = '#F4D03F') { if (k <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); setFont(ctx, 'Montserrat', 40); const w = ctx.measureText(txt).width + 44;
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.roundRect(-w / 2 + 4, -30, w, 64, 32); ctx.fill(); ctx.fillStyle = '#141416'; ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-w / 2, -34, w, 64, 32); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 0); ctx.restore(); }
+function bigAge(ctx, t, t0, dur, n, until, label, x = W / 2) { if (t < t0 || t > until + 0.3) return; const k = popOut(until + 0.3 - t, 0.3);
+  odometer(ctx, t, t0, dur, 0, n, v => fmt(Math.round(v)), x, 420, 140, { k, rot: -4 }); chip(ctx, label, x, 540, pop(t - t0 - dur * 0.6) * k, { size: 40 }); }
+function sparkle(ctx, t, t0, x, y) { const e = t - t0; if (e < 0 || e > 0.9) return; const u = e / 0.9; ctx.save(); ctx.globalAlpha = 1 - u; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r = 40 + u * 220; ctx.fillStyle = ['#F4D03F', '#FFF', '#E63946'][i % 3]; starPath(ctx, x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8, 16 * (1 - u * 0.5)); ctx.fill(); } ctx.restore(); }
+function enter(t, t0, x1, d = 0.75) { const u = clamp((t - t0) / d); return [lerp(DOOR.x + DOOR.w / 2, x1, easeOut(u)), u < 1 ? -Math.abs(Math.sin(u * Math.PI * 3)) * 30 : 0]; }
+function mapCard(ctx, x, y, w, h, c, k, draw) {   // a little framed map inset (screen coords)
+  if (k <= 0.001) return; ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(k, k); ctx.rotate(-0.025); ctx.translate(-x - w / 2, -y - h / 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.roundRect(x + 10, y + 12, w, h, 24); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 24); ctx.clip(); ctx.translate(x, y); ctx.scale(w / W, h / H);
   baseMap(ctx, c, c.key); draw(ctx); ctx.restore();
-  ctx.strokeStyle = C.gold; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.stroke(); ctx.restore(); }
-function confetti(ctx, t, t0, n = 40) { const r = rnd(11); for (let i = 0; i < n; i++) { const x = r() * W, sp = 180 + r() * 220, ph = r(); const y = ((t - t0) * sp + ph * 1400) % 1400; ctx.save(); ctx.translate(x + Math.sin(t * 3 + i) * 20, y); ctx.rotate(t * 4 + i); ctx.fillStyle = ['#E63946', '#F4D03F', '#3A86FF', '#2A9D8F', '#FFF'][i % 5]; ctx.fillRect(-8, -4, 16, 8); ctx.restore(); } }
+  ctx.strokeStyle = C.gold; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(x, y, w, h, 24); ctx.stroke(); ctx.restore(); }
+function confetti(ctx, t, t0, n = 46) { const r = rnd(11); for (let i = 0; i < n; i++) { const x = r() * W, sp = 180 + r() * 220, ph = r(); const y = ((t - t0) * sp + ph * 1500) % 1500; ctx.save(); ctx.translate(x + Math.sin(t * 3 + i) * 20, y); ctx.rotate(t * 4 + i); ctx.fillStyle = ['#E63946', '#F4D03F', '#3A86FF', '#2A9D8F', '#FFF'][i % 5]; ctx.fillRect(-9, -5, 18, 10); ctx.restore(); } }
 function spot(ctx, a, x, y, r) { if (a <= 0) return; ctx.save(); const g = ctx.createRadialGradient(x, y, r * 0.3, x, y, r); g.addColorStop(0, 'rgba(5,4,10,0)'); g.addColorStop(1, `rgba(5,4,10,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function highChair(ctx, x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.fillStyle = '#F4D03F';
   ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(-60, -330); ctx.moveTo(90, 0); ctx.lineTo(60, -330); ctx.stroke(); ctx.fillRect(-120, -360, 240, 30); ctx.strokeRect(-120, -360, 240, 30); ctx.restore(); }
 
 // ------------------------------------------------------------------ the party (all times on the voiceover clock)
 const CAMS = { gb: { ...cam(-2.5, 54.5, 120, 1060), key: 'eur' }, np: { ...cam(84, 28.3, 150, 1000), key: 'asia' }, atl: { ...cam(-35, 33, 11, 900), key: 'wide' }, ita: { ...cam(12.4, 43.0, 260, 860), key: 'ita' } };
-const POS = { gb: 360, np: 510, ma: 680, us: 880 };
-function guests(ctx, t, o = {}) {   // everyone already in the room, drawn back-to-front
-  const al = o.alpha ?? 1, sw = 290;
-  if (t > 7.74) { const [x, b] = enter(t, 7.74, POS.gb); person(ctx, 'gb', x, FLOOR + b, sw, { alpha: al }); if (t > 9.3) ageTag(ctx, t, 9.33, 0.8, 319, POS.gb, 700, 58); }
-  if (t > 14.09) { const [x, b] = enter(t, 14.09, POS.np); person(ctx, 'np', x, FLOOR + b, sw, { alpha: al }); if (t > 14.8) ageTag(ctx, t, 14.82, 0.8, 258, POS.np, 700, 58); }
-  if (t > 19.77) { const [x, b] = enter(t, 19.77, POS.ma); person(ctx, 'ma', x, FLOOR + b, sw, { alpha: al }); }
+const POS = { gb: 380, np: 545, ma: 715, us: 905, sm: 610 }, GW = 290;
+const SMX = t => t > 28.39 ? lerp(DOOR.x + DOOR.w / 2, POS.sm, easeOut(clamp((t - 28.39) / 1.6))) : DOOR.x + DOOR.w / 2;
+function guests(ctx, t, al) {
+  const top = FLOOR - GW * 1.86;
+  if (t > 7.74) { const [x, b] = enter(t, 7.74, POS.gb); person(ctx, 'gb', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4) }); ageBadge(ctx, POS.gb, top, '319', pop(t - 10.3) * al); sparkle(ctx, t, 7.74, 145, 1000); }
+  if (t > 14.09) { const [x, b] = enter(t, 14.09, POS.np); person(ctx, 'np', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 1) }); ageBadge(ctx, POS.np, top - 20, '258', pop(t - 16.6) * al); sparkle(ctx, t, 14.09, 145, 1000); }
+  if (t > 19.77) { const [x, b] = enter(t, 19.77, POS.ma); person(ctx, 'ma', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 2) }); ageBadge(ctx, POS.ma, top, '1777 🎴', pop(t - 21.3) * al, '#E0B43A'); sparkle(ctx, t, 19.77, 145, 1000); }
 }
 function america(ctx, t) {
-  const u = clamp((t - 5.6) / 1.4), x = lerp(640, POS.us, easeIO(u)), w = lerp(420, 330, easeIO(u));
-  const baby = t > 41.19; if (!baby) { const sh = t > 39.2 ? lerp(1, 0.75, clamp((t - 39.2) / 1.8)) : 1; person(ctx, 'us_party', x, FLOOR, w * sh, { sq: 0.02 * Math.sin(t * 5) }); }
-  else { highChair(ctx, x, FLOOR, pop(t - 41.1)); person(ctx, 'us_baby', x, FLOOR - 330, 210, { k: pop(t - 41.19) }); }
+  const u = clamp((t - 5.0) / 1.4), x = lerp(640, POS.us, easeIO(u)), w = lerp(380, 330, easeIO(u));
+  if (t <= 41.19) { const sh = t > 39.2 ? lerp(1, 0.8, clamp((t - 39.2) / 1.8)) : 1; person(ctx, 'us_party', x, FLOOR, w * sh, { sq: 0.02 * Math.sin(t * 5) }); ageBadge(ctx, x, FLOOR - w * sh * 1.9, '250', t < 5 ? pop(t - 1.02) : 1, '#FFFFFF'); }
+  else { highChair(ctx, x, FLOOR, pop(t - 41.1)); person(ctx, 'us_baby', x, FLOOR - 330, 210, { k: pop(t - 41.19), sq: 0.03 * Math.sin(t * 7) }); ageBadge(ctx, x, FLOOR - 750, '250 👶', pop(t - 41.4), '#FFFFFF'); }
 }
-function sParty(ctx, t) {
-  const kn = knock(ctx, t, 4.89) + knock(ctx, t, 42.27);
-  room(ctx, t); ctx.save(); ctx.translate(kn, 0);
-  let open = 0; if (t > 7.6 && t < 13.9) open = clamp((t - 7.6) / 0.25) * clamp((13.9 - t) / 0.4) + (t > 13.5 ? clamp((t - 13.9) / 0.2) : 0);
-  for (const [a, b] of [[7.6, 9.2], [13.95, 15.2], [19.6, 21.0], [28.2, 30.0], [43.4, 60]]) if (t > a && t < b) open = Math.max(open, clamp((t - a) / 0.25) * clamp((b - t) / 0.4));
-  door(ctx, t, open); ctx.restore();
-  cake(ctx, 420, 1110, 0.85, t, t < 7.0 ? 1 : popOut(7.3 - t)); if (t < 7.3) confetti(ctx, t, 0);
-  guests(ctx, t, { alpha: t > 27.0 && t < 38.4 ? 0.55 : 1 });
-  america(ctx, t);
+function sParty(ctx, t, extra) {
+  const M = worldM(t), kn = knock(t, 4.89) + knock(t, 42.27);
+  ctx.save(); ctx.setTransform(M); room(ctx, t);
+  let open = 0; for (const [a, b] of [[7.6, 9.2], [13.95, 15.2], [19.6, 21.0], [28.2, 30.0], [43.4, 60]]) if (t > a && t < b) open = Math.max(open, clamp((t - a) / 0.25) * clamp((b - t) / 0.4));
+  ctx.save(); ctx.translate(kn, 0); door(ctx, t, open); ctx.restore();
+  cake(ctx, 400, 1080, 0.85, t, t < 6.6 ? 1 : popOut(6.9 - t));
+  guests(ctx, t, t > 27.0 && t < 36.4 ? 0.5 : 1); america(ctx, t); if (extra) extra(ctx, M);
+  ctx.restore(); return M;
 }
 function sIntro(ctx, t) {   // 0–7.18
-  sParty(ctx, t);
-  kinetic(ctx, 'AMERICA TURNED 250 🎂', 330, t < 4.7 ? 1 : popOut(4.9 - t), 88);
-  if (t > 4.8) { chip(ctx, 'KNOCK KNOCK 🚪', 300, 540, win(t, 4.95, 7.1), { size: 40 }); kinetic(ctx, 'THE OLDER GUESTS…', 330, win(t, 5.41, 7.15), 84); }
+  sParty(ctx, t); if (t < 7.3) confetti(ctx, t, 0);
+  kinetic(ctx, 'AMERICA TURNED 250 🎂', 300, t < 4.7 ? 1 : popOut(4.9 - t), 92);
+  if (t > 4.8) { chip(ctx, 'KNOCK KNOCK 🚪', 300, 470, win(t, 4.95, 7.1), { size: 44 }); kinetic(ctx, 'THE OLDER GUESTS…', 300, win(t, 5.41, 7.15), 88); }
 }
 function sBritain(ctx, t) {   // 7.18–13.76
-  sParty(ctx, t);
-  mapCard(ctx, 620, 380, 400, 300, CAMS.gb, pop(t - 8.33) * popOut(10.5 - t), g => { fillC(g, CAMS.gb, 'gbr', '#E0B43A', 0.9, '#FFF2B0'); });
-  goldLabel(ctx, 'GREAT BRITAIN', 540, 300, 76, pop(t - 8.33) * popOut(10.6 - t));
-  if (t > 10.5) { person(ctx, 'franklin', 560, FLOOR, 230, { k: pop(t - 11.25) * popOut(13.7 - t) });
-    chip(ctx, 'FRANKLIN: BORN 1706', 560, 620, win(t, 11.6, 13.7), { size: 34, stroke: C.yellow }); chip(ctx, 'GREAT BRITAIN: 1707', 560, 500, win(t, 12.2, 13.7), { size: 34, bg: '#012169', stroke: '#FFF' });
-    kinetic(ctx, 'OLDER THAN BRITAIN?!', 330, win(t, 12.52, 13.7), 84); }
+  sParty(ctx, t, (g) => { if (t > 10.5) { person(g, 'franklin', 560, FLOOR, 240, { k: pop(t - 11.25) * popOut(13.7 - t), sq: 0.03 * Math.sin(t * 6) }); ageBadge(g, 560, FLOOR - 470, 'BORN 1706', pop(t - 11.67) * popOut(13.7 - t)); } });
+  goldLabel(ctx, 'GREAT BRITAIN', W / 2, 250, 80, pop(t - 8.33) * popOut(10.6 - t));
+  mapCard(ctx, 640, 470, 380, 280, CAMS.gb, pop(t - 8.4) * popOut(10.5 - t), g => { fillC(g, CAMS.gb, 'gbr', '#E0B43A', 0.9, '#FFF2B0'); });
+  bigAge(ctx, t, 9.33, 0.8, 319, 10.45, 'YEARS OLD', 310);
+  if (t > 10.5) { chip(ctx, 'GREAT BRITAIN: 1707', W / 2, 420, win(t, 12.2, 13.7), { size: 40, bg: '#012169', stroke: '#FFF' }); kinetic(ctx, 'OLDER THAN BRITAIN?!', 290, win(t, 12.52, 13.7), 88); }
 }
 function sNepal(ctx, t) {   // 13.76–19.66
-  sParty(ctx, t);
-  if (t > 14.0 && t < 17.0) { const r = rnd(2); for (let i = 0; i < 30; i++) { const x = 300 + r() * 360, y = 600 + ((t - 14) * (80 + r() * 60) + r() * 700) % 700; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(x, y, 4 + r() * 5, 0, 7); ctx.fill(); } }
-  mapCard(ctx, 620, 380, 400, 300, CAMS.np, pop(t - 14.09) * popOut(17.0 - t), g => { fillC(g, CAMS.np, 'npl', '#E0B43A', 0.95, '#FFF2B0'); });
-  goldLabel(ctx, 'NEPAL', 540, 300, 80, pop(t - 14.09) * popOut(16.0 - t));
-  chip(ctx, '1768 · 8 YEARS BEFORE THE US', 540, 330, win(t, 16.0, 18.4), { size: 40, stroke: C.yellow });
-  stamp(ctx, 'EARLY! 🏔️', 540, 330, t, 18.49, { size: 80, color: '#1E9E57', rot: -6, bg: 'rgba(255,255,255,0.92)', until: 19.6 });
+  sParty(ctx, t, (g) => { if (t > 14.0 && t < 17.2) { const r = rnd(2); for (let i = 0; i < 34; i++) { const x = 330 + r() * 400, y = 560 + ((t - 14) * (80 + r() * 60) + r() * 700) % 700; g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(x, y, 4 + r() * 6, 0, 7); g.fill(); } } });
+  goldLabel(ctx, 'NEPAL', W / 2, 250, 84, pop(t - 14.09) * popOut(16.0 - t));
+  mapCard(ctx, 640, 470, 380, 280, CAMS.np, pop(t - 14.2) * popOut(17.0 - t), g => { fillC(g, CAMS.np, 'npl', '#E0B43A', 0.95, '#FFF2B0'); });
+  bigAge(ctx, t, 14.82, 0.8, 258, 15.95, 'YEARS OLD', 310);
+  chip(ctx, '1768 · 8 YEARS BEFORE THE US', W / 2, 340, win(t, 16.0, 18.4), { size: 42, stroke: C.yellow });
+  stamp(ctx, 'EARLY! 🏔️', W / 2, 340, t, 18.49, { size: 84, color: '#1E9E57', rot: -6, bg: 'rgba(255,255,255,0.92)', until: 19.6 });
 }
 function sMorocco(ctx, t) {   // 19.66–26.47
-  if (t < 22.95) { sParty(ctx, t); goldLabel(ctx, 'MOROCCO', 540, 300, 80, pop(t - 19.8) * popOut(20.9 - t));
-    if (t > 20.9) { dim(ctx, 0.5 * clamp((t - 20.94) / 0.3)); const k = pop(t - 20.94, 0.4); ctx.save(); ctx.translate(540, 760); ctx.rotate(-0.05 + 0.02 * Math.sin(t * 3)); ctx.scale(k, k);
-      ctx.fillStyle = '#FFF6D8'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-330, -230, 660, 460, 24); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#C1272D'; ctx.lineWidth = 6; ctx.strokeRect(-300, -200, 600, 400); ctx.restore();
-      styledText(ctx, '1777', 540, 650, 120, { k, fill: '#C1272D', stroke: '#FFF6D8', shadow: 0, rot: -3 }); styledText(ctx, 'WELCOME TO\nTHE WORLD, USA!', 540, 830, 56, { k, fill: '#2B2B33', stroke: '#FFF6D8', shadow: 0, rot: -3 }); flagPin(ctx, 'mar', 800, 570, 40, k); }
+  if (t < 22.95) { sParty(ctx, t); goldLabel(ctx, 'MOROCCO', W / 2, 250, 84, pop(t - 19.8) * popOut(20.9 - t));
+    if (t > 20.9) { dim(ctx, 0.55 * clamp((t - 20.94) / 0.3)); const k = pop(t - 20.94, 0.4); ctx.save(); ctx.translate(540, 760); ctx.rotate(-0.05 + 0.02 * Math.sin(t * 3)); ctx.scale(k, k);
+      ctx.fillStyle = '#FFF6D8'; ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-340, -240, 680, 480, 24); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#C1272D'; ctx.lineWidth = 6; ctx.strokeRect(-310, -210, 620, 420); ctx.restore();
+      styledText(ctx, '1777', 540, 650, 130, { k, fill: '#C1272D', stroke: '#FFF6D8', shadow: 0, rot: -3 }); styledText(ctx, 'WELCOME TO\nTHE WORLD, USA!', 540, 840, 58, { k, fill: '#2B2B33', stroke: '#FFF6D8', shadow: 0, rot: -3 }); flagPin(ctx, 'mar', 810, 560, 42, k);
+      if (t > 21.3) confetti(ctx, t, 21.3, 30); }
     return; }
-  const c = { ...CAMS.atl, z: CAMS.atl.z * (1 + 0.03 * clamp((t - 23) / 3.5)) }; baseMap(ctx, c, 'wide');
+  const c = { ...CAMS.atl, z: CAMS.atl.z * (1 + 0.04 * clamp((t - 23) / 3.5)) }; baseMap(ctx, c, 'wide');
   fillC(ctx, c, 'mar', '#E0B43A', 0.95, '#FFF2B0'); fillC(ctx, c, 'usal', '#6E8FB8', 0.8, '#CFE3FF');
   const A = P(c, -7, 32), B = P(c, -76, 39), u = clamp((t - 23.3) / 1.4);
   ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 9; ctx.shadowColor = C.yellow; ctx.shadowBlur = 16; ctx.beginPath(); for (let i = 0; i <= 40 * u; i++) { const v = i / 40, x = lerp(A[0], B[0], v), y = lerp(A[1], B[1], v) - Math.sin(Math.PI * v) * 220; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
-  if (u > 0 && u < 1) emo(ctx, '✉️', lerp(A[0], B[0], u), lerp(A[1], B[1], u) - Math.sin(Math.PI * u) * 220, 70);
-  flagPin(ctx, 'mar', A[0], A[1] + 70, 40, 1); flagPin(ctx, 'usa', B[0], B[1] + 70, 40, pop(t - 24.7)); goldLabel(ctx, 'MOROCCO', A[0] + 30, A[1] + 160, 54, 1); goldLabel(ctx, 'USA', B[0] - 40, B[1] - 60, 54, pop(t - 24.7));
-  chip(ctx, 'OFTEN CALLED THE 1ST TO RECOGNIZE THE US', 540, 330, pop(t - 23.65), { size: 32, stroke: C.yellow }); stamp(ctx, '1777', 540, 470, t, 23.1, { size: 80, color: '#C1272D', rot: -6, bg: 'rgba(255,255,255,0.92)' });
+  if (u > 0 && u < 1) emo(ctx, '✉️', lerp(A[0], B[0], u), lerp(A[1], B[1], u) - Math.sin(Math.PI * u) * 220, 76);
+  flagPin(ctx, 'mar', A[0], A[1] + 70, 42, 1); flagPin(ctx, 'usa', B[0], B[1] + 70, 42, pop(t - 24.7)); goldLabel(ctx, 'MOROCCO', A[0], A[1] + 160, 56, 1); goldLabel(ctx, 'USA', B[0] - 40, B[1] - 60, 56, pop(t - 24.7));
+  if (u >= 1) sparkle(ctx, t, 24.7, B[0], B[1]);
+  chip(ctx, 'OFTEN CALLED THE 1ST TO RECOGNIZE THE US', 540, 330, pop(t - 23.65), { size: 32, stroke: C.yellow }); stamp(ctx, '1777', 540, 470, t, 23.1, { size: 84, color: '#C1272D', rot: -6, bg: 'rgba(255,255,255,0.92)' });
 }
 function sSanMarino(ctx, t) {   // 26.47–38.46
   if (t > 33.15 && t < 36.0) {   // cutaway: where it is, how small, how old
-    const c = { ...CAMS.ita, z: CAMS.ita.z * (1 + 0.05 * clamp((t - 33.2) / 2.8)) }; baseMap(ctx, c, 'ita'); fillC(ctx, c, 'smr', '#5EB6E4', 1, '#E0F2FF');
-    const [x, y] = P(c, 12.46, 43.94); ring(ctx, x, y, 40, t, C.yellow); flagPin(ctx, 'smr', x + 110, y - 90, 40, 1); goldLabel(ctx, 'SAN MARINO', x, y + 90, 56, 1); goldLabel(ctx, 'ITALY', ...P(c, 13.5, 42.2), 64, 1);
-    chip(ctx, '24 SQ MI · MANHATTAN: 34', 540, 300, win(t, 33.29, 34.45), { size: 42, stroke: C.yellow });
-    if (t > 34.45) { chip(ctx, 'FOUNDED 301', 540, 300, pop(t - 34.51), { size: 46, stroke: C.yellow }); chip(ctx, 'ROME FELL IN 476', 540, 420, pop(t - 35.0), { size: 40, bg: '#7A1F1F', stroke: '#FFF' }); }
+    const c = { ...CAMS.ita, z: CAMS.ita.z * (1 + 0.06 * clamp((t - 33.2) / 2.8)) }; baseMap(ctx, c, 'ita'); fillC(ctx, c, 'smr', '#5EB6E4', 1, '#E0F2FF');
+    const [x, y] = P(c, 12.46, 43.94); ring(ctx, x, y, 44, t, C.yellow); flagPin(ctx, 'smr', x + 120, y - 100, 44, 1); goldLabel(ctx, 'SAN MARINO', x, y + 100, 60, 1); goldLabel(ctx, 'ITALY', ...P(c, 13.5, 42.2), 68, 1);
+    emo(ctx, '🏰', x - 120, y - 110, 90, pop(t - 33.3));
+    chip(ctx, '24 SQ MI · MANHATTAN: 34', 540, 300, win(t, 33.29, 34.45), { size: 44, stroke: C.yellow });
+    if (t > 34.45) { chip(ctx, 'FOUNDED 301', 540, 300, pop(t - 34.51), { size: 48, stroke: C.yellow }); chip(ctx, 'ROME FELL IN 476', 540, 420, pop(t - 35.0), { size: 42, bg: '#7A1F1F', stroke: '#FFF' }); }
     return; }
-  sParty(ctx, t);
   const dark = clamp((t - 27.0) / 0.5) * (1 - clamp((t - 36.0) / 0.4));
-  const [x, b] = t > 28.39 ? [lerp(DOOR.x + DOOR.w / 2, 555, easeOut(clamp((t - 28.39) / 1.6))), 0] : [DOOR.x + DOOR.w / 2, 0];
-  spot(ctx, 0.82 * dark, t < 30 ? DOOR.x + DOOR.w / 2 : x, 1000, 520);
-  if (t > 28.39) { const rv = clamp((t - 32.35) / 0.35); const draw = g => person(g, 'sm', x, FLOOR + b, 360);
-    if (rv < 1) silhouette(ctx, draw, rv); else draw(ctx); }
-  ageTag(ctx, t, 29.43, 2.2, 1725, 540, 330, 130, C.yellow); if (t > 31.7 && t < 36.0) chip(ctx, 'YEARS OLD', 540, 450, pop(t - 31.75), { size: 44 });
-  if (t > 30.3 && t < 33.2) [[POS.gb, 0], [POS.np, 0.1], [POS.ma, 0.2]].forEach(([gx, d]) => emo(ctx, '😱', gx, 680, 70, pop(t - 30.4 - d)));
-  goldLabel(ctx, 'SAN MARINO', 555, 600, 72, pop(t - 32.4) * (t < 33.2 ? 1 : 0));
-  if (t > 36.4) { dim(ctx, 0.55 * clamp((t - 36.6) / 0.3)); const k = pop(t - 36.96, 0.4); ctx.save(); ctx.translate(540, 760); ctx.rotate(0.03); ctx.scale(k, k); ctx.fillStyle = '#F4EBD3'; ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-400, -250, 800, 500, 18); ctx.fill(); ctx.stroke(); ctx.restore();
-    styledText(ctx, '"Although your dominion is small,\nyour State is… one of the most\nhonored in all history."', 540, 720, 40, { k, fill: '#2B2B33', stroke: '#F4EBD3', shadow: 0, font: 'Playfair Display', maxW: 740 });
-    styledText(ctx, '— ABRAHAM LINCOLN, 1861', 540, 900, 32, { k, fill: '#7A1F1F', stroke: '#F4EBD3', shadow: 0 }); }
+  const M = sParty(ctx, t, (g, M) => { if (t > 30.3 && t < 33.2) [[POS.gb, 0], [POS.np, 0.1], [POS.ma, 0.2]].forEach(([gx, d]) => emo(g, '😱', gx, FLOOR - GW * 1.9, 80, pop(t - 30.4 - d))); });
+  const sx = SMX(t), sp = M.transformPoint(new DOMPoint(t < 30 ? DOOR.x + DOOR.w / 2 : sx, 980));
+  spot(ctx, 0.84 * dark, sp.x, sp.y, 560);
+  if (t > 28.39) { const rv = clamp((t - 32.35) / 0.35); const draw = g => { g.setTransform(M); person(g, 'sm', sx, FLOOR, 360, { sq: 0.01 * Math.sin(t * 3) }); };
+    if (rv < 1) silhouette(ctx, draw, rv); else { ctx.save(); draw(ctx); ctx.restore(); } }
+  bigAge(ctx, t, 29.43, 2.2, 1725, 36.0, 'YEARS OLD');
+  if (t > 32.35 && t < 33.2) { goldLabel(ctx, 'SAN MARINO', 540, 260, 84, pop(t - 32.4)); sparkle(ctx, t, 32.35, sp.x, sp.y - 150); }
+  if (t > 36.4) { dim(ctx, 0.6 * clamp((t - 36.6) / 0.3)); const k = pop(t - 36.96, 0.4); ctx.save(); ctx.translate(540, 780); ctx.rotate(0.03); ctx.scale(k, k); ctx.fillStyle = '#F4EBD3'; ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-430, -270, 860, 540, 18); ctx.fill(); ctx.stroke(); ctx.restore();
+    styledText(ctx, '"Although your dominion is small,\nyour State is… one of the most\nhonored in all history."', 540, 740, 46, { k, fill: '#2B2B33', stroke: '#F4EBD3', shadow: 0, font: 'Playfair Display', maxW: 800 });
+    styledText(ctx, '— ABRAHAM LINCOLN, 1861', 540, 940, 36, { k, fill: '#7A1F1F', stroke: '#F4EBD3', shadow: 0 }); flagPin(ctx, 'usa', 900, 560, 40, k); }
 }
 function sBaby(ctx, t) {   // 38.46–42.09
-  sParty(ctx, t); if (t > 38.5) person(ctx, 'sm', 555, FLOOR, 340);
-  kinetic(ctx, 'NOT THE OLD GUY…', 330, win(t, 39.17, 41.1), 84);
-  stamp(ctx, "IT'S THE BABY 🍼", 540, 330, t, 41.19, { size: 84, color: '#3A86FF', rot: -6, bg: 'rgba(255,255,255,0.94)' });
+  sParty(ctx, t, g => person(g, 'sm', POS.sm, FLOOR, 360, { sq: 0.01 * Math.sin(t * 3) }));
+  kinetic(ctx, 'NOT THE OLD GUY…', 300, win(t, 39.17, 41.1), 88);
+  stamp(ctx, "IT'S THE BABY 🍼", 540, 300, t, 41.19, { size: 88, color: '#3A86FF', rot: -6, bg: 'rgba(255,255,255,0.94)' });
 }
 function sAndorra(ctx, t) {   // 42.09–51.29
-  sParty(ctx, t); person(ctx, 'sm', 555, FLOOR, 340);
-  if (t > 43.55) { const cx = DOOR.x + DOOR.w / 2; silhouette(ctx, g => { person(g, 'ad_bishop', cx - 45, FLOOR, 200); person(g, 'ad_pres', cx + 50, FLOOR, 200); }, 0);
-    styledText(ctx, '?', cx, 560, 130, { k: pop(t - 43.6), fill: C.yellow, stroke: C.goldDark }); }
-  chip(ctx, 'THE STRANGEST GUEST…', 540, 330, win(t, 42.32, 44.4), { size: 46 });
-  if (t > 44.4) { chip(ctx, 'A TINY MOUNTAIN COUNTRY', 540, 330, win(t, 44.49, 45.6), { size: 42 });
-    if (t > 45.6) { emo(ctx, '👑', 420, 330, 110, pop(t - 45.72)); emo(ctx, '👑', 660, 330, 110, pop(t - 45.97)); chip(ctx, '2 PRINCES', 540, 450, win(t, 45.9, 47.3), { size: 44 }); }
-    if (t > 47.3) { flagPin(ctx, 'fra', 660, 450, 50, pop(t - 47.49)); chip(ctx, '= PRESIDENT OF FRANCE', 540, 560, pop(t - 47.98), { size: 44, bg: '#0055A4', stroke: '#FFF' }); } }
+  const M = sParty(ctx, t, g => person(g, 'sm', POS.sm, FLOOR, 360, { sq: 0.01 * Math.sin(t * 3) }));
+  if (t > 43.55) { const cx = DOOR.x + DOOR.w / 2; silhouette(ctx, g => { g.setTransform(M); person(g, 'ad_bishop', cx - 45, FLOOR, 200); person(g, 'ad_pres', cx + 50, FLOOR, 200); }, 0);
+    const q = M.transformPoint(new DOMPoint(cx, 520)); styledText(ctx, '?', q.x, q.y, 140, { k: pop(t - 43.6), fill: C.yellow, stroke: C.goldDark }); }
+  chip(ctx, 'THE STRANGEST GUEST…', 540, 320, win(t, 42.32, 44.4), { size: 48 });
+  if (t > 44.4) { chip(ctx, 'A TINY MOUNTAIN COUNTRY ⛰️', 540, 320, win(t, 44.49, 45.6), { size: 44 });
+    if (t > 45.6) { emo(ctx, '👑', 420, 320, 120, pop(t - 45.72)); emo(ctx, '👑', 660, 320, 120, pop(t - 45.97)); chip(ctx, '2 PRINCES', 540, 450, win(t, 45.9, 47.3), { size: 46 }); }
+    if (t > 47.3) { flagPin(ctx, 'fra', 660, 450, 52, pop(t - 47.49)); chip(ctx, '= PRESIDENT OF FRANCE', 540, 570, pop(t - 47.98), { size: 46, bg: '#0055A4', stroke: '#FFF' }); } }
 }
 
 // ------------------------------------------------------------------ storyboard
@@ -416,13 +434,13 @@ const CAPTIONS = [
   [38.5, 40.9, "America isn't the old guy here"], [40.9, 42.05, "it's the baby"],
   [42.15, 44.4, "The strangest guest hasn't arrived yet"], [44.4, 46.6, 'a tiny mountain country with two princes'], [46.6, 48.2, 'one is the President of France'],
 ];
-const CAP_Y = 1420;
+const CAP_Y = 1440;
 function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0 === 0 ? (t < t1 ? 1 : 0) * popOut(t1 - t, 0.18) : win(t, t0, t1, .22, .16); if (k > 0) styledText(ctx, txt, W / 2, CAP_Y, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 960 }); } }
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   scene(ctx, t); vignette(ctx); if (t < QT) drawText(ctx, t);
-  if (t > QT) { const y = t < END ? 1420 : lerp(1420, 830, easeIO((t - END) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 54, { k: pop(t - QT), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1000 }); }
+  if (t > QT) { const y = t < END ? 1440 : lerp(1440, 830, easeIO((t - END) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 54, { k: pop(t - QT), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1000 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;
