@@ -135,18 +135,18 @@ function guests(ctx, t, al) {
   const top = FLOOR - GW * 1.86;
   if (t > 7.74) { const [x, b] = enter(t, 7.74, POS.gb); person(ctx, 'gb', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4) }); ageBadge(ctx, POS.gb, top, '319', pop(t - 10.3) * al); sparkle(ctx, t, 7.74, 145, 1000); }
   if (t > 14.09) { const [x, b] = enter(t, 14.09, POS.np); person(ctx, 'np', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 1) }); ageBadge(ctx, POS.np, top - 20, '258', pop(t - 16.6) * al); sparkle(ctx, t, 14.09, 145, 1000); }
-  if (t > 19.77) { const [x, b] = enter(t, 19.77, POS.ma); person(ctx, 'ma', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 2) }); ageBadge(ctx, POS.ma, top, '1777 🎴', pop(t - 21.3) * al, '#E0B43A'); sparkle(ctx, t, 19.77, 145, 1000); }
+  if (t > 19.77) { const [x, b] = enter(t, 19.77, POS.ma); person(ctx, 'ma', x, FLOOR + b, GW, { alpha: al, sq: 0.015 * Math.sin(t * 4 + 2) }); ageBadge(ctx, POS.ma, top, '1,238', pop(t - 20.6) * al); sparkle(ctx, t, 19.77, 145, 1000); }
 }
 function america(ctx, t) {
   const u = clamp((t - 5.0) / 1.4), x = lerp(640, POS.us, easeIO(u)), w = lerp(380, 330, easeIO(u));
   if (t <= 41.19) { const sh = t > 39.2 ? lerp(1, 0.8, clamp((t - 39.2) / 1.8)) : 1; person(ctx, 'us_party', x, FLOOR, w * sh, { sq: 0.02 * Math.sin(t * 5) }); ageBadge(ctx, x, FLOOR - w * sh * 1.9, '250', t < 5 ? pop(t - 1.02) : 1, '#FFFFFF'); }
   else { highChair(ctx, x, FLOOR, pop(t - 41.1)); person(ctx, 'us_baby', x, FLOOR - 330, 210, { k: pop(t - 41.19), sq: 0.03 * Math.sin(t * 7) }); ageBadge(ctx, x, FLOOR - 750, '250 👶', pop(t - 41.4), '#FFFFFF'); }
 }
-function sParty(ctx, t, extra) {
+function sParty(ctx, t, extra, bg) {
   const M = worldM(t), kn = knock(t, 4.89) + knock(t, 42.27);
   ctx.save(); ctx.setTransform(M); room(ctx, t);
   let open = 0; for (const [a, b] of [[7.6, 9.2], [13.95, 15.2], [19.6, 21.0], [28.2, 30.0], [43.4, 60]]) if (t > a && t < b) open = Math.max(open, clamp((t - a) / 0.25) * clamp((b - t) / 0.4));
-  ctx.save(); ctx.translate(kn, 0); door(ctx, t, open); ctx.restore();
+  ctx.save(); ctx.translate(kn, 0); door(ctx, t, open); ctx.restore(); if (bg) bg(ctx);
   cake(ctx, 400, 1080, 0.85, t, t < 6.6 ? 1 : popOut(6.9 - t));
   guests(ctx, t, t > 27.0 && t < 36.4 ? 0.5 : 1); america(ctx, t); if (extra) extra(ctx, M);
   ctx.restore(); return M;
@@ -160,7 +160,7 @@ function sBritain(ctx, t) {   // 7.18–13.76
   sParty(ctx, t, (g) => { if (t > 10.5) { person(g, 'franklin', 560, FLOOR, 240, { k: pop(t - 11.25) * popOut(13.7 - t), sq: 0.03 * Math.sin(t * 6) }); ageBadge(g, 560, FLOOR - 470, 'BORN 1706', pop(t - 11.67) * popOut(13.7 - t)); } });
   goldLabel(ctx, 'GREAT BRITAIN', W / 2, 250, 80, pop(t - 8.33) * popOut(10.6 - t));
   mapCard(ctx, 640, 470, 380, 280, CAMS.gb, pop(t - 8.4) * popOut(10.5 - t), g => { fillC(g, CAMS.gb, 'gbr', '#E0B43A', 0.9, '#FFF2B0'); });
-  bigAge(ctx, t, 9.33, 0.8, 319, 10.45, 'YEARS OLD', 310);
+  bigAge(ctx, t, 9.33, 0.8, 319, 10.45, 'YEARS · OFFICIALLY', 310);
   if (t > 10.5) { chip(ctx, 'GREAT BRITAIN: 1707', W / 2, 420, win(t, 12.2, 13.7), { size: 40, bg: '#012169', stroke: '#FFF' }); kinetic(ctx, 'OLDER THAN BRITAIN?!', 290, win(t, 12.52, 13.7), 88); }
 }
 function sNepal(ctx, t) {   // 13.76–19.66
@@ -196,7 +196,13 @@ function sSanMarino(ctx, t) {   // 26.47–38.46
     if (t > 34.45) { chip(ctx, 'FOUNDED 301', 540, 300, pop(t - 34.51), { size: 48, stroke: C.yellow }); chip(ctx, 'ROME FELL IN 476', 540, 420, pop(t - 35.0), { size: 42, bg: '#7A1F1F', stroke: '#FFF' }); }
     return; }
   const dark = clamp((t - 27.0) / 0.5) * (1 - clamp((t - 36.0) / 0.4));
-  const M = sParty(ctx, t, (g, M) => { if (t > 30.3 && t < 33.2) [[POS.gb, 0], [POS.np, 0.1], [POS.ma, 0.2]].forEach(([gx, d]) => emo(g, '😱', gx, FLOOR - GW * 1.9, 80, pop(t - 30.4 - d))); });
+  const cols = g => { if (t < 29.4 || t > 33.2) return; [[460, 0], [610, 0.12], [760, 0.24]].forEach(([cx, d], i) => { const k = pop(t - 29.5 - d), fall = clamp((t - 31.7 - d * 0.5) / 0.6); if (k <= 0) return;
+    g.save(); g.translate(cx, FLOOR); g.rotate((i - 1 || 1) * 0.9 * easeIn(fall)); g.globalAlpha = (1 - fall * 0.6) * 0.95; g.scale(k, k); g.fillStyle = '#E9DFC8'; g.strokeStyle = C.ink; g.lineWidth = 5;
+    g.fillRect(-46, -560, 92, 560); g.strokeRect(-46, -560, 92, 560); g.fillRect(-66, -600, 132, 40); g.strokeRect(-66, -600, 132, 40); g.fillRect(-60, -24, 120, 24); g.strokeRect(-60, -24, 120, 24);
+    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 3; for (const fx of [-24, 0, 24]) { g.beginPath(); g.moveTo(fx, -560); g.lineTo(fx, -24); g.stroke(); }
+    const cr = clamp((t - 30.4 - d) / 1.2); if (cr > 0) { g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.moveTo(-46, -420); for (let j = 1; j <= 6 * cr; j++) g.lineTo(-46 + j * 16, -420 + (j % 2 ? 40 : -10) + j * 18); g.stroke(); } g.restore(); });
+    if (t > 29.5 && t < 31.7) styledText(g, 'ROME', 610, FLOOR - 320, 54, { k: pop(t - 29.6) * popOut(31.6 - t), fill: '#E9DFC8', stroke: C.ink }); };
+  const M = sParty(ctx, t, (g, M) => { if (t > 30.3 && t < 33.2) [[POS.gb, 0], [POS.np, 0.1], [POS.ma, 0.2]].forEach(([gx, d]) => emo(g, '😱', gx, FLOOR - GW * 1.9, 80, pop(t - 30.4 - d))); }, cols);
   const sx = SMX(t), sp = M.transformPoint(new DOMPoint(t < 30 ? DOOR.x + DOOR.w / 2 : sx, 980));
   spot(ctx, 0.84 * dark, sp.x, sp.y, 560);
   if (t > 28.39) { const rv = clamp((t - 32.35) / 0.35); const draw = g => { g.setTransform(M); person(g, 'sm', sx, FLOOR, 360, { sq: 0.01 * Math.sin(t * 3) }); };
@@ -217,7 +223,7 @@ function sAndorra(ctx, t) {   // 42.09–51.29
   if (t > 43.55) { const cx = DOOR.x + DOOR.w / 2; silhouette(ctx, g => { g.setTransform(M); person(g, 'ad_bishop', cx - 45, FLOOR, 200); person(g, 'ad_pres', cx + 50, FLOOR, 200); }, 0);
     const q = M.transformPoint(new DOMPoint(cx, 520)); styledText(ctx, '?', q.x, q.y, 140, { k: pop(t - 43.6), fill: C.yellow, stroke: C.goldDark }); }
   chip(ctx, 'THE STRANGEST GUEST…', 540, 320, win(t, 42.32, 44.4), { size: 48 });
-  if (t > 44.4) { chip(ctx, 'A TINY MOUNTAIN COUNTRY ⛰️', 540, 320, win(t, 44.49, 45.6), { size: 44 });
+  if (t > 44.4) { chip(ctx, '⛰️ MOUNTAIN COUNTRY · 700+ YEARS', 540, 320, win(t, 44.49, 45.6), { size: 42 });
     if (t > 45.6) { emo(ctx, '👑', 420, 320, 120, pop(t - 45.72)); emo(ctx, '👑', 660, 320, 120, pop(t - 45.97)); chip(ctx, '2 PRINCES', 540, 450, win(t, 45.9, 47.3), { size: 46 }); }
     if (t > 47.3) { flagPin(ctx, 'fra', 660, 450, 52, pop(t - 47.49)); chip(ctx, '= PRESIDENT OF FRANCE', 540, 570, pop(t - 47.98), { size: 46, bg: '#0055A4', stroke: '#FFF' }); } }
 }
@@ -233,23 +239,28 @@ function scene(ctx, t) {
     if (window.TIKTOK) { const kc2 = pop(t - END - 0.2); chip(ctx, 'FULL VIDEO ON YOUTUBE', W / 2, 1180, kc2, { size: 50 }); styledText(ctx, 'SEARCH: MAPHELD', W / 2, 1290, 64, { k: kc2 * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
     else { person(ctx, 'sm', 360, 1320, 280, { k: pop(t - END - 0.25) }); person(ctx, 'us_baby', 720, 1320, 230, { k: pop(t - END - 0.35) }); } }
 }
+const REMAP = [[0, 0], [2.83, 4.89], [3.42, 5.41], [5.54, 7.29], [6.01, 7.74], [6.61, 8.33], [8.11, 9.33], [10.06, 11.25], [11.53, 12.72], [12.93, 14.09], [13.58, 14.82], [14.83, 16.01], [17.47, 18.49],
+  [19.19, 19.77], [20.0, 20.55], [23.12, 20.94], [23.59, 21.39], [25.26, 23.10], [27.54, 25.69], [28.71, 27.07], [30.06, 28.39], [31.24, 29.43], [34.24, 32.35], [35.31, 33.29], [36.69, 34.51], [39.29, 36.96],
+  [40.90, 38.57], [43.46, 41.19], [44.59, 42.32], [45.77, 43.55], [46.69, 44.54], [49.90, 45.72], [50.17, 45.97], [51.77, 47.49], [52.25, 48.06], [55.44, 51.29]];
+function storyT(t) { for (let i = 1; i < REMAP.length; i++) { const [a0, b0] = REMAP[i - 1], [a1, b1] = REMAP[i]; if (t <= a1) return b0 + (b1 - b0) * clamp((t - a0) / (a1 - a0)); } return t - 55.44 + 51.29; }
 const QUESTION = "WHICH COUNTRY'S REAL AGE\nSURPRISED YOU? 👇";
 const CAPTIONS = [
-  [0.0, 2.2, 'America just turned 250'], [2.2, 4.8, 'so it threw a birthday party'], [4.8, 7.1, 'then the older guests showed up'],
-  [7.25, 8.95, 'First: Great Britain'], [8.95, 10.5, 'only 319'], [10.5, 13.65, 'Ben Franklin was born a year before it'],
-  [13.85, 15.9, 'Then Nepal: 258'], [15.9, 17.9, 'founded 8 years before America'], [17.9, 19.55, 'and it still beat it to the party'],
-  [19.75, 22.9, 'Morocco brings a card from 1777'], [22.95, 26.3, 'often called the first to welcome America'],
-  [26.55, 28.2, 'Then the room goes quiet'], [28.25, 32.2, 'a guest walks in… 1,725 years old'], [32.25, 33.2, 'San Marino'], [33.2, 34.45, 'smaller than Manhattan'], [34.45, 35.85, 'older than the fall of Rome'], [35.85, 38.35, 'with a thank-you letter from Lincoln'],
-  [38.5, 40.9, "America isn't the old guy here"], [40.9, 42.05, "it's the baby"],
-  [42.15, 44.4, "The strangest guest hasn't arrived yet"], [44.4, 46.6, 'a tiny mountain country with two princes'], [46.6, 48.2, 'one is the President of France'],
+  [0.0, 2.75, 'America threw a 250th birthday party'], [2.75, 5.35, 'until much older countries crashed it'],
+  [5.5, 7.45, 'First: Great Britain'], [7.45, 9.35, 'officially only 319'], [9.35, 12.45, 'Ben Franklin was born a year before it'],
+  [12.65, 14.75, 'Then Nepal: 258'], [14.75, 16.7, 'founded 8 years before America'], [16.7, 18.5, 'and it still beat it to the party'],
+  [18.7, 20.0, 'Next, Morocco'], [20.0, 22.75, 'its first kingdom: over 1,200 years old'], [22.75, 25.15, 'holding a card from 1777'], [25.2, 28.1, 'often called the first to recognize America'],
+  [28.3, 29.95, 'Then the room goes quiet'], [29.95, 34.15, 'a guest walks in… 1,725 years old'], [34.15, 35.25, 'San Marino'], [35.25, 36.6, 'about the size of Manhattan'], [36.6, 38.2, 'older than the fall of Rome'], [38.2, 40.7, 'with a thank-you letter from Lincoln'],
+  [40.85, 43.15, "America isn't the old guy here"], [43.15, 44.3, "it's the baby"],
+  [44.4, 46.55, 'The strangest guest is still outside'], [46.55, 48.9, 'a mountain country over 700 years old'], [48.9, 50.85, 'that survived with two princes'], [50.85, 52.4, 'one is the President of France'],
 ];
 const CAP_Y = 1440;
 function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0 === 0 ? (t < t1 ? 1 : 0) * popOut(t1 - t, 0.18) : win(t, t0, t1, .22, .16); if (k > 0) styledText(ctx, txt, W / 2, CAP_Y, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 960 }); } }
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  scene(ctx, t); vignette(ctx); if (t < QT) drawText(ctx, t);
-  if (t > QT) { const y = t < END ? 1440 : lerp(1440, 830, easeIO((t - END) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 54, { k: pop(t - QT), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1000 }); }
+  const st = storyT(t); scene(ctx, st); vignette(ctx); if (st < QT) drawText(ctx, t);
+  bigAge(ctx, t, 21.1, 0.9, 1238, 22.8, 'YEARS OLD', 310);
+  if (st > QT) { const y = st < END ? 1440 : lerp(1440, 830, easeIO((st - END) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 54, { k: pop(st - QT), fill: C.yellow, stroke: C.goldDark, rot: -2, maxW: 1000 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;

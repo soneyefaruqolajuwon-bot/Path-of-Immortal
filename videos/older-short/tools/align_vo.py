@@ -12,15 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VO = os.path.join(HERE, "..", "vo")
 RAW = os.path.join(VO, "raw")
 LINES = [
-    "America just turned two hundred fifty so it threw the biggest birthday party on Earth Then the older guests started showing up",
-    "First through the door Great Britain Only three hundred nineteen So young that Benjamin Franklin was born a year before it",
+    "America threw a two hundred fiftieth birthday party until much older countries started crashing it",
+    "First through the door Great Britain Officially only three hundred nineteen so young that Benjamin Franklin was born a year before it",
     "Then Nepal two hundred fifty eight Founded just eight years before America and it still beat it to the party",
-    "Morocco walks in holding a card from seventeen seventy seven It's often called the first country to welcome America to the world at all",
-    "Then the room goes quiet A guest walks in one thousand seven hundred twenty five years old San Marino Smaller than Manhattan older than the fall of Rome and it's still got a thank you letter from Abraham Lincoln",
+    "Next Morocco its first kingdom is over twelve hundred years old holding a card from seventeen seventy seven It's often called the first country to recognize America at all",
+    "Then the room goes quiet A guest walks in one thousand seven hundred twenty five years old San Marino About the size of Manhattan older than the fall of Rome and it's still got a thank you letter from Abraham Lincoln",
     "Turns out America isn't the old guy at this party It's the baby",
-    "And the strangest guest hasn't even arrived yet a tiny mountain country with two princes and one of them is the President of France",
+    "And the strangest guest is still outside a mountain country over seven hundred years old that survived by having two princes and one of them is the President of France",
 ]
-EXTRA = {"mattering": "M AE T ER IH NG", "catchphrase": "K AE CH F R EY Z", "its": "IH T S", "venezuelas": "V EH N AH Z W EY L AH Z", "heres": "HH IH R Z", "tv": "T IY V IY", "venezuelans": "V EH N AH Z W EY L AH N Z", "quadrupled": "K W AA D R UW P AH L D", "norwegian": "N AO R W IY JH AH N"}
+EXTRA = {"mattering": "M AE T ER IH NG", "catchphrase": "K AE CH F R EY Z", "its": "IH T S", "venezuelas": "V EH N AH Z W EY L AH Z", "heres": "HH IH R Z", "tv": "T IY V IY", "fiftieth": "F IH F T IY AH TH", "venezuelans": "V EH N AH Z W EY L AH N Z", "quadrupled": "K W AA D R UW P AH L D", "norwegian": "N AO R W IY JH AH N"}
 
 
 def main():
