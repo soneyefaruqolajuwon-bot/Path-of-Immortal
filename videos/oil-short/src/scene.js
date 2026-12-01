@@ -172,17 +172,36 @@ function sBots(ctx, t) {   // 56.82–66.15: the twist — Botswana
     styledText(ctx, '58 / 100', 320, 1130, 92, { k, fill: '#F4D03F', stroke: C.goldDark }); flagPin(ctx, 'eu', 200, 1240, 34, pop(t - 62.26)); styledText(ctx, '> SEVERAL EU\nCOUNTRIES', 370, 1240, 34, { k: pop(t - 62.26), fill: '#FFF', shadow: 2 }); }
 }
 
+function sRoad(ctx, t) {   // 63.95–74.11: 1967 — diamonds found in one of the poorest countries on Earth, with 7 miles of paved road
+  const c0 = camMix(CAM.afr, cam(25.4, -22.6, 120, 820), (t - 63.95) / 1.4); const c = { ...c0, z: c0.z * (1 + 0.015 * clamp((t - 65) / 9)) };
+  baseMap(ctx, c, 'afr'); fillC(ctx, c, 'bwa', '#D9B87A', 0.85, '#F4E3B0');
+  ctx.save(); ctx.globalAlpha = 0.28 * clamp((t - 64.0) / 0.6); ctx.fillStyle = '#8A6A3A'; ctx.globalCompositeOperation = 'multiply'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  const r = rnd(8); ctx.save(); ctx.globalAlpha = 0.5; for (let i = 0; i < 40; i++) { const x = (r() * W + (t - 64) * (30 + r() * 40)) % W, y = 300 + r() * 1100; ctx.fillStyle = '#E8D3A0'; ctx.beginPath(); ctx.arc(x, y, 3 + r() * 5, 0, 7); ctx.fill(); } ctx.restore();
+  // a long dirt track across the country vs the tiny paved strip near the capital
+  const dirt = [[25.9, -24.65], [26.8, -23.0], [27.0, -21.7], [27.5, -21.17]].map(p => P(c, ...p));
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#8A6A3A'; ctx.lineWidth = 14; ctx.setLineDash([22, 18]); ctx.beginPath(); dirt.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke(); ctx.restore();
+  const pk = clamp((t - 69.91) / 0.8), [gx, gy] = P(c, 25.9, -24.65), [hx, hy] = P(c, 26.05, -24.45);
+  if (pk > 0) { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#1E1E22'; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(lerp(gx, hx, pk), lerp(gy, hy, pk)); ctx.stroke(); ctx.strokeStyle = '#F4D03F'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]); ctx.stroke(); ctx.restore(); }
+  ring(ctx, gx, gy, 50, t, C.yellow); chip(ctx, 'GABORONE', gx - 40, gy + 80, pop(t - 67.5), { size: 28 });
+  chip(ctx, 'DIRT ROADS', ...P(c, 27.6, -22.5), win(t, 69.57, 74.1), { size: 30, bg: '#8A6A3A', stroke: '#F4E3B0' });
+  odometer(ctx, t, 69.91, 0.8, 0, 7, v => `${Math.round(v)} MILES PAVED`, 540, 330, 92, { k: popOut(71.7 - t) }); goldLabel(ctx, 'BOTSWANA', ...P(c, 23.6, -22.4), 64, popOut(69.8 - t));
+  // the diamonds, glowing
+  [[25.37, -21.31], [24.73, -24.6]].forEach(([lo, la], i) => { const [x, y] = P(c, lo, la), k = pop(t - 65.08 - i * 0.15); ctx.save(); const g = ctx.createRadialGradient(x, y, 5, x, y, 110); g.addColorStop(0, `rgba(190,245,255,${0.6 * clamp(k)})`); g.addColorStop(1, 'rgba(190,245,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 110, 0, 7); ctx.fill(); ctx.restore(); emo(ctx, '💎', x, y, 84, k); });
+  stamp(ctx, '1967', 540, 230, t, 66.05, { size: 110, color: '#7A1F1F', rot: -6, until: 69.8, bg: 'rgba(255,255,255,0.92)' });
+  chip(ctx, 'ONE OF THE POOREST COUNTRIES ON EARTH', 540, 440, win(t, 68.0, 71.5), { size: 34, bg: '#B3121B', stroke: '#FFF' });
+}
+
 // ------------------------------------------------------------------ storyboard
 function scene(ctx, t) {
   if (t < 4.84) sTV(ctx, t); else if (t < 10.99) sSea(ctx, t); else if (t < 20.13) sMiami(ctx, t); else if (t < 31.13) sScores(ctx, t);
-  else if (t < 36.27) sNeed(ctx, t); else if (t < 48.02) sShop(ctx, t); else if (t < 56.82) sCrash(ctx, t); else sBots(ctx, t);
+  else if (t < 36.27) sNeed(ctx, t); else if (t < 48.02) sShop(ctx, t); else if (t < 56.82) sCrash(ctx, t); else if (t < 63.95) sBots(ctx, t); else sRoad(ctx, t);
   for (const tc of [4.84, 10.99, 20.13, 24.0, 31.13, 36.27, 48.02, 52.1, 56.82]) { const d = t - tc; if (d > -0.15 && d < 0.15) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.15; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
   flash(ctx, clamp((t - 6.18) / 0.3)); flash(ctx, clamp((t - 48.95) / 0.3), '#FFD0D0');
-  if (t > 63.6) { const kc = clamp((t - 63.65) / 0.3); dim(ctx, 0.76 * kc); title(ctx, 'OIL…\nOR NOTHING?', 470, pop(t - 63.7), 120);
-    if (window.TIKTOK) { const kc2 = pop(t - 63.85); chip(ctx, 'FULL VIDEO ON YOUTUBE', W / 2, 1180, kc2, { size: 50 }); styledText(ctx, 'SEARCH: MAPHELD', W / 2, 1290, 64, { k: kc2 * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
-    else person(ctx, 'sg_proud', 540, 1560, 320, { k: pop(t - 63.9) }); }
+  if (t > 71.6) { const kc = clamp((t - 71.65) / 0.3); dim(ctx, 0.76 * kc); title(ctx, 'OIL…\nOR NOTHING?', 470, pop(t - 71.7), 120);
+    if (window.TIKTOK) { const kc2 = pop(t - 71.85); chip(ctx, 'FULL VIDEO ON YOUTUBE', W / 2, 1180, kc2, { size: 50 }); styledText(ctx, 'SEARCH: MAPHELD', W / 2, 1290, 64, { k: kc2 * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
+    else person(ctx, 'sg_proud', 540, 1560, 320, { k: pop(t - 71.9) }); }
 }
-const QUESTION = 'WOULD YOU RATHER START\nWITH OIL OR NOTHING? 👇';
+const QUESTION = 'WOULD YOU RATHER START A\nCOUNTRY WITH OIL OR NOTHING? 👇';
 const CAPTIONS = [
   [0.0, 1.5, 'In 1965…'], [1.5, 4.0, "Singapore's leader cried on live TV"], [4.0, 6.5, 'his island was kicked out of Malaysia'], [6.5, 8.85, 'no oil, no gold'], [8.85, 10.8, 'not even enough water'],
   [11.0, 13.6, 'A decade later, Venezuela was oil-rich'], [13.6, 15.9, 'shoppers flew to Miami to shop'], [15.9, 17.4, 'buying everything twice'], [17.4, 18.5, 'their catchphrase:'], [18.5, 20.0, '"It\'s cheap… give me two!"'],
@@ -190,14 +209,15 @@ const CAPTIONS = [
   [31.2, 33.1, "It's not that the oil ran out"], [33.1, 36.1, 'leaders stopped needing their people'],
   [36.3, 37.2, 'Think of a shop'], [37.2, 39.5, 'living on customers? Treat them well'], [39.5, 41.3, 'win the lottery every month…'], [41.3, 42.8, 'customers stop mattering'], [42.85, 45.2, 'Oil is a lottery paid to the government'], [45.2, 47.9, 'no taxes, no voters watching'],
   [48.05, 50.1, 'In 2014, oil prices crashed'], [50.1, 52.0, 'nothing left to fall back on'], [52.1, 54.0, 'By 2018, prices in Venezuela'], [54.0, 56.6, 'rose over 1,000,000% a year'],
-  [56.85, 58.2, "But here's the strange part"], [58.2, 61.0, 'Botswana: a top diamond producer'], [61.0, 63.5, 'cleaner than several EU countries'],
+  [56.85, 58.2, "But here's the strange part"], [58.2, 61.0, 'Botswana: a top diamond producer'], [61.0, 63.8, 'cleaner than several EU countries'],
+  [64.0, 66.95, 'when it found diamonds in 1967'], [66.95, 69.5, 'one of the poorest countries on Earth'], [69.5, 71.5, 'with just 7 miles of paved road'],
 ];
 function drawText(ctx, t) { for (const [t0, t1, txt] of CAPTIONS) { const k = t0 === 0 ? (t < t1 ? 1 : 0) * popOut(t1 - t, 0.18) : win(t, t0, t1, .22, .16); if (k > 0) styledText(ctx, txt, W / 2, CAPTION.y + 80, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 1000 }); } }
 function vignette(ctx) { const g = ctx.createRadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function renderAt(t, ctx) {
   ctx = ctx || document.getElementById('cv').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  scene(ctx, t); vignette(ctx); if (t < 63.6) drawText(ctx, t);
-  if (t > 61.3) { const y = t < 63.6 ? 1480 : lerp(1480, 830, easeIO((t - 63.6) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 56, { k: pop(t - 61.3), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
+  scene(ctx, t); vignette(ctx); if (t < 71.6) drawText(ctx, t);
+  if (t > 67.5) { const y = t < 71.6 ? 1480 : lerp(1480, 830, easeIO((t - 71.6) / 0.45)); styledText(ctx, QUESTION, W / 2, y, 52, { k: pop(t - 67.5), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE_FINE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 window.renderAt = renderAt; window.READY = false;

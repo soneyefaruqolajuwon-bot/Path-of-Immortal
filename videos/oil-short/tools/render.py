@@ -15,12 +15,30 @@ VO_DIR = os.path.join(R, "vo")
 OUT = os.path.join(R, "out")
 FPS = 30
 
-BEATS = [(1, 0, 10.99), (2, 10.99, 20.13), (3, 20.13, 31.13), (4, 31.13, 36.27), (5, 36.27, 48.02), (6, 48.02, 56.82), (7, 56.82, 66.15)]   # last beat includes END_HOLD
+BEATS = [(1, 0, 10.99), (2, 10.99, 20.13), (3, 20.13, 31.13), (4, 31.13, 36.27), (5, 36.27, 48.02), (6, 48.02, 56.82), (7, 56.82, 63.95), (8, 63.95, 74.11)]   # last beat includes END_HOLD
 ANCHORS = []            # storyboard built on the voiceover's own clock
 VO_DELAY, VO_TAIL = 0.06, 0.25
 END_HOLD = 2.2          # ~1.5 s card (question already on screen during the last line) + 0.7 s glide into frame 1
 
 SFX_CUES = [
+    (63.95, "whoosh", 0),
+    (65.08, "ding", 0),
+    (65.23, "ding", 0),
+    (66.05, "slap", 0),
+    (67.50, "pop", 0),
+    (68.00, "pop", 0),
+    (69.57, "pop", 0),
+    (69.91, "tick", 0),
+    (70.02, "tick", 0),
+    (70.13, "tick", 0),
+    (70.24, "tick", 0),
+    (70.35, "tick", 0),
+    (70.46, "tick", 0),
+    (70.57, "tick", 0),
+    (70.75, "thud", 0),
+    (71.65, "whoosh", 0),
+    (71.70, "harp", 0),
+    (71.90, "pop", 0),
     (57.25, "boing", 0),
     (0.05, "whoosh", 0),
     (0.22, "slap", 0),
@@ -123,9 +141,6 @@ SFX_CUES = [
     (61.30, "pop", 0),
     (61.36, "pop", 0),
     (62.26, "pop", 0),
-    (63.65, "whoosh", 0),
-    (63.70, "harp", 0),
-    (63.90, "pop", 0),
 ]
 
 
