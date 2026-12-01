@@ -400,19 +400,22 @@ const EKO = [3.2, 56.5], MARA = [-71.6, 9.8], CCS = [-66.9, 10.5], GRO = [6.75, 
 function splitSides(ctx, t, mode) {   // left: Norway, right: Venezuela
   const zl = 1 + 0.02 * Math.sin(t * 0.4);
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W / 2, H); ctx.clip(); const cL = cm(10, 62.5, 24 * zl, W / 4, 560); bmap(ctx, cL, 'eu'); hi(ctx, cL, 'nor', '#8FA06A', 0.85);
-  rig(ctx, ...P(cL, ...EKO), 1.4, pop(t - (mode === 'end' ? 374.0 : 6.13)), t); goldLabel(ctx, 'NORWAY', ...P(cL, 13, 65), 64, pop(t - (mode === 'end' ? 375.32 : 5.01)));
+  rig(ctx, ...P(cL, ...EKO), 1.4, mode === 'end' ? pop(t - 374.0) : 1, t); goldLabel(ctx, 'NORWAY', ...P(cL, 13, 65), 64, mode === 'end' ? pop(t - 375.32) : 1 + 0.12 * Math.max(0, 1 - (t - 5.01) * 4) * (t > 5.01));
   if (mode === 'end') { const wk = pop(t - 377.78); if (wk > 0) { ctx.save(); const g = ctx.createRadialGradient(W / 4, 520, 30, W / 4, 520, 420); g.addColorStop(0, `rgba(255,236,170,${0.45 * clamp(wk)})`); g.addColorStop(1, 'rgba(255,236,170,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W / 2, H); ctx.restore(); emo(ctx, '👁️', W / 4, 330, 150, wk); } }
   ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.rect(W / 2, 0, W / 2, H); ctx.clip(); const cR = cm(-66, 8.0, 62 * zl, W * 0.75, 560); bmap(ctx, cR, 'car'); hi(ctx, cR, 'ven', mode === 'crash' ? '#B04A3A' : '#8FA06A', 0.85, mode === 'crash' ? RED : '#F4D03F');
-  [[-71.6, 9.8], [-64.5, 8.8], [-68.5, 7.2], [-63, 10.2]].forEach((p, i) => derrick(ctx, ...P(cR, ...p), 0.85, pop(t - (mode === 'end' ? 375.84 : 9.16) - i * 0.1), t));
-  goldLabel(ctx, 'VENEZUELA', ...P(cR, -66, 5.2), 64, pop(t - (mode === 'end' ? 375.84 : 8.55)));
+  [[-71.6, 9.8], [-64.5, 8.8], [-68.5, 7.2], [-63, 10.2]].forEach((p, i) => derrick(ctx, ...P(cR, ...p), 0.85, mode === 'end' ? pop(t - 375.84 - i * 0.1) : 1, t));
+  goldLabel(ctx, 'VENEZUELA', ...P(cR, -66, 5.2), 64, mode === 'end' ? pop(t - 375.84) : 1 + 0.12 * Math.max(0, 1 - (t - 8.55) * 4) * (t > 8.55));
   if (mode === 'end' && t > 377.9) dim(ctx, 0.5 * clamp((t - 377.99) / 0.6));
   ctx.restore();
   ctx.fillStyle = C.gold; ctx.fillRect(W / 2 - 4, 0, 8, H);
   return [cL, cR]; }
 function chSplit(ctx, t) {   // 0–27.37
   const crash = t > 21.0; splitSides(ctx, t, crash ? 'crash' : 'start');
-  stamp(ctx, '1969', W / 2, 120, t, 0.23, { size: 96, color: '#7A1F1F', rot: -4, until: 12.7, bg: 'rgba(255,255,255,0.92)' });
+  stamp(ctx, '1969', W / 2, 120, t, -1, { size: 96, color: '#7A1F1F', rot: -4, until: 12.7, bg: 'rgba(255,255,255,0.92)' });
+  styledText(ctx, 'TWO OIL FORTUNES', W / 2, 250, 64, { k: t < 4.3 ? 1 : popOut(4.5 - t), fill: C.yellow, stroke: C.goldDark, rot: -2 });
+  if (t < 13) { flagPin(ctx, 'nor', W / 4 - 330, 420, 40, 1); flagPin(ctx, 'ven', W * 0.75 + 330, 420, 40, 1);
+    for (const [x, d] of [[W / 4, 0], [W * 0.75, 0.5]]) { const u = ((t * 0.9 + d) % 1); ctx.save(); ctx.globalAlpha = 0.8 * (1 - u); ctx.fillStyle = '#141416'; ctx.beginPath(); ctx.arc(x + (x < W / 2 ? -220 : 240), 760 - u * 200, 10 + u * 24, 0, 7); ctx.fill(); ctx.restore(); } }
   chip(ctx, 'STRUCK OIL UNDER THE NORTH SEA', W / 4, 260, win(t, 6.13, 12.8), { size: 30 });
   chip(ctx, 'ONE OF LATIN AMERICA’S RICHEST', W * 0.75, 820, win(t, 9.82, 12.8), { size: 30 });
   if (t > 12.8) {
