@@ -128,7 +128,7 @@ function sNotOut(ctx, t) {   // 18.67–22.66: the oil never ran out
 function sDecree(ctx, t) {   // 22.66–30.15: 1974 — prices quadruple, the president rules by decree
   if (t < 26.6) { darkBg(ctx);
     stamp(ctx, '1974', 540, 220, t, 22.86, { size: 100, color: '#F4D03F', rot: -6, bg: 'rgba(20,20,22,0.85)' });
-    const bars = [['1973', 3, 300, 23.9], ['1974', 12, 780, 24.53]]; const base = 1220, sc = 36;
+    const bars = [['1973', 3, 300, 23.0], ['1974', 12, 780, 24.53]]; const base = 1220, sc = 36;
     bars.forEach(([yr, v, x, t0]) => { const k = clamp((t - t0) / 0.7), h = v * sc * easeOut(k); ctx.save(); ctx.fillStyle = yr === '1974' ? '#F4D03F' : '#8A9AA0'; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(x - 110, base - h, 220, h, 14); ctx.fill(); ctx.stroke(); ctx.restore();
       if (k > 0) { barrel(ctx, x, base - h - 70, 1.2, pop(t - t0)); styledText(ctx, `$${Math.round(v * easeOut(k))}`, x, base - h - 170, 72, { k: pop(t - t0), fill: '#FFF', stroke: C.ink }); }
       styledText(ctx, yr, x, base + 60, 48, { fill: '#C8D2D6', shadow: 2 }); });
@@ -226,8 +226,8 @@ function sNorway(ctx, t) {   // 56.06–67.66: the twist — Norway struck the s
   ctx.save(); ctx.beginPath(); ctx.rect(0, H / 2, W, H / 2); ctx.clip(); const cB = { ...cam(-66, 7.5, 80, 1440) }; baseMap(ctx, cB, 'car'); fillC(ctx, cB, 'ven', '#B04A3A', 0.9, '#FF8A8A');
   dim(ctx, 0.25); person(ctx, 've_leave', 820, 1890, 260, { k: pop(t - 64.31) }); flagPin(ctx, 'ven', 150, 1100, 44, 1); ctx.restore();
   ctx.fillStyle = C.gold; ctx.fillRect(0, H / 2 - 5, W, 10);
-  styledText(ctx, 'SAME OIL.', 420, 760, 110, { k: pop(t - 63.38), fill: '#FFF', stroke: C.ink, rot: -3 });
-  styledText(ctx, 'OPPOSITE FATE.', 440, 1180, 96, { k: pop(t - 64.31), fill: '#FF5A5F', stroke: '#2A0A0C', rot: -3 });
+  styledText(ctx, 'SAME OIL.', 420, 760, 110, { k: pop(t - 63.38) * popOut(END + 0.2 - t), fill: '#FFF', stroke: C.ink, rot: -3 });
+  styledText(ctx, 'OPPOSITE FATE.', 440, 1180, 96, { k: pop(t - 64.31) * popOut(END + 0.2 - t), fill: '#FF5A5F', stroke: '#2A0A0C', rot: -3 });
 }
 
 // ------------------------------------------------------------------ storyboard
@@ -237,7 +237,7 @@ function scene(ctx, t) {
   else if (t < 35.25) sMiami(ctx, t); else if (t < 41.12) sCatch(ctx, t); else if (t < 49.06) sRest(ctx, t); else if (t < 56.06) sCrash(ctx, t); else sNorway(ctx, t);
   for (const tc of CUTS) { const d = t - tc; if (d > -0.12 && d < 0.12) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.12; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
   flash(ctx, clamp((t - 8.6) / 0.3), '#FFD0D0'); flash(ctx, clamp((t - 49.66) / 0.3), '#FFD0D0'); flash(ctx, clamp((t - 56.39) / 0.3));
-  if (t > END) { const kc = clamp((t - END) / 0.3); dim(ctx, 0.78 * kc); title(ctx, 'OIL…\nOR NOTHING?', 470, pop(t - END - 0.05), 120);
+  if (t > END) { const kc = clamp((t - END) / 0.3); dim(ctx, 0.88 * kc); title(ctx, 'OIL…\nOR NOTHING?', 470, pop(t - END - 0.05), 120);
     if (window.TIKTOK) { const kc2 = pop(t - END - 0.2); chip(ctx, 'FULL VIDEO ON YOUTUBE', W / 2, 1180, kc2, { size: 50 }); styledText(ctx, 'SEARCH: MAPHELD', W / 2, 1290, 64, { k: kc2 * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
     else { person(ctx, 'no_pig', 330, 1300, 280, { k: pop(t - END - 0.25) }); person(ctx, 've_leave', 750, 1300, 280, { k: pop(t - END - 0.35) }); } }
 }
