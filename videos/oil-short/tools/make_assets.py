@@ -49,8 +49,7 @@ def plain(name, o, extra=""):
 def main():
     os.makedirs(OUT, exist_ok=True)
     # Singapore's leader in tears (1965)
-    hx, hy = hand("rarm", -112)
-    GM.caped_person("sg_cry", flag_sgp, dict(coat="#F4F1EA", pants="#2B2B33", head=SKIN2, rarm=-112, larm=150, face="flat", tie="#2B2B33"), arms_extra=HAIR + TEARS + handdot(hx, hy, SKIN2))
+    GM.caped_person("sg_cry", flag_sgp, dict(coat="#F4F1EA", pants="#2B2B33", head=SKIN2, rarm=40, larm=140, face="flat", tie="#2B2B33"), arms_extra=HAIR + TEARS)
     GM.caped_person("sg_proud", flag_sgp, dict(coat="#F4F1EA", pants="#2B2B33", head=SKIN2, rarm=-50, larm=150, face="smile", tie="#2B2B33"), arms_extra=HAIR)
     # Venezuelan shopper with two bags (hands on top of the handles)
     ra, la = 70, 110; rx, ry = hand("rarm", ra); lx, ly = hand("larm", la)
@@ -66,7 +65,7 @@ def main():
     # shopkeeper + customers (plain clothes)
     plain("shopkeeper", dict(coat="#F4F1EA", pants="#3A3A40", rarm=-40, larm=150, face="smile", tie="#B5523B"), f'<rect x="{CX - 50}" y="{FEET - S * 0.45:.0f}" width="100" height="{S * 0.3:.0f}" rx="10" fill="#B5523B" stroke="{INK}" stroke-width="4"/>')
     for i, (coat, face) in enumerate((("#3A86FF", "smile"), ("#2A9D8F", "smile"), ("#E63946", "smile"))):
-        plain(f"cust{i}", dict(coat=coat, pants="#2B2B33", rarm=150 if i % 2 else 30, larm=30 if i % 2 else 150, face=face))
+        plain(f"cust{i}", dict(coat=coat, pants="#2B2B33", rarm=-35 if i == 1 else 30, larm=150, face=face))
     print(sorted(os.listdir(OUT)))
 
 
