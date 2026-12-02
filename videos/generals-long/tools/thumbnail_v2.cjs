@@ -18,17 +18,19 @@ const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.resolve(__dirn
     const tear = new Path2D(); tear.moveTo(W + 10, -20); edge.forEach(([x, y]) => tear.lineTo(x, y)); tear.lineTo(W + 10, H + 20); tear.closePath();
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 40; ctx.shadowOffsetX = -14; ctx.fillStyle = '#F2E6C8'; ctx.translate(-16, 0); ctx.fill(tear); ctx.restore();   // paper lip
     ctx.save(); ctx.clip(tear);
-    ctx.filter = 'contrast(1.18) saturate(1.3) brightness(1.03)'; ctx.drawImage(alex, 170, 70, 600, 470, 640, -40, 1500, 1175); ctx.filter = 'none';   // Alexander's face, huge
+    ctx.filter = 'contrast(1.32) saturate(1.45) brightness(1.0)'; ctx.drawImage(alex, 170, 70, 600, 470, 640, -40, 1500, 1175); ctx.filter = 'none';   // Alexander's face, huge
     g = ctx.createRadialGradient(1320, 430, 60, 1320, 430, 900); g.addColorStop(0, 'rgba(255,214,110,0.30)'); g.addColorStop(1, 'rgba(255,160,40,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 9; i++) { const a = -2.4 + i * 0.22; ctx.fillStyle = 'rgba(255,220,140,0.06)'; ctx.beginPath(); ctx.moveTo(1320, 330); ctx.lineTo(1320 + Math.cos(a) * 1600, 330 + Math.sin(a) * 1600); ctx.lineTo(1320 + Math.cos(a + 0.08) * 1600, 330 + Math.sin(a + 0.08) * 1600); ctx.closePath(); ctx.fill(); }
+    g = ctx.createRadialGradient(W, 0, 40, W, 0, 620); g.addColorStop(0, 'rgba(40,22,8,0.55)'); g.addColorStop(1, 'rgba(40,22,8,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);   // darken the beige top-right corner
     ctx.restore();
     // 3) Napoleon: a torn grey scrap, tilted, with a red stamp
     ctx.save(); ctx.translate(300, 790); ctx.rotate(-0.09);
     const sc = new Path2D(), rr = rnd(3), Wd = 430, Ht = 470; sc.moveTo(-Wd / 2, -Ht / 2); for (let x = -Wd / 2; x <= Wd / 2; x += 24) sc.lineTo(x, -Ht / 2 + (rr() - 0.5) * 16); for (let y = -Ht / 2; y <= Ht / 2; y += 24) sc.lineTo(Wd / 2 + (rr() - 0.5) * 16, y); for (let x = Wd / 2; x >= -Wd / 2; x -= 24) sc.lineTo(x, Ht / 2 + (rr() - 0.5) * 16); for (let y = Ht / 2; y >= -Ht / 2; y -= 24) sc.lineTo(-Wd / 2 + (rr() - 0.5) * 16, y); sc.closePath();
     ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = '#EDE6D6'; ctx.fill(sc); ctx.shadowColor = 'transparent';
     ctx.save(); ctx.scale(0.92, 0.92); ctx.clip(sc); ctx.filter = 'grayscale(1) contrast(1.15) brightness(0.85)'; ctx.drawImage(nap, 150, 100, 520, 560, -Wd / 2, -Ht / 2, Wd, Ht); ctx.filter = 'none'; ctx.restore();
-    ctx.save(); ctx.rotate(-0.2); ctx.globalAlpha = 0.9; setFont(ctx, 'Montserrat', 92); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const tw = ctx.measureText('LOST 7').width + 60;
-    ctx.strokeStyle = '#D0141E'; ctx.lineWidth = 10; ctx.strokeRect(-tw / 2, -66, tw, 132); ctx.fillStyle = '#D0141E'; ctx.fillText('LOST 7', 0, 6); ctx.restore(); ctx.restore();
+    ctx.save(); ctx.rotate(-0.2); setFont(ctx, 'Montserrat', 104); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const tw = ctx.measureText('LOST 7').width + 70;
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; ctx.fillStyle = 'rgba(255,248,236,0.92)'; ctx.fillRect(-tw / 2, -74, tw, 148); ctx.shadowColor = 'transparent';   // filled stamp so it reads at phone size
+    ctx.strokeStyle = '#B00A14'; ctx.lineWidth = 18; ctx.strokeRect(-tw / 2, -74, tw, 148); ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#5A0006'; ctx.strokeText('LOST 7', 0, 6); ctx.fillStyle = '#C8101C'; ctx.fillText('LOST 7', 0, 6); ctx.restore(); ctx.restore();
     // 4) the laurel wreath with a giant 0, bridging the tear
     const cx = 800, cy = 600, R = 175;
     for (const sd of [-1, 1]) for (let i = 0; i < 11; i++) { const a = Math.PI / 2 + sd * (0.35 + i * 0.24), x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
