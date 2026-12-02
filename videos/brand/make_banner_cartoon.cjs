@@ -14,11 +14,7 @@ const GEO = fs.readFileSync(path.join(V, 'oil-short-v2', 'src', 'geo_data.js'), 
     g.lineJoin = 'round'; g.lineCap = 'round';
     let gr = g.createRadialGradient(1700, 700, 100, 1280, 720, 1500); gr.addColorStop(0, '#24557A'); gr.addColorStop(0.45, '#123553'); gr.addColorStop(1, '#081A2B'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     let s = 23; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-    for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H, rr = 1.5 + r() * 3; g.globalAlpha = 0.35 + 0.6 * r(); g.fillStyle = '#FFF'; if (r() < 0.12) { g.save(); g.translate(x, y); g.beginPath(); for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4, d = q % 2 ? rr : rr * 3.4; g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.closePath(); g.fill(); g.restore(); } else { g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); } } g.globalAlpha = 1;
-    // desktop-only flourish (outside the mobile safe area): a dotted flight path with a little plane
-    g.save(); g.setLineDash([18, 22]); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 6; g.beginPath(); g.moveTo(80, 470); g.quadraticCurveTo(560, 210, 1150, 330); g.stroke(); g.restore();
-    g.save(); g.translate(1180, 338); g.rotate(0.22); g.scale(1.4, 1.4); g.fillStyle = '#FFF'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(34, 0); g.quadraticCurveTo(26, -9, -26, -7); g.lineTo(-34, -18); g.lineTo(-40, -18); g.lineTo(-34, 0); g.lineTo(-40, 18); g.lineTo(-34, 18); g.lineTo(-26, 7); g.quadraticCurveTo(26, 9, 34, 0); g.closePath(); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(6, -6); g.lineTo(-10, -34); g.lineTo(-18, -34); g.lineTo(-10, -6); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(6, 6); g.lineTo(-10, 34); g.lineTo(-18, 34); g.lineTo(-10, 6); g.closePath(); g.fill(); g.stroke(); g.restore();
+    for (let i = 0; i < 150; i++) { const x = r() * W, y = r() * H, rr = 1.5 + r() * 3; g.globalAlpha = 0.35 + 0.6 * r(); g.fillStyle = '#FFF'; if (r() < 0.12) { g.save(); g.translate(x, y); g.beginPath(); for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4, d = q % 2 ? rr : rr * 3.4; g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.closePath(); g.fill(); g.restore(); } else { g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); } } g.globalAlpha = 1;
     const GX = 1795, GY = 718, R = 178, k = R / 235;
     // orbit (back half, behind the globe)
     const orbit = (front) => { g.save(); g.translate(GX, GY); g.rotate(-0.32); g.beginPath(); g.ellipse(0, 0, R * 1.32, R * 0.42, 0, front ? 0 : Math.PI, front ? Math.PI : 2 * Math.PI); g.strokeStyle = INK; g.lineWidth = 16 * k; g.stroke(); g.strokeStyle = '#F4D03F'; g.lineWidth = 8 * k; g.stroke(); g.restore(); };
@@ -46,8 +42,7 @@ const GEO = fs.readFileSync(path.join(V, 'oil-short-v2', 'src', 'geo_data.js'), 
     g.beginPath(); g.moveTo(6, -6); g.lineTo(-10, -34); g.lineTo(-18, -34); g.lineTo(-10, -6); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(6, 6); g.lineTo(-10, 34); g.lineTo(-18, 34); g.lineTo(-10, 6); g.closePath(); g.fill(); g.stroke(); g.restore();
     // tagline
     const txt = (t, x, y, sz, fill) => { g.font = '800 ' + sz + 'px M'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = sz * 0.13; g.strokeStyle = INK; g.strokeText(t, x, y); g.fillStyle = fill; g.fillText(t, x, y); };
-    g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowOffsetY = 8; g.shadowBlur = 14; txt('EVERY BORDER', 590, 620, 112, '#FFFFFF'); g.font = '800 112px M'; const wh = g.measureText('HAS A ').width; txt('HAS A ', 590, 748, 112, '#FFFFFF'); txt('STORY', 590 + wh, 748, 112, '#F4D03F'); g.restore();
-    g.font = '800 38px M'; const pill = 'NEW MAP MYSTERIES EVERY WEEK', pw = g.measureText(pill).width + 64; g.fillStyle = '#F4D03F'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(596, 838, pw, 66, 33); g.fill(); g.stroke(); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(pill, 628, 873);
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowOffsetY = 8; g.shadowBlur = 14; txt('EVERY BORDER', 565, 652, 112, '#FFFFFF'); g.font = '800 112px M'; const wh = g.measureText('HAS A ').width; txt('HAS A ', 565, 782, 112, '#FFFFFF'); txt('STORY', 565 + wh, 782, 112, '#F4D03F'); g.restore();
     return c.toDataURL('image/png');
   });
   fs.writeFileSync(process.argv[2], Buffer.from(data.split(',')[1], 'base64')); await b.close();
