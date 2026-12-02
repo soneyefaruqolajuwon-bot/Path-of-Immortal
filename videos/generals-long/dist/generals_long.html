@@ -484,7 +484,7 @@ function chPromise(ctx, t) {   // 12.18–38.08
 const SUV_B = [[27.3, 45.4, 'RYMNIK'], [28.83, 45.35, 'IZMAIL'], [21.03, 52.25, 'WARSAW'], [9.6, 45.05, 'TREBBIA'], [8.79, 44.76, 'NOVI'], [31.5, 46.55, 'KINBURN']];
 function chSuvorov(ctx, t) {
   if (t < 43.42) { const c = cm(15, 47, 30, W / 2, 560); bmap(ctx, c, 'wide'); card(ctx, t, 38.08, 43.3, 5, 'ALEXANDER SUVOROV', [['suvorov', 0], ['fr_soldier', 1]]); return; }
-  if (t < 58.16) { parchment(ctx, t, 1); person(ctx, 'suvorov', 420, 1000, 320, { k: pop(t - 43.5), sq: 0.02 * Math.sin(t * 4) }); chip(ctx, 'SICKLY KID · 1700s RUSSIA', 420, 470, win(t, 44.23, 48.2), { size: 30 });
+  if (t < 58.16) { parchment(ctx, t, 1); person(ctx, 'suvorov', 420, 1000, 320, { k: pop(t - 43.5), sq: 0.02 * Math.sin(t * 4) }); chip(ctx, 'SICKLY KID · 1700s RUSSIA', 420, 470, win(t, 44.23, 48.2), { size: 30 }); emo(ctx, '🤒', 1200, 420, 200, win(t, 44.23, 48.6)); chip(ctx, 'FATHER: "HE’LL NEVER BE A SOLDIER"', 1200, 640, win(t, 46.45, 48.6), { size: 34 }); chip(ctx, '💪 SO HE TRAINED HIMSELF', 1200, 180, win(t, 48.69, 54.9), { size: 40, stroke: C.yellow });
     [['🧊 COLD BATHS', 49.68, 1200, 300], ['🏃 LONG RUNS', 50.45, 1200, 420], ['📚 EVERY BATTLE EVER FOUGHT', 51.12, 1200, 540]].forEach(([s, t0, x, y]) => chip(ctx, s, x, y, win(t, t0, 54.9), { size: 40 }));
     quoteCard(ctx, 1200, 560, 820, 360, pop(t - 55.19, 0.4), '"Hard in training…\neasy in battle."', '— SUVOROV'); return; }
   const ce = drift(cm(20, 48, 38, W / 2, 560), t, 58, 0.04, 18);
@@ -495,7 +495,7 @@ function chSuvorov(ctx, t) {
     stamp(ctx, '1799', 300, 160, t, 64.66, { size: 90, color: '#7A1F1F', rot: -5, bg: 'rgba(255,255,255,0.94)' }); chip(ctx, 'AGE 69', 300, 290, pop(t - 66.37), { size: 44, stroke: C.yellow });
     const [sx, sy] = P(c, 8.85, 46.4); person(ctx, 'suvorov', sx, sy + 120, 200, { k: pop(t - 67.5) }); goldLabel(ctx, 'SWITZERLAND', ...P(c, 8.2, 47.55), 54, pop(t - 67.93));
     [[7.3, 46.9], [9.6, 47.2], [8.2, 45.9], [10.0, 46.2]].forEach(([lo, la], i) => { const [x, y] = P(c, lo, la); person(ctx, 'fr_soldier', x, y + 60, 120, { k: pop(t - 68.77 - i * 0.12) }); sarrow(ctx, x, y, lerp(x, sx, 0.5), lerp(y, sy, 0.5), clamp((t - 69.1 - i * 0.1) / 0.5), '#3A6FB5', 8); });
-    if (t > 71.1) { sarrow(ctx, sx, sy - 40, sx + 260, sy - 300, clamp((t - 71.27) / 0.8), C.gold, 14); chip(ctx, 'STRAIGHT UP… OVER THE ALPS', 1300, 160, pop(t - 71.27), { size: 40, stroke: C.yellow }); chip(ctx, '🍂 AUTUMN · NO ROADS', 1300, 260, pop(t - 72.97), { size: 34 }); } return; }
+    if (t > 71.1) { sarrow(ctx, sx, sy - 40, sx + 260, sy - 300, clamp((t - 71.27) / 0.8), C.gold, 14); chip(ctx, 'STRAIGHT UP… OVER THE ALPS', 420, 400, pop(t - 71.27), { size: 38, stroke: C.yellow }); chip(ctx, '🍂 AUTUMN · NO ROADS', 420, 500, pop(t - 72.97), { size: 36 }); } return; }
   if (t < 90.61) { cutWorld(ctx, 1, 'ice', t);
     ctx.save(); ctx.fillStyle = '#7A8790'; ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 700); ctx.lineTo(500, 260); ctx.lineTo(760, 520); ctx.lineTo(1100, 160); ctx.lineTo(1500, 560); ctx.lineTo(1920, 380); ctx.lineTo(1920, H); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.moveTo(1030, 240); ctx.lineTo(1100, 160); ctx.lineTo(1170, 240); ctx.closePath(); ctx.fill(); ctx.restore();
     // the Devil's Bridge over a gorge
@@ -627,7 +627,7 @@ function chRule(ctx, t) {
     chip(ctx, 'WHAT MADE THEM UNBEATABLE?', W / 2, 150, win(t, 354.79, 356.8), { size: 44 }); if (t > 366.0) kinetic(ctx, 'THEY MADE THE MAP FIGHT FOR THEM', 150, pop(t - 366.1), 64); return; }
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16404D'); g.addColorStop(1, '#0D2B36'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = C.land; ctx.strokeStyle = C.coast; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(420, 820, 150, 70, -0.2, 0, 7); ctx.fill(); ctx.stroke(); person(ctx, 'napoleon_sad', 420, 830, 200, { k: pop(t - 371.8) });
-  chip(ctx, 'SAINT HELENA', 420, 950, pop(t - 374.5), { size: 28 }); lossTag(ctx, 420, 520, 'LOST 7', pop(t - 372.29), false);
+  chip(ctx, 'SAINT HELENA', 420, 950, pop(t - 374.5), { size: 28 }); lossTag(ctx, 420, 520, 'LOST 7', pop(t - 372.29), false); chip(ctx, '⛓️ DIED A PRISONER', 1150, 420, pop(t - 373.88) * popOut(376.5 - t), { size: 48 }); emo(ctx, '🌊', 1150, 620, 120, pop(t - 375.87) * popOut(376.5 - t));
   ['suvorov', 'subutai', 'khalid', 'yi', 'alexander'].forEach((n, i) => person(ctx, n, 900 + i * 210, 1000, 200, { k: pop(t - 376.67 - i * 0.1) })); lossTag(ctx, 1320, 470, '0 LOSSES', pop(t - 377.65), true);
   if (t > 378.6) { const kc = clamp((t - 378.7) / 0.4); dim(ctx, 0.88 * kc); title(ctx, 'NEVER LOST', 300, pop(t - 378.8), 120); seal(ctx, 1700, 860, pop(t - 379.4)); chip(ctx, 'SUBSCRIBE FOR MORE MAP STORIES', 640, 900, pop(t - 379.6), { size: 34, stroke: C.yellow }); }
 }
