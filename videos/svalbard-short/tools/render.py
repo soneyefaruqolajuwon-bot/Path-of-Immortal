@@ -15,7 +15,7 @@ VO_DIR = os.path.join(R, "vo")
 OUT = os.path.join(R, "out")
 FPS = 30
 
-BEATS = [(1, 0, 4.1), (2, 4.1, 9.01), (3, 9.01, 17.0), (4, 17.0, 23.68), (5, 23.68, 34.73), (6, 34.73, 39.19), (7, 39.19, 43.86), (8, 43.86, 50.65), (9, 50.65, 56.11)]   # last beat includes END_HOLD
+BEATS = [(1, 0, 3.31), (2, 3.31, 9.97), (3, 9.97, 14.67), (4, 14.67, 32.51), (5, 32.51, 38.64), (6, 38.64, 41.8), (7, 41.8, 47.71)]   # last beat includes END_HOLD
 ANCHORS = []            # storyboard built on the voiceover's own clock
 VO_DELAY, VO_TAIL = 0.06, 0.25
 END_HOLD = 2.2          # ~1.5 s card (question already on screen during the last line) + 0.7 s glide into frame 1
