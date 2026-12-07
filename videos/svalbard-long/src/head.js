@@ -28,7 +28,7 @@ function loadAssets() {
     const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = () => { console.warn('asset', k); res(); }; im.src = src;
   }));
   NOISE = noiseTile(256, 10, 0.035); NOISE_FINE = noiseTile(256, 1.5, 0.025);
-  const fonts = ['800 84px "Playfair Display"', '800 64px "Montserrat"'].map(f => document.fonts.load(f));
+  const fonts = ['800 84px "Playfair Display"', '800 64px "Montserrat"', '800 64px "Anton"'].map(f => document.fonts.load(f));
   return Promise.all([...jobs, ...fonts]).then(() => document.fonts.ready);
 }
 function noiseTile(n, blob, amp) {

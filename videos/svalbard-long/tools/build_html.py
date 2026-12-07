@@ -11,7 +11,7 @@ assets = {os.path.splitext(os.path.basename(f))[0]: "data:image/svg+xml;base64,"
           for f in sorted(glob.glob(os.path.join(R, "assets", "*.svg")))}
 fonts = "".join(
     f'@font-face{{font-family:"{fam}";font-weight:800;src:url(data:font/woff2;base64,{b64(os.path.join(R, "assets", "fonts", fn))}) format("woff2")}}'
-    for fam, fn in (("Montserrat", "montserrat-latin-800-normal.woff2"), ("Playfair Display", "playfair-display-latin-800-normal.woff2")))
+    for fam, fn in (("Montserrat", "montserrat-latin-800-normal.woff2"), ("Playfair Display", "playfair-display-latin-800-normal.woff2"), ("Anton", "anton-latin-400-normal.woff2")))
 audio_f = os.path.join(R, "dist", "mix.mp3")
 audio_js = f"window.AUDIO='data:audio/mpeg;base64,{b64(audio_f)}';" if os.path.exists(audio_f) else ""
 html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
