@@ -65,79 +65,89 @@ function lenin(ctx, x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, 
 const SIGN = ['usa', 'gbr', 'fra2', 'ita', 'jpn', 'nld', 'swe', 'dnk', 'deu', 'rus', 'chn', 'ind', 'can', 'pol', 'aut', 'fin', 'esp', 'ven', 'tha', 'nor'];
 
 // ------------------------------------------------------------------ scenes (storyboard = voiceover clock)
-function s1(ctx, t) {   // 0–3.31 a country owns an island → it makes the rules
-  island(ctx, t, pop(t + 0.3)); poleFlag(ctx, 'nor', 560, 780, 1.5, pop(t - 0.63), t);
-  chip(ctx, 'YOUR ISLAND', 540, 1060, pop(t - 0.93), { size: 40 }); scrollDoc(ctx, 830, 560, 0.75, pop(t - 1.65), 'YOUR RULES', { rot: 6 });
-  stamp(ctx, 'SIMPLE ✅', 540, 330, t, 2.54, { size: 90, rot: -6, bg: WS, color: '#1E9E57' });
+function passport(ctx, x, y, s, k, txt, col) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.08); ctx.scale(s * k, s * k); ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-110, -150, 220, 300, 16); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#E0B43A'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, -20, 50, 0, 7); ctx.stroke(); setFont(ctx, 'Montserrat', 30); ctx.fillStyle = '#E0B43A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 90); ctx.restore(); }
+function s1(ctx, t) {   // 0–3.81 North Korea is allowed to mine coal in Norway
+  const c = REG; polarMap(ctx, c, { hl: { nor: 1, svalbard: 1 }, col: { svalbard: '#2EC4B6' } });
+  person(ctx, 'prk', 540, 1380, 420, { k: pop(t + 0.3), sq: 0.015 * Math.sin(t * 5) }); chip(ctx, 'NORTH KOREA', 540, 860, pop(t + 0.2), { size: 50, bg: '#024FA2', stroke: '#FFF' });
+  if (t > 1.6) { emo(ctx, '⛏️', 250, 760, 120, pop(t - 1.68)); chip(ctx, 'CAN MINE COAL', 540, 300, pop(t - 1.68) * popOut(2.75 - t), { size: 48, stroke: C.yellow }); }
+  if (t > 2.75) { kinetic(ctx, '…IN NORWAY?!', 300, pop(t - 2.88), 110); rectFlag(ctx, 'nor', 850, 760, 140, pop(t - 2.88), 0.08); }
 }
-function s2(ctx, t) {   // 3.31–9.97 except one group of islands… North Korea can dig there
-  const c = t < 4.6 ? ARC : pmMix(ARC, SV, (t - 4.6) / 1.4); polarMap(ctx, c, { hl: { svalbard: clamp((t - 4.59) / 0.3), nor: clamp((t - 6.45) / 0.3) * (c.s > 60 ? 0 : 0.8) } });
-  stamp(ctx, 'EXCEPT…', 540, 300, t, 3.42, { size: 96, rot: -6, bg: WS, until: 5.4 });
-  if (t > 5.5) chip(ctx, 'THE ARCTIC ❄️', 540, 300, pop(t - 5.56) * popOut(7.2 - t), { size: 48 });
-  if (t > 6.2) { person(ctx, 'no', 230, 1330, 260, { k: pop(t - 6.45), sq: 0.015 * Math.sin(t * 5) }); chip(ctx, 'OWNED BY NORWAY', 260, 990, pop(t - 6.45), { size: 32, bg: '#BA0C2F', stroke: '#FFF' }); }
-  if (t > 7.0) { const rv = clamp((t - 7.83) / 0.3); silhouette(ctx, g => person(g, 'prk', 830, 1330, 280, { k: pop(t - 7.31), flip: true, sq: 0.015 * Math.sin(t * 5 + 1) }), rv); if (t > 7.83) kinetic(ctx, 'NORTH KOREA?!', 300, pop(t - 7.83), 100); }
-  if (t > 8.85) { emo(ctx, '⛏️', 830, 850, 110, pop(t - 8.9)); chip(ctx, 'CAN DIG FOR COAL', 800, 960, pop(t - 9.24), { size: 34, stroke: C.yellow }); }
+function s2(ctx, t) {   // 3.81–9.97 not a secret deal, not a lost war: a treaty Norway signed
+  darkBg(ctx); iconX(ctx, '🤫', 300, 380, 150, pop(t - 4.1), pop(t - 4.85)); chip(ctx, 'SECRET DEAL?', 300, 520, pop(t - 4.44), { size: 38 });
+  iconX(ctx, '⚔️', 780, 380, 150, pop(t - 5.57), pop(t - 6.45)); chip(ctx, 'LOST A WAR?', 780, 520, pop(t - 6.1), { size: 38 });
+  if (t > 7.2) { scrollDoc(ctx, 540, 900, 1.3, pop(t - 7.31), 'A TREATY', { rot: -3 }); }
+  if (t > 8.5) { person(ctx, 'no_talk', 830, 1360, 300, { k: pop(t - 8.72), flip: true, sq: 0.015 * Math.sin(t * 5) }); stamp(ctx, 'NORWAY SIGNED IT ✍️', 540, 1220, t, 9.02, { size: 62, rot: -5, bg: WS, color: '#BA0C2F' }); }
 }
-function s3(ctx, t) {   // 9.97–14.67 not a lease, no lost war: it's Svalbard
-  polarMap(ctx, SV, { hl: { svalbard: t > 13.6 ? 1 : 0.4 } });
-  iconX(ctx, '📝', 330, 380, 130, pop(t - 10.2), pop(t - 10.6)); chip(ctx, 'A LEASE?', 330, 510, pop(t - 10.41), { size: 36 });
-  iconX(ctx, '⚔️', 750, 380, 130, pop(t - 11.6), pop(t - 12.2)); chip(ctx, 'A LOST WAR?', 750, 510, pop(t - 12.07), { size: 36 });
-  if (t > 13.5) { dim(ctx, 0.25); title(ctx, 'SVALBARD', 300, pop(t - 13.63), 130); ring(ctx, 540, 780, 300, t, C.yellow); }
+function s3(ctx, t) {   // 9.97–18.82 frozen islands halfway to the pole: Svalbard
+  const c = t < 11.4 ? ARC : pmMix(ARC, SV, (t - 11.4) / 1.4), farK = popOut(13.0 - t); polarMap(ctx, c, { hl: { svalbard: clamp((t - 11.43) / 0.3), nor: clamp((t - 16.46) / 0.3) * 0 } });
+  chip(ctx, 'FROZEN ISLANDS ❄️', 540, 300, pop(t - 10.95) * popOut(12.9 - t), { size: 46 });
+  if (t > 12.9 && t < 15.1) { const ARC2 = ctr(...pj(15, 76), 30, 540, 860, NORTHUP), cc = pmMix(SV, ARC2, (t - 12.9) / 0.6); polarMap(ctx, cc, { hl: { svalbard: 1, nor: 0.8 } }); const n = ml(cc, 18.9, 69.6), sv = ml(cc, 17, 78.6), p = mp(cc, 0, 0); lineTo2(ctx, [n, sv, p], clamp((t - 12.98) / 1.4), C.yellow, 7, [16, 10]); chip(ctx, 'NORWAY', n[0], n[1] + 40, pop(t - 13.61), { size: 32 }); chip(ctx, 'NORTH POLE', p[0], p[1] - 40, pop(t - 14.21), { size: 32 }); chip(ctx, 'HALFWAY', sv[0] + 170, sv[1], pop(t - 13.0), { size: 32, stroke: C.yellow }); }
+  if (t > 15.1) { title(ctx, 'SVALBARD', 300, pop(t - 15.51), 130); }
+  if (t > 16.4) { person(ctx, 'no', 220, 1360, 280, { k: pop(t - 16.46), sq: 0.015 * Math.sin(t * 5) }); rectFlag(ctx, 'nor', 540, 780, 130, pop(t - 16.83)); }
+  stamp(ctx, 'EVERY MAP AGREES', 600, 1150, t, 17.47, { size: 66, rot: -5, bg: WS, color: '#BA0C2F' });
 }
-function s4(ctx, t) {   // 14.67–32.51 a hundred years ago: nobody's land, then the 1920 deal
-  if (t < 21.2) { parchment(ctx, t, 1); const c = ctr(...pj(18, 78.6), 85, 540, 760, NORTHUP); ctx.save(); ctx.beginPath(); ctx.arc(540, 760, 360, 0, 7); ctx.clip(); polarMap(ctx, c, {}); ctx.fillStyle = 'rgba(160,110,40,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); ctx.strokeStyle = '#5A3A1E'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(540, 760, 360, 0, 7); ctx.stroke();
-    odometer(ctx, t, 14.8, 0.6, 0, 100, (v, u) => Math.round(v) + ' YEARS AGO', 540, 230, 80, { k: popOut(16.6 - t) });
-    stamp(ctx, "NOBODY'S LAND", 540, 260, t, 16.69, { size: 80, rot: -6, bg: WS, color: '#5A3A1E', until: 19.9 });
-    [['🐋', 17.48, 'WHALERS', 220], ['🦊', 17.98, 'HUNTERS', 540], ['⛏️', 18.51, 'MINERS', 860]].forEach(([e, t0, lab, x]) => { emo(ctx, e, x, 1210, 110, pop(t - t0)); chip(ctx, lab, x, 1310, pop(t - t0 - 0.05), { size: 30 }); });
-    if (t > 19.0) SIGN.slice(0, 10).forEach((iso, i) => { const a = i / 10 * Math.PI * 2 - Math.PI / 2; rectFlag(ctx, iso, 540 + Math.cos(a) * 400, 760 + Math.sin(a) * 400, 90, pop(t - 19.06 - i * 0.06)); });
-    if (t > 19.9) chip(ctx, 'FROM ALL OVER THE WORLD', 540, 230, pop(t - 20.0), { size: 40, stroke: C.yellow });
-    return; }
+function s4(ctx, t) {   // 18.82–27.31 a hundred years ago: nobody's land, no laws
+  parchment(ctx, t, 1); const c = ctr(...pj(18, 78.6), 85, 540, 700, NORTHUP); ctx.save(); ctx.beginPath(); ctx.arc(540, 700, 330, 0, 7); ctx.clip(); polarMap(ctx, c, {}); ctx.fillStyle = 'rgba(160,110,40,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); ctx.strokeStyle = '#5A3A1E'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(540, 700, 330, 0, 7); ctx.stroke();
+  odometer(ctx, t, 19.03, 0.6, 0, 100, (v, u) => Math.round(v) + ' YEARS AGO', 540, 220, 80, { k: popOut(20.4 - t) });
+  stamp(ctx, "NOBODY'S LAND", 540, 240, t, 20.51, { size: 80, rot: -6, bg: WS, color: '#5A3A1E', until: 23.3 });
+  if (t < 24.6) [['🐋', 21.33, 'WHALERS', 220], ['🦊', 21.82, 'HUNTERS', 540], ['⛏️', 22.35, 'MINERS', 860]].forEach(([e, t0, lab, x]) => { emo(ctx, e, x, 1150, 110, pop(t - t0) * popOut(24.6 - t)); chip(ctx, lab, x, 1250, pop(t - t0 - 0.05) * popOut(24.6 - t), { size: 30 }); });
+  if (t > 23.0) SIGN.slice(0, 10).forEach((iso, i) => { const a = i / 10 * Math.PI * 2 - Math.PI / 2; rectFlag(ctx, iso, 540 + Math.cos(a) * 380, 700 + Math.sin(a) * 380, 86, pop(t - 23.1 - i * 0.05)); });
+  if (t > 23.3) chip(ctx, 'FROM ALL OVER THE WORLD', 540, 220, pop(t - 23.38), { size: 40, stroke: C.yellow });
+  if (t > 24.6) [['👮', 24.71, 'NO POLICE', 220], ['⚖️', 25.4, 'NO COURTS', 540], ['📜', 26.25, 'NO LAWS', 860]].forEach(([e, t0, lab, x]) => { iconX(ctx, e, x, 1150, 110, pop(t - t0), pop(t - t0 - 0.2)); chip(ctx, lab, x, 1260, pop(t - t0 - 0.05), { size: 30, stroke: C.red }); });
+}
+function s5(ctx, t) {   // 27.31–39.58 1920: the deal in Paris, on one condition
   parchment(ctx, t, 1);
-  if (t < 24.0) { stamp(ctx, '1920', 540, 260, t, 21.42, { size: 130, rot: -6, bg: WS, color: '#BA0C2F' }); emo(ctx, '💥', 540, 680, 200, pop(t - 22.39)); chip(ctx, 'AFTER WORLD WAR ONE', 540, 850, pop(t - 22.39), { size: 40 });
-    ['gbr', 'fra2', 'usa', 'ita', 'jpn'].forEach((iso, i) => rectFlag(ctx, iso, 180 + i * 180, 1080, 130, pop(t - 23.38 - i * 0.08))); chip(ctx, 'THE BIG POWERS', 540, 1200, pop(t - 23.58), { size: 36 }); return; }
-  eiffel(ctx, 880, 820, 1.0, pop(t - 24.56)); chip(ctx, 'PARIS', 880, 870, pop(t - 24.56), { size: 32 }); scrollDoc(ctx, 360, 520, 1.3, pop(t - 24.15), 'THE DEAL', { rot: -4 });
-  if (t > 25.2) { person(ctx, 'no', 540, 1330, 280, { k: pop(t - 25.33), sq: 0.015 * Math.sin(t * 5) }); chip(ctx, 'NORWAY GETS THE ISLANDS', 540, 960, pop(t - 25.68) * popOut(27.8 - t), { size: 34 }); }
-  stamp(ctx, 'ON ONE CONDITION', 540, 230, t, 26.73, { size: 78, rot: -5, bg: WS });
-  if (t > 27.8) { SIGN.slice(0, 12).forEach((iso, i) => rectFlag(ctx, iso, 150 + (i % 6) * 156, 340 + Math.floor(i / 6) * 110 + 30, 120, pop(t - 27.87 - i * 0.04))); dim(ctx, 0); chip(ctx, 'EVERY COUNTRY THAT SIGNS…', 540, 960, pop(t - 28.52) * popOut(29.15 - t), { size: 34 }); }
-  if (t > 29.1) { chip(ctx, 'SAME RIGHTS', 540, 960, pop(t - 29.2), { size: 40, stroke: C.yellow }); [['🐟', 29.86, 'FISH', 230], ['🎯', 30.29, 'HUNT', 540], ['⛏️', 30.75, 'MINE', 850]].forEach(([e, t0, lab, x]) => { emo(ctx, e, x, 680, 110, pop(t - t0)); chip(ctx, lab, x, 790, pop(t - t0 - 0.05), { size: 30 }); }); }
+  if (t < 30.4) { stamp(ctx, '1920', 540, 260, t, 27.64, { size: 130, rot: -6, bg: WS, color: '#BA0C2F' }); emo(ctx, '💥', 540, 680, 200, pop(t - 28.7)); chip(ctx, 'AFTER WORLD WAR ONE', 540, 850, pop(t - 28.7), { size: 40 });
+    ['gbr', 'fra2', 'usa', 'ita', 'jpn'].forEach((iso, i) => rectFlag(ctx, iso, 180 + i * 180, 1080, 130, pop(t - 29.7 - i * 0.08))); chip(ctx, 'THE BIG POWERS', 540, 1200, pop(t - 29.92), { size: 36 }); return; }
+  const kd = popOut(34.25 - t); if (kd > 0) { eiffel(ctx, 880, 820, 1.0, pop(t - 30.96) * kd); chip(ctx, 'PARIS', 880, 870, pop(t - 30.96) * kd, { size: 32 }); scrollDoc(ctx, 360, 520, 1.3, pop(t - 30.5) * kd, 'THE DEAL', { rot: -4 }); }
+  if (t > 31.6) { person(ctx, 'no', 540, 1360, 280, { k: pop(t - 31.74), sq: 0.015 * Math.sin(t * 5) }); chip(ctx, 'NORWAY GETS THE ISLANDS', 540, 990, pop(t - 32.06) * popOut(34.2 - t), { size: 34 }); }
+  stamp(ctx, 'ON ONE CONDITION', 540, 230, t, 33.05, { size: 78, rot: -5, bg: WS });
+  if (t > 34.2) { SIGN.slice(0, 12).forEach((iso, i) => rectFlag(ctx, iso, 150 + (i % 6) * 156, 370 + Math.floor(i / 6) * 110, 120, pop(t - 34.25 - i * 0.04))); chip(ctx, 'EVERY COUNTRY THAT SIGNS…', 540, 990, pop(t - 34.9) * popOut(35.5 - t), { size: 34 }); }
+  if (t > 35.5) { chip(ctx, 'SAME RIGHTS AS NORWEGIANS', 540, 990, pop(t - 35.58), { size: 36, stroke: C.yellow }); [['🏠', 36.25, 'LIVE', 180], ['🐟', 36.72, 'FISH', 420], ['🎯', 37.15, 'HUNT', 660], ['⛏️', 37.75, 'MINE', 900]].forEach(([e, t0, lab, x]) => { emo(ctx, e, x, 680, 100, pop(t - t0)); chip(ctx, lab, x, 790, pop(t - t0 - 0.05), { size: 28 }); }); }
 }
-function s5(ctx, t) {   // 32.51–38.64 40+ signers; Russia's coal town with Lenin
-  if (t < 34.4) { darkBg(ctx); odometer(ctx, t, 32.9, 0.8, 0, 40, (v, u) => (u < 1 ? Math.round(v) : '40+') + ' COUNTRIES', 540, 300, 96); SIGN.forEach((iso, i) => rectFlag(ctx, iso, 170 + (i % 5) * 185, 560 + Math.floor(i / 5) * 140, 130, pop(t - 33.0 - i * 0.04), Math.sin(i * 7) * 0.06)); stamp(ctx, 'SIGNED ✍️', 540, 1250, t, 33.8, { size: 80, rot: -5, bg: WS, color: '#1E9E57' }); return; }
-  townRU(ctx, t); poleFlag(ctx, 'rus', 430, 1100, 1.4, pop(t - 34.51), t); chip(ctx, 'BARENTSBURG', 540, 300, pop(t - 36.21), { size: 52, stroke: C.yellow }); chip(ctx, "RUSSIA'S COAL TOWN", 540, 380, pop(t - 35.28), { size: 34, bg: '#0039A6', stroke: '#FFF' });
-  person(ctx, 'ru_miner', 820, 1360, 300, { k: pop(t - 34.51), flip: true, sq: 0.015 * Math.sin(t * 5) });
-  if (t > 37.2) { lenin(ctx, 600, 1100, pop(t - 37.37)); chip(ctx, 'LENIN 🗿', 600, 700, pop(t - 37.89), { size: 34 }); }
+function s6(ctx, t) {   // 39.58–52.8 anyone can move there; Russia's town; North Korea signs
+  if (t < 44.4) { darkBg(ctx, '#0D2F5A', '#1F5FA8'); chip(ctx, 'PEOPLE TOOK IT SERIOUSLY', 540, 260, pop(t - 40.12) * popOut(41.4 - t), { size: 40 });
+    if (t < 41.5) { const kk = pop(t - 39.8) * popOut(41.45 - t); scrollDoc(ctx, 540, 700, 1.4, kk, 'THE DEAL', { rot: -4 }); emo(ctx, '✅', 700, 880, 130, pop(t - 40.48) * popOut(41.45 - t)); }
+    if (t > 41.4) { emo(ctx, '🌍', 540, 560, 260, pop(t - 41.47)); chip(ctx, 'ANYONE ON EARTH CAN MOVE THERE', 540, 260, pop(t - 41.6), { size: 36, stroke: C.yellow }); }
+    if (t > 42.8) { passport(ctx, 330, 1000, 1.1, pop(t - 42.9), 'VISA', '#7A1E1E'); redX(ctx, 330, 1000, 170, pop(t - 43.1)); passport(ctx, 750, 1000, 1.1, pop(t - 43.55), 'PERMIT', '#1F3C88'); redX(ctx, 750, 1000, 170, pop(t - 43.8)); chip(ctx, 'NO VISA · NO WORK PERMIT', 540, 1250, pop(t - 43.92), { size: 36 }); }
+    return; }
+  if (t < 49.8) { townRU(ctx, t); poleFlag(ctx, 'rus', 430, 1100, 1.4, pop(t - 44.58), t); chip(ctx, "RUSSIA'S COAL TOWN", 540, 260, pop(t - 45.29), { size: 44, bg: '#0039A6', stroke: '#FFF' });
+    if (t > 46.4) { const k = pop(t - 46.57); ctx.save(); ctx.translate(540, 380); ctx.scale(k, k); ctx.fillStyle = '#B3121B'; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.fillRect(-230, -42, 460, 84); ctx.strokeRect(-230, -42, 460, 84); setFont(ctx, 'Montserrat', 46); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('БАРЕНЦБУРГ', 0, 3); ctx.restore(); }
+    person(ctx, 'ru_miner', 840, 1360, 300, { k: pop(t - 44.58), flip: true, sq: 0.015 * Math.sin(t * 5) });
+    if (t > 47.4) { lenin(ctx, 600, 1100, pop(t - 47.57)); chip(ctx, 'LENIN 🗿', 600, 680, pop(t - 48.05), { size: 34 }); }
+    stamp(ctx, 'ON NORWEGIAN SOIL', 540, 1230, t, 48.69, { size: 64, rot: -5, bg: WS, color: '#BA0C2F' }); return; }
+  darkBg(ctx, '#3A0A12', '#7A1F1F'); stamp(ctx, '2016', 540, 300, t, 50.08, { size: 130, rot: -6, bg: WS, color: '#024FA2' });
+  rectFlag(ctx, 'prk', 540, 620, 300, pop(t - 51.08), -0.05); person(ctx, 'prk', 540, 1360, 340, { k: pop(t - 51.08), sq: 0.015 * Math.sin(t * 5) });
+  if (t > 51.6) { scrollDoc(ctx, 840, 920, 0.7, pop(t - 51.72), 'SIGNED', { rot: 8 }); emo(ctx, '😮', 230, 900, 110, pop(t - 52.13)); }
 }
-function s6(ctx, t) {   // 38.64–41.8 2016: North Korea signs too
-  darkBg(ctx, '#3A0A12', '#7A1F1F'); stamp(ctx, '2016', 540, 300, t, 38.92, { size: 130, rot: -6, bg: WS, color: '#024FA2' });
-  rectFlag(ctx, 'prk', 540, 620, 300, pop(t - 40.0), -0.05); person(ctx, 'prk', 540, 1340, 340, { k: pop(t - 40.0), sq: 0.015 * Math.sin(t * 5) });
-  if (t > 40.6) { scrollDoc(ctx, 830, 900, 0.7, pop(t - 40.7), 'SIGNED', { rot: 8 }); emo(ctx, '😮', 230, 880, 110, pop(t - 41.07)); }
+function s7(ctx, t) {   // 52.8–end Norway owns them, 40+ countries use them (flows back into the first line)
+  polarMap(ctx, SV, { hl: { svalbard: 1 } }); rectFlag(ctx, 'nor', 540, 780, 130, pop(t - 53.06));
+  chip(ctx, 'NORWAY OWNS THEM', 540, 300, pop(t - 53.48) * popOut(END - t), { size: 46, bg: '#BA0C2F', stroke: '#FFF' });
+  if (t > 54.3) { odometer(ctx, t, 54.72, 0.6, 0, 40, (v, u) => (u < 1 ? Math.round(v) : '40+') + ' COUNTRIES USE THEM', 540, 400, 52, { k: popOut(END - t) }); [['ru_miner', 200], ['prk', 880]].forEach(([n, x], i) => person(ctx, n, x, 1360, 240, { k: pop(t - 54.4 - i * 0.1) * popOut(END - t), flip: i === 1, sq: 0.015 * Math.sin(t * 5 + i) })); SIGN.slice(0, 8).forEach((iso, i) => { const a = i / 8 * Math.PI * 2; rectFlag(ctx, iso, 540 + Math.cos(a) * 330, 780 + Math.sin(a) * 240, 80, pop(t - 54.8 - i * 0.05)); }); }
 }
-function s7(ctx, t) {   // 41.8–end Norway owns them, everyone uses them
-  polarMap(ctx, SV, { hl: { svalbard: 1 } }); rectFlag(ctx, 'nor', 540, 760, 130, pop(t - 42.28));
-  chip(ctx, 'NORWAY OWNS THEM', 540, 300, pop(t - 42.73), { size: 46, bg: '#BA0C2F', stroke: '#FFF' });
-  if (t > 43.5) { chip(ctx, 'EVERYONE GETS TO USE THEM', 540, 380, pop(t - 43.63), { size: 36, stroke: C.yellow }); [['ru_miner', 200], ['prk', 880]].forEach(([n, x], i) => person(ctx, n, x, 1330, 240, { k: pop(t - 43.7 - i * 0.1), flip: i === 1, sq: 0.015 * Math.sin(t * 5 + i) })); SIGN.slice(0, 8).forEach((iso, i) => { const a = i / 8 * Math.PI * 2; rectFlag(ctx, iso, 540 + Math.cos(a) * 330, 780 + Math.sin(a) * 240, 80, pop(t - 43.9 - i * 0.05)); }); }
-}
-const END = 45.5, QT = 43.6;
-const CUTS = [3.31, 9.97, 14.67, 21.2, 24.0, 32.51, 34.4, 38.64, 41.8];
+const END = 56.6, QT = 54.3;
+const CUTS = [3.81, 9.97, 18.82, 27.31, 30.4, 39.58, 44.4, 49.8, 52.8];
 function scene(ctx, t) {
-  if (t < 3.31) s1(ctx, t); else if (t < 9.97) s2(ctx, t); else if (t < 14.67) s3(ctx, t); else if (t < 32.51) s4(ctx, t); else if (t < 38.64) s5(ctx, t); else if (t < 41.8) s6(ctx, t); else s7(ctx, t);
+  if (t < 3.81) s1(ctx, t); else if (t < 9.97) s2(ctx, t); else if (t < 18.82) s3(ctx, t); else if (t < 27.31) s4(ctx, t); else if (t < 39.58) s5(ctx, t); else if (t < 52.8) s6(ctx, t); else s7(ctx, t);
   for (const tc of CUTS) { const d = t - tc; if (d > -0.12 && d < 0.12) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.12; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
-  flash(ctx, clamp((t - 7.83) / 0.3)); flash(ctx, clamp((t - 13.63) / 0.3)); flash(ctx, clamp((t - 40.0) / 0.3));
+  flash(ctx, clamp((t - 2.88) / 0.3)); flash(ctx, clamp((t - 15.51) / 0.3)); flash(ctx, clamp((t - 51.08) / 0.3));
   if (t > END) { const kc = clamp((t - END) / 0.3); dim(ctx, 0.85 * kc); title(ctx, 'WHO OWNS SVALBARD?', 450, pop(t - END - 0.05), 96);
     if (window.TIKTOK) { const kc2 = pop(t - END - 0.2); chip(ctx, 'EVERY BORDER HAS A STORY', W / 2, 1180, kc2, { size: 44 }); styledText(ctx, 'SEARCH: ATLASLY', W / 2, 1290, 64, { k: kc2 * (1 + 0.04 * Math.sin(t * 8)), fill: C.yellow, stroke: C.goldDark, rot: -2 }); }
-    else { chip(ctx, 'SUBSCRIBE · EVERY BORDER HAS A STORY', W / 2, 1120, pop(t - END - 0.25), { size: 34 }); [['no', 220], ['ru_miner', 540], ['prk', 860]].forEach(([n, x], i) => person(ctx, n, x, 1420, 220, { k: pop(t - END - 0.2 - i * 0.08), flip: i === 2 })); } }
+    else { chip(ctx, 'SUBSCRIBE · EVERY BORDER HAS A STORY', W / 2, 1120, pop(t - END - 0.25), { size: 34 }); [['no', 220], ['ru_miner', 540], ['prk', 860]].forEach(([n, x], i) => person(ctx, n, x, 1640, 220, { k: pop(t - END - 0.2 - i * 0.08), flip: i === 2 })); } }
 }
 const QUESTION = 'WOULD YOU MOVE\nTO SVALBARD? 👇';
 const CAPTIONS = [
-  [0.0, 0.9, 'When a country'], [0.9, 1.55, 'owns an island'], [1.55, 2.45, 'it makes the rules'], [2.45, 3.2, 'Simple.'],
-  [3.37, 4.25, 'Except…'], [4.25, 4.85, 'on one group of islands'], [4.85, 6.1, 'way up in the Arctic'], [6.1, 7.25, 'owned by Norway'], [7.25, 8.3, 'even NORTH KOREA'], [8.3, 9.85, 'has the right to dig for coal'],
-  [10.03, 11.05, "It's not a lease"], [11.05, 12.8, "Norway didn't lose a war"], [12.8, 13.55, 'The islands are called'], [13.55, 14.55, 'Svalbard'],
-  [14.73, 15.7, 'A hundred years ago'], [15.7, 17.4, 'Svalbard belonged to nobody'], [17.4, 18.85, 'Whalers, hunters and miners'], [18.85, 19.85, 'from all over the world'], [19.85, 21.15, 'just showed up'],
-  [21.18, 22.1, 'So in 1920'], [22.1, 23.25, 'after World War One'], [23.25, 24.4, 'the big powers made a deal'], [24.4, 25.25, 'in Paris'], [25.25, 26.5, 'Norway gets the islands'], [26.5, 27.8, 'on ONE condition'],
-  [27.8, 28.85, 'Every country that signs'], [28.85, 29.75, 'gets the same right'], [29.75, 31.2, 'to fish, hunt and mine there'], [31.2, 32.4, 'as Norwegians do'],
-  [32.57, 33.65, 'More than 40 countries'], [33.65, 34.45, 'have signed'], [34.45, 35.95, 'Russia still runs a coal town'], [35.95, 36.9, 'called Barentsburg'], [36.9, 38.5, 'with its own statue of Lenin'],
-  [38.7, 39.9, 'And in 2016'], [39.9, 41.6, 'North Korea signed too'],
-  [41.86, 43.5, 'So Norway owns the islands'],
+  [0.0, 1.15, 'North Korea'], [1.15, 2.65, 'is allowed to mine coal'], [2.65, 3.7, 'in Norway'],
+  [3.87, 5.3, 'Not a secret deal'], [5.3, 7.1, 'Not a lost war'], [7.1, 8.5, "It's written into a treaty"], [8.5, 9.85, 'and Norway signed it'],
+  [10.03, 11.75, 'A group of frozen islands'], [11.75, 12.9, 'way up in the Arctic'], [12.9, 15.05, 'halfway between Norway and the North Pole'], [15.05, 16.35, "They're called Svalbard"], [16.35, 17.4, 'Norway owns them'], [17.4, 18.7, 'Every map agrees'],
+  [18.88, 20.0, 'But 100 years ago'], [20.0, 21.25, 'they belonged to nobody'], [21.25, 22.7, 'Whalers, hunters and miners'], [22.7, 24.45, 'from all over the world showed up'], [24.45, 26.9, 'No police, no courts, no laws'],
+  [27.37, 28.4, 'So in 1920'], [28.4, 29.55, 'after World War One'], [29.55, 30.8, 'the big powers made a deal'], [30.8, 31.65, 'in Paris'], [31.65, 32.8, 'Norway gets the islands'], [32.8, 34.15, 'on ONE condition'],
+  [34.15, 35.25, 'Every country that signs'], [35.25, 36.15, 'gets the same right'], [36.15, 38.2, 'to live, fish, hunt and mine'], [38.2, 39.45, 'as Norwegians do'],
+  [39.64, 41.35, 'People took that seriously'], [41.35, 42.8, 'Anyone on Earth can move there'], [42.8, 44.45, 'No visa, no work permit'],
+  [44.5, 46.05, 'Russia still runs a coal town'], [46.05, 46.9, 'with Russian signs'], [46.9, 48.4, 'and a giant statue of Lenin'], [48.4, 49.75, 'on Norwegian soil'],
+  [49.85, 50.95, 'And in 2016'], [50.95, 52.6, 'North Korea signed up too'],
+  [52.86, 54.25, 'So Norway owns the islands'],
 ];
 const CAP_Y = 1520;
 function drawText(ctx, t) { for (const [t0, t1, s] of CAPTIONS) { const k = t0 === 0 ? (t < t1 ? 1 : 0) * popOut(t1 - t, 0.18) : win(t, t0, t1, .22, .16); if (k > 0) { setFont(ctx, CAPTION.font || 'Montserrat', CAPTION.size); const w = Math.min(980, ctx.measureText(s).width) + 50; ctx.save(); ctx.globalAlpha = 0.5 * clamp(k); ctx.fillStyle = '#05080A'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, CAP_Y - CAPTION.size * 0.8, w, CAPTION.size * 1.6, 18); ctx.fill(); ctx.restore(); styledText(ctx, s, W / 2, CAP_Y, CAPTION.size, { k, shadow: CAPTION.shadow, maxW: 960 }); } } }

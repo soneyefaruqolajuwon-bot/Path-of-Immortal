@@ -12,15 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VO = os.path.join(HERE, "..", "vo")
 RAW = os.path.join(VO, "raw")
 LINES = [
-    "When a country owns an island it makes the rules Simple",
-    "Except on one group of islands way up in the Arctic owned by Norway even North KOREA has the right to dig for coal",
-    "It's not a lease And Norway didn't lose a war The islands are called Svalbard",
-    "A hundred years ago Svalbard belonged to nobody Whalers hunters and miners from all over the world just showed up So in nineteen twenty after World War One the big powers made a deal in Paris Norway gets the islands on ONE condition Every country that signs gets the same right to fish hunt and mine there as Norwegians do",
-    "More than forty countries have signed Russia still runs a coal town there called Barentsburg with its own statue of Lenin",
-    "And in twenty sixteen North Korea signed too",
-    "So Norway owns the islands Everyone else just gets to use them",
+    "North Korea is allowed to mine coal in Norway",
+    "Not because of a secret deal Not because Norway lost a war It's written into a treaty and Norway signed it",
+    "The place is a group of frozen islands way up in the Arctic halfway between Norway and the North Pole They're called Svalbard Norway owns them Every map agrees",
+    "But a hundred years ago they belonged to nobody Whalers hunters and miners from all over the world just showed up with no police no courts and no laws",
+    "So in nineteen twenty after World War One the big powers made a deal in Paris Norway gets the islands on ONE condition Every country that signs gets the same right to live fish hunt and mine there as Norwegians do",
+    "And people took that seriously Anyone on Earth can move there no visa no work permit Russia still runs a coal town there with Russian signs and a giant statue of Lenin on Norwegian soil And in twenty sixteen North Korea signed up too",
+    "So Norway owns the islands and more than forty countries get to use them",
 ]
-EXTRA = {"svalbard": "S V AA L B AA R D", "barentsburg": "B AE R AH N T S B ER G", "whalers": "W EY L ER Z", "norwegians": "N AO R W IY JH AH N Z", "neighbour": "N EY B ER", "neighbours": "N EY B ER Z", "schnapps": "SH N AA P S", "hans": "HH AA N S", "isn't": "IH Z AH N T", "isnt": "IH Z AH N T", "titanium": "T AY T EY N IY AH M", "underwater": "AH N D ER W AO T ER", "santa's": "S AE N T AH Z", "santas": "S AE N T AH Z", "h": "EY CH", "yi": "IY", "sun": "S UW N", "sin": "SH IH N", "warships": "W AO R SH IH P S", "undefeated": "AH N D IH F IY T IH D", "mattering": "M AE T ER IH NG", "catchphrase": "K AE CH F R EY Z", "its": "IH T S", "venezuelas": "V EH N AH Z W EY L AH Z", "heres": "HH IH R Z", "tv": "T IY V IY", "venezuelans": "V EH N AH Z W EY L AH N Z", "quadrupled": "K W AA D R UW P AH L D", "norwegian": "N AO R W IY JH AH N"}
+EXTRA = {"they're": "DH EH R", "it's": "IH T S", "svalbard": "S V AA L B AA R D", "barentsburg": "B AE R AH N T S B ER G", "whalers": "W EY L ER Z", "norwegians": "N AO R W IY JH AH N Z", "neighbour": "N EY B ER", "neighbours": "N EY B ER Z", "schnapps": "SH N AA P S", "hans": "HH AA N S", "isn't": "IH Z AH N T", "isnt": "IH Z AH N T", "titanium": "T AY T EY N IY AH M", "underwater": "AH N D ER W AO T ER", "santa's": "S AE N T AH Z", "santas": "S AE N T AH Z", "h": "EY CH", "yi": "IY", "sun": "S UW N", "sin": "SH IH N", "warships": "W AO R SH IH P S", "undefeated": "AH N D IH F IY T IH D", "mattering": "M AE T ER IH NG", "catchphrase": "K AE CH F R EY Z", "its": "IH T S", "venezuelas": "V EH N AH Z W EY L AH Z", "heres": "HH IH R Z", "tv": "T IY V IY", "venezuelans": "V EH N AH Z W EY L AH N Z", "quadrupled": "K W AA D R UW P AH L D", "norwegian": "N AO R W IY JH AH N"}
 
 
 def main():
