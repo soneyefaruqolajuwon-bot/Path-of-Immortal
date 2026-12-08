@@ -1,4 +1,4 @@
-"""Bundle app.js + geometry + SVG assets + fonts into one self-contained dist/svalbard_long.html."""
+"""Bundle app.js + geometry + SVG assets + fonts into one self-contained dist/rich_long.html."""
 import base64, glob, json, os, sys
 SHORT = "short" in sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +16,7 @@ audio_f = os.path.join(R, "dist", "mix.mp3")
 audio_js = f"window.AUDIO='data:audio/mpeg;base64,{b64(audio_f)}';" if os.path.exists(audio_f) else ""
 html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Who Really Owns Svalbard</title>
+<title>Why Are Some Countries Rich</title>
 <style>{fonts}
 :root{{--bg:#0b1a20;--fg:#e8eef0}}
 html,body{{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,sans-serif;overflow:hidden}}
@@ -36,7 +36,7 @@ window.ASSETS={json.dumps(assets)};{'window.VERTICAL=true;window.SHORT_END=74.6;
 <script>{open(os.path.join(R, "src", "captions.js")).read()}</script>
 <script>{"".join(open(os.path.join(R, "src", f)).read() for f in ("head.js", "kit.js", "scene.js"))}</script>
 </body></html>"""
-out = os.path.join(R, "dist", "svalbard_long.html")
+out = os.path.join(R, "dist", "rich_long.html")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w").write(html)
 print(out, os.path.getsize(out) // 1024, "KB")

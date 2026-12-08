@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
 from render import BEATS
 P = [l.strip() for l in open(os.path.join(HERE, "script.txt")) if l.strip()]
-SPOKEN = {"1906": 3, "1920": 2, "25%": 3, "8%": 2, "22": 2, "1930s": 2, "1998": 3, "1970s": 2, "200": 2, "2005": 3, "2017": 2, "EU": 2, "40": 1, "50": 1, "no-man's-land": 3}
+SPOKEN = {"1879": 3, "5,000": 2, "8%": 2, "10,000": 2, "2,000": 2, "95%": 3}
 def count(chunk):
     n = 0
     for tk in chunk.split():

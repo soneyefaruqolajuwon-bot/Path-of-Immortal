@@ -13,8 +13,8 @@ for m in re.finditer(r"odometer\(ctx, t, " + N + ", " + N, S):
     cues.append((t0 + d, "ding", 3))
 cuts = re.search(r"const CUTS = \[([^\]]*)\]", S).group(1)
 for c in cuts.split(","): cues.append((float(c) - 0.12, "whoosh", 2))
-for t0 in (54.43, 79.42, 180.15, 221.01): cues.append((t0 + 0.05, "drums", 4))
-cues += [(8.59, "horn", 5), (8.7, "whoosh", 4), (12.42, "horn", 4), (48.62, "jet", 5), (79.6, "jet", 5), (88.4, "thud", 3), (115.7, "cannon", 4), (137.94, "chaching", 5), (166.43, "whoosh", 3), (174.0, "rumble", 4), (196.3, "scratch", 4), (205.2, "whistle", 3), (213.9, "whoosh", 3), (224.47, "horn", 4), (260.44, "horn", 5), (263.5, "slap", 5), (272.91, "cuffs", 5), (277.59, "hammer", 5), (290.87, "hammer", 5), (312.75, "harp", 4), (316.3, "whoosh", 5)]
+cues += [(0.05, "drums", 5), (2.32, "drums", 4), (9.66, "cannon", 5), (14.6, "horn", 4), (19.81, "drums", 4), (24.05, "chaching", 5), (34.16, "harp", 5), (41.41, "chaching", 4), (47.6, "whoosh", 4), (53.79, "whoosh", 4), (54.01, "whoosh", 3), (54.23, "whoosh", 3), (59.71, "harp", 5), (66.97, "zap", 4), (72.03, "drums", 4), (88.61, "whoosh", 4), (95.16, "harp", 4), (107.8, "whoosh", 4), (113.91, "rumble", 4), (142.16, "whoosh", 4), (143.6, "horn", 4), (150.73, "harp", 4), (157.38, "horn", 4), (165.4, "whoosh", 3), (167.05, "chaching", 4), (175.78, "thud", 4), (181.03, "zap", 5), (192.4, "whistle", 4), (197.7, "rumble", 4), (202.93, "hammer", 5), (207.54, "whoosh", 4), (208.3, "drums", 4), (214.07, "whoosh", 4), (224.4, "horn", 4), (236.6, "clink", 3), (238.0, "clink", 3), (238.46, "chaching", 4), (242.48, "drums", 4), (247.27, "horn", 4), (254.4, "whoosh", 3), (271.72, "harp", 4), (273.02, "whoosh", 3), (274.0, "whoosh", 3), (274.99, "whoosh", 3), (278.72, "rumble", 4), (284.3, "drums", 4), (286.6, "harp", 5)]
+cues += [(145.0 + k * 0.02, "tick", 2) for k in range(60)]
 cues.sort()
 out = []
 for t, nm, p in cues:   # one sound per 0.12 s, the stronger one wins; ticks may sit close together
