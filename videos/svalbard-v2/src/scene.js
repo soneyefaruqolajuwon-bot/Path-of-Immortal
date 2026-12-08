@@ -256,7 +256,7 @@ function ch6(ctx, t) {   // 54.55–67.41 the American, "Longyear City" (modest)
   person(ctx, 'us_biz', 460, 1000, 320, { k: pop(t - 56.4), sq: 0.015 * Math.sin(t * 5) }); chip(ctx, 'JOHN MUNRO LONGYEAR', 460, 400, pop(t - 56.69), { size: 30, stroke: C.yellow }); chip(ctx, 'BUSINESSMAN FROM MICHIGAN', 460, 460, pop(t - 58.32), { size: 24 });
   if (t > 58.8) { emo(ctx, '⛏️', 760, 560, 80, pop(t - 59.18)); stamp(ctx, '1906', 960, 170, t, 60.0, { size: 80, rot: -6, bg: WS, color: '#1F3C88', until: 61.6 }); }
   const re = clamp((t - 64.6) / 0.35); if (t > 61.5) { sign(ctx, 1000, 700, 1.0, pop(t - 61.73) * (1 - re) + (re > 0 ? 0 : 0), 'LONGYEAR CITY', '#1F3C88'); if (re > 0) sign(ctx, 1000, 700, 1.0, re, 'LONGYEARBYEN', '#1F5E3A'); }
-  if (t > 62.6 && t < 64.4) { emo(ctx, '😏', 600, 560, 90, pop(t - 62.8)); stamp(ctx, 'MODEST.', 1000, 300, t, 62.8, { size: 70, rot: -6, bg: WS, color: '#5A3A1E' }); }
+  if (t > 62.6 && t < 64.4) { emo(ctx, '😏', 600, 560, 90, pop(t - 62.8)); stamp(ctx, 'MODEST.', 1380, 250, t, 62.8, { size: 70, rot: -6, bg: WS, color: '#5A3A1E' }); }
   if (t > 63.4) { rectFlag(ctx, 'nor', 1000, 380, 100, pop(t - 63.54) * (t > 64.4 ? 1 : 1)); if (t < 65.2) chip(ctx, 'NORWAY RENAMES IT', 1000, 300, pop(t - 63.86), { size: 28 }); }
   if (t > 65.2) chip(ctx, '"BYEN" = "THE TOWN" → LONGYEAR TOWN', 1000, 300, pop(t - 65.42), { size: 30, stroke: C.yellow });
 }
