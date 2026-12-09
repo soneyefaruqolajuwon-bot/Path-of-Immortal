@@ -164,11 +164,15 @@ function c2(ctx, t) {   // today: Chile 4x richer; a navy on a lake; the promise
     person(ctx, 'bol_sailor', 1580, 960, 300, { k: pop(r - tB - 0.2), sq: 0.015 * Math.sin(r * 5) });
     odometer(ctx, r, WT(2, 'five'), 0.8, 0, 5000, (v) => Math.round(v).toLocaleString('en-US') + ' SAILORS', 960, 120, 76);
     stamp(ctx, 'ON A LAKE', 560, 300, r, WT(2, 'on') + 0.1, { size: 80, rot: -6, bg: WS, color: '#0B5E8A' }); return; }
-  darkBg(ctx, '#2A2410', '#5A4A1A'); rays(ctx, r, 'rgba(244,208,63,0.12)', 520, 560); hdr(ctx, 'HOW CAN A MAP DO THAT?', pop(r - tF), { stroke: C.yellow });
-  emo(ctx, '🌾', 520, 560, 240 * (1 + 0.03 * Math.sin(r * 3)), pop(r - WT(2, 'seed'))); odometer(ctx, r, WT(2, 'ten'), 0.8, 0, 10000, (v) => Math.round(v).toLocaleString('en-US') + ' YEARS', 520, 860, 56, { rot: 0 });
-  const tk = WT(2, 'cards'); person(ctx, 'bol_sad', 1400, 1000, 260, { k: pop(r - tk + 0.4), sq: 0.015 * Math.sin(r * 5) });
-  [-1, 0, 1].forEach((d, i) => { const u = easeOut(clamp((r - tk - i * 0.15) / 0.45)); if (u > 0) card(ctx, lerp(1400, 1400 + d * 190, u), lerp(-200, 400, u), 0.95, 1, 0, {}, d * 0.1 * u); });
-  chip(ctx, "BOLIVIA'S CARDS?", 1400, 620, pop(r - WT(2, 'dealt')), { size: 30, bg: '#007934', stroke: '#FFF' });
+  darkBg(ctx, '#0E2A20', '#1C4A36'); hdr(ctx, 'HOW CAN A MAP DO THAT?', pop(r - tF - 0.2), { stroke: C.yellow });   // the map deals every country a hand
+  const td = WT(2, 'deals'), tv = WT(2, 'very'), tc1 = WT(2, 'chile', 1), tb1 = WT(2, 'bolivia', 1);
+  emo(ctx, '🗺️', W / 2, 540, 240 * (1 + 0.03 * Math.sin(r * 4)), pop(r - WT(2, 'map')) * popOut(td + 0.25 - r));
+  person(ctx, 'chl', 470, 1010, 280, { k: pop(r - td + 0.3), sq: 0.015 * Math.sin(r * 5) }); chip(ctx, 'CHILE', 470, 560, pop(r - tc1), { size: 30, bg: '#0039A6', stroke: '#FFF' });
+  person(ctx, 'bol_sad', 1450, 1010, 280, { k: pop(r - td + 0.2), sq: 0.015 * Math.sin(r * 5) }); chip(ctx, 'BOLIVIA', 1450, 560, pop(r - tb1), { size: 30, bg: '#007934', stroke: '#FFF' });
+  [470, 1450].forEach((px, h) => [-1, 0, 1].forEach((d, i) => { const t0 = td + 0.25 + (h * 3 + i) * 0.12, u = easeOut(clamp((r - t0) / 0.4));
+    if (u > 0) card(ctx, lerp(W / 2, px + d * 150, u), lerp(-200, 330, u), 0.8, 1, 0, {}, d * 0.12 * u); }));
+  if (r > tv - 0.1) chip(ctx, 'VERY DIFFERENT HANDS', W / 2, 760, pop(r - tv), { size: 40, stroke: C.yellow });
+  if (r > WT(2, 'what') - 0.1) chip(ctx, 'WHAT WAS BOLIVIA HOLDING?', 1450, 475, pop(r - WT(2, 'what')), { size: 28, bg: '#007934', stroke: '#FFF' });
 }
 function c3(ctx, t) {   // 26.35–44.17 the map answer: mild + near water = 8% of land, half the economy
   const land = wmap(ctx, WORLD, { dim: clamp((t - 34.0) / 0.6) }); hdr(ctx, "MONEY ISN'T RANDOM", pop(t - 26.62) * popOut(28.3 - t));

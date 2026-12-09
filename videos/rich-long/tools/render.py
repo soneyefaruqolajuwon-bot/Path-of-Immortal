@@ -305,7 +305,7 @@ def music_env(T):
 
 
 REAL_SFX = [(2, 'chile', 0, 0, 'pop'), (2, 'bolivia', 0, 0.05, 'pop'), (2, 'four', 0, 0, 'slap'), (2, 'bolivia', 0, -0.1, 'whoosh'), (2, 'five', 0, 0, 'tick'),
-            (2, 'on', 0, 0.1, 'slap'), (2, 'how', 0, -0.25, 'whoosh'), (2, 'seed', 0, 0, 'harp'), (2, 'cards', 0, 0, 'whoosh'), (2, 'dealt', 0, 0, 'pop'),
+            (2, 'on', 0, 0.1, 'slap'), (2, 'how', 0, -0.25, 'whoosh'), (2, 'map', 0, 0, 'pop'), (2, 'deals', 0, 0.2, 'whoosh'), (2, 'cards', 0, 0, 'pop'), (2, 'very', 0, 0, 'slap'), (2, 'what', 0, 0, 'pop'),
             (4, 'mountain', 0, 0, 'whoosh'), (4, 'southeastern', 0, 0, 'pop'), (5, 'people', 0, 0, 'boing'),
             (6, "that's", 0, 0, 'whoosh'), (6, 'card', 0, 0, 'ding'), (6, 'worth', 0, 0, 'pop'),
             (7, 'so', 0, -0.1, 'whoosh'), (7, 'drew', 0, 0, 'pop'), (7, 'drew', 0, 0.15, 'pop'), (7, 'tie', 0, 0, 'slap'),
