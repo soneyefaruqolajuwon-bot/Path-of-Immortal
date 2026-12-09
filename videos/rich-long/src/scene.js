@@ -149,29 +149,29 @@ function c1(ctx, t) {   // 0–12.42 cold open: 1879, Chile takes Antofagasta; B
   const mu = easeIO(clamp((t - 2.32) / 1.8)); for (let i = 0; i < 3; i++) person(ctx, 'chl_soldier', lerp(-200 + i * 130, 190 + i * 125, mu), 820 + (i % 2) * 24, 210, { k: pop(t - 2.32 - i * 0.1) * popOut(7.0 - t), sq: 0.02 * Math.sin(t * 9 + i) });
   if (t > 2.3 && t < 7.0) chip(ctx, 'CHILE', 320, 560, pop(t - 2.4) * popOut(7.0 - t), { size: 32, bg: '#0039A6', stroke: '#FFF' });
   const [bx, by] = P(c, -65.5, -17.5); chip(ctx, 'BOLIVIA', bx, by, pop(t - 0.4), { size: 40, bg: '#007934', stroke: '#FFF' });
-  if (t > 5.3) { const [dx, dy] = P(c, -69.3, -23.4); emo(ctx, '🚪', dx + 40, dy, 90, pop(t - 5.56) * popOut(9.4 - t)); chip(ctx, "BOLIVIA'S ONLY DOOR TO THE OCEAN", 1240, 170, pop(t - 5.56) * popOut(7.0 - t), { size: 34 }); }
   odometer(ctx, t, 7.38, 0.8, 1879, 1884, (v) => String(Math.round(v)), 230, 120, 96, { k: 1 });
   if (t > 9.5) { person(ctx, 'bol_sad', 1500, 900, 240, { k: pop(t - 10.2), sq: 0.015 * Math.sin(t * 5) }); stamp(ctx, 'COAST: GONE', 1300, 190, t, 10.38, { size: 70, rot: -5, bg: WS, color: '#BA0C2F' }); }
   if (t > 11.0) chip(ctx, 'FOR GOOD', 1300, 300, pop(t - 11.15), { size: 34, stroke: C.red });
 }
-function c2(ctx, t) {   // 12.42–26.35 today: a navy on a lake, the Day of the Sea, Chile 4x richer
-  if (t < 18.0) { const c = camMix(ANTO, TITI, (t - 13.4) / 1.4); bolMap(ctx, c, t, { lost: 1 });
-    hdr(ctx, 'MORE THAN A CENTURY LATER…', pop(t - 12.6) * popOut(14.6 - t));
-    const [lx, ly] = P(c, -69.35, -15.85); navyBoat(ctx, lx, ly, 1.0, pop(t - 14.6), t); if (t > 14.4) chip(ctx, 'LAKE TITICACA', lx, ly + 110, pop(t - 14.8), { size: 30 });
-    person(ctx, 'bol_sailor', 1580, 960, 300, { k: pop(t - 14.5), sq: 0.015 * Math.sin(t * 5) });
-    odometer(ctx, t, 15.63, 0.8, 0, 5000, (v) => Math.round(v).toLocaleString('en-US') + ' SAILORS', 960, 120, 76);
-    stamp(ctx, 'ON A LAKE', 560, 300, t, 17.27, { size: 80, rot: -6, bg: WS, color: '#0B5E8A' }); return; }
-  if (t < 21.85) { sea(ctx, t, 640); ctx.fillStyle = '#C9B48A'; ctx.fillRect(0, 760, W, H - 760); chip(ctx, 'EVERY YEAR: THE DAY OF THE SEA', W / 2, 90, pop(t - 18.2), { size: 40, stroke: C.gold });
-    ctx.save(); ctx.translate(1620, 300); ctx.scale(pop(t - 18.97), pop(t - 18.97)); ctx.fillStyle = '#FFF'; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-110, -110, 220, 220, 18); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#D52B1E'; ctx.fillRect(-110, -110, 220, 60); setFont(ctx, 'Montserrat', 34); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('MARCH', 0, -80); setFont(ctx, 'Montserrat', 96); ctx.fillStyle = C.ink; ctx.fillText('23', 0, 30); ctx.restore();
-    for (let i = 0; i < 6; i++) person(ctx, 'bol_march', -200 + ((t - 19.6) * 120 + i * 230), 930, 210, { k: pop(t - 19.81 - i * 0.06), sq: 0.03 * Math.sin(t * 8 + i) });
-    if (t > 20.6) chip(ctx, 'MARCHING FOR THE COAST THEY LOST', W / 2, 200, pop(t - 20.77), { size: 34 }); return; }
-  parchment(ctx, t, 1); hdr(ctx, 'WEALTH PER PERSON', pop(t - 21.95), { stroke: C.yellow });
-  person(ctx, 'chl', 520, 930, 300, { k: pop(t - 22.03), sq: 0.015 * Math.sin(t * 5) }); coinStack(ctx, 780, 880, 28, (t - 22.3) / 1.4); chip(ctx, 'CHILE', 520, 470, pop(t - 22.1), { size: 30, bg: '#0039A6', stroke: '#FFF' });
-  person(ctx, 'bol_sad', 1240, 930, 300, { k: pop(t - 22.2), sq: 0.015 * Math.sin(t * 5) }); coinStack(ctx, 1500, 880, 6, (t - 22.4) / 0.8); chip(ctx, 'BOLIVIA', 1240, 470, pop(t - 22.3), { size: 30, bg: '#007934', stroke: '#FFF' });
-  stamp(ctx, '4× RICHER', 780, 230, t, 24.05, { size: 84, rot: -6, bg: WS, color: '#1E9E57' });
+function c2(ctx, t) {   // today: Chile 4x richer; a navy on a lake; the promise (follow a seed, see Bolivia's cards). Real-time words.
+  const r = REAL(t), tB = WT(2, 'bolivia'), tF = WT(2, 'how') - 0.2, tc = WT(2, 'chile');
+  if (r < tB - 0.1) { parchment(ctx, r, 1); hdr(ctx, 'WEALTH PER PERSON TODAY', pop(r - WT(2, 'today')), { stroke: C.yellow });
+    person(ctx, 'chl', 520, 930, 300, { k: pop(r - tc), sq: 0.015 * Math.sin(r * 5) }); coinStack(ctx, 780, 880, 28, (r - tc - 0.2) / 1.4); chip(ctx, 'CHILE', 520, 470, pop(r - tc - 0.05), { size: 30, bg: '#0039A6', stroke: '#FFF' });
+    person(ctx, 'bol_sad', 1240, 930, 300, { k: pop(r - tc - 0.25), sq: 0.015 * Math.sin(r * 5) }); coinStack(ctx, 1500, 880, 6, (r - tc - 0.35) / 0.8); chip(ctx, 'BOLIVIA', 1240, 470, pop(r - tc - 0.3), { size: 30, bg: '#007934', stroke: '#FFF' });
+    stamp(ctx, '4× RICHER', 780, 230, r, WT(2, 'four'), { size: 84, rot: -6, bg: WS, color: '#1E9E57' }); return; }
+  if (r < tF - 0.1) { const c = camMix(ANTO, TITI, (r - tB) / 1.2); bolMap(ctx, c, r, { lost: 1 });
+    const [lx, ly] = P(c, -69.35, -15.85); navyBoat(ctx, lx, ly, 1.0, pop(r - tB - 0.3), r); chip(ctx, 'LAKE TITICACA', lx, ly + 110, pop(r - tB - 0.5), { size: 30 });
+    person(ctx, 'bol_sailor', 1580, 960, 300, { k: pop(r - tB - 0.2), sq: 0.015 * Math.sin(r * 5) });
+    odometer(ctx, r, WT(2, 'five'), 0.8, 0, 5000, (v) => Math.round(v).toLocaleString('en-US') + ' SAILORS', 960, 120, 76);
+    stamp(ctx, 'ON A LAKE', 560, 300, r, WT(2, 'on') + 0.1, { size: 80, rot: -6, bg: WS, color: '#0B5E8A' }); return; }
+  darkBg(ctx, '#2A2410', '#5A4A1A'); rays(ctx, r, 'rgba(244,208,63,0.12)', 520, 560); hdr(ctx, 'HOW CAN A MAP DO THAT?', pop(r - tF), { stroke: C.yellow });
+  emo(ctx, '🌾', 520, 560, 240 * (1 + 0.03 * Math.sin(r * 3)), pop(r - WT(2, 'seed'))); odometer(ctx, r, WT(2, 'ten'), 0.8, 0, 10000, (v) => Math.round(v).toLocaleString('en-US') + ' YEARS', 520, 860, 56, { rot: 0 });
+  const tk = WT(2, 'cards'); person(ctx, 'bol_sad', 1400, 1000, 260, { k: pop(r - tk + 0.4), sq: 0.015 * Math.sin(r * 5) });
+  [-1, 0, 1].forEach((d, i) => { const u = easeOut(clamp((r - tk - i * 0.15) / 0.45)); if (u > 0) card(ctx, lerp(1400, 1400 + d * 190, u), lerp(-200, 400, u), 0.95, 1, 0, {}, d * 0.1 * u); });
+  chip(ctx, "BOLIVIA'S CARDS?", 1400, 620, pop(r - WT(2, 'dealt')), { size: 30, bg: '#007934', stroke: '#FFF' });
 }
 function c3(ctx, t) {   // 26.35–44.17 the map answer: mild + near water = 8% of land, half the economy
-  const land = wmap(ctx, WORLD, { dim: clamp((t - 34.0) / 0.6) }); hdr(ctx, "IT'S NOT BAD LUCK", pop(t - 26.62) * popOut(28.3 - t));
+  const land = wmap(ctx, WORLD, { dim: clamp((t - 34.0) / 0.6) }); hdr(ctx, "MONEY ISN'T RANDOM", pop(t - 26.62) * popOut(28.3 - t));
   if (t > 28.2 && t < 31.0) { const r = rnd(7); for (let i = 0; i < 26; i++) { const lo = -120 + r() * 250, la = -30 + r() * 85; const [x, y] = P(WORLD, lo, la); emo(ctx, '💰', x, y, 38, pop(t - 28.4 - i * 0.03) * popOut(31.0 - t)); } chip(ctx, "THE WORLD'S MONEY", W / 2, 70, pop(t - 28.76) * popOut(31.0 - t), { size: 38, stroke: C.yellow }); }
   const mild = clamp((t - 31.84) / 0.5) * (1 - clamp((t - 34.2) / 0.6)); latStrip(ctx, WORLD, 23.5, 60, '#7CC36B', 0.55 * mild, land); latStrip(ctx, WORLD, -50, -23.5, '#7CC36B', 0.55 * mild, land);
   const tro = clamp((t - 32.61) / 0.4) * (1 - clamp((t - 34.2) / 0.6)); latStrip(ctx, WORLD, -23.5, 23.5, '#E2463A', 0.45 * tro, land); if (tro > 0) { const [x, y] = P(WORLD, -40, 0); chip(ctx, 'NOT TROPICAL ✗', 960, y, pop(t - 32.61) * tro, { size: 32, stroke: C.red }); }
@@ -182,18 +182,17 @@ function c3(ctx, t) {   // 26.35–44.17 the map answer: mild + near water = 8% 
   if (t > 39.0) { panel(ctx, 1440, 830, 820, 150, pop(t - 39.26), 'rgba(11,13,18,0.85)', GOLDB); odometer(ctx, t, 41.41, 0.8, 0, 50, (v) => '~' + Math.round(v) + '% OF THE ECONOMY', 1440, 830, 54, { rot: 0 }); if (t > 39.5 && t < 41.41) txt(ctx, 'ONE FAMOUS STUDY', 1440, 830, 40, pop(t - 39.6), C.yellow); }
 }
 function c4(ctx, t) {   // 44.17–61.55 not everything (the two Koreas) — the map deals the cards — follow a seed of wheat
-  if (t < 53.0) { const night = clamp((t - 47.6) / 0.6); if (night < 1) { wmap(ctx, WORLD); fillW(ctx, WORLD, 'band', GOLDB, 0.95); kinetic(ctx, 'WHY THERE?', 200, pop(t - 44.39), 120); chip(ctx, "GEOGRAPHY DOESN'T DECIDE EVERYTHING", W / 2, 360, pop(t - 46.15), { size: 40 }); }
+  if (t < 53.0) { const night = clamp((t - 47.6) / 0.6); if (night < 1) { wmap(ctx, WORLD); fillW(ctx, WORLD, 'band', GOLDB, 0.95); kinetic(ctx, 'WHY THERE?', 200, pop(t - 44.39), 120); chip(ctx, "THE MAP ISN'T DESTINY", W / 2, 360, pop(t - 46.15), { size: 40 }); }
     if (night > 0) { ctx.save(); ctx.globalAlpha = night; wmap(ctx, KORE, { night: 1 }); lights(ctx, KORE, 'kor', 380, 3, 'rgba(255,214,110,1)', clamp((t - 48.5) / 1.0), t, 5); lights(ctx, KORE, 'prk', 6, 9, 'rgba(255,214,110,1)', clamp((t - 48.5) / 1.0), t, 4); ctx.restore();
       const [nx, ny] = P(KORE, 126.6, 40.3), [sx, sy] = P(KORE, 128, 36.2); chip(ctx, 'NORTH KOREA', nx, ny, pop(t - 48.0), { size: 34 }); chip(ctx, 'SOUTH KOREA', sx + 40, sy + 60, pop(t - 48.4), { size: 34 });
       person(ctx, 'prk', 360, 960, 280, { k: pop(t - 48.1), sq: 0.015 * Math.sin(t * 5) }); person(ctx, 'kor', 1560, 960, 280, { k: pop(t - 48.5), flip: true, sq: 0.015 * Math.sin(t * 5) });
-      hdr(ctx, 'SAME MAP', pop(t - 49.62) * popOut(51.3 - t), { stroke: C.yellow }); stamp(ctx, '20× RICHER', 1540, 260, t, 51.48, { size: 80, rot: -6, bg: WS, color: '#1E9E57' }); }
+      hdr(ctx, 'SAME MAP', pop(t - 49.62) * popOut(51.3 - t), { stroke: C.yellow }); stamp(ctx, '~30× RICHER', 1540, 260, t, 51.48, { size: 80, rot: -6, bg: WS, color: '#1E9E57' }); }
     return; }
-  if (t < 58.0) { darkBg(ctx, '#0E2A20', '#1C4A36'); rays(ctx, t, 'rgba(244,208,63,0.08)', W / 2, 520); hdr(ctx, 'BUT THE MAP DEALS THE CARDS', pop(t - 53.39), { size: 44, stroke: C.yellow });
+  if (REAL(t) < WT(4, 'mountain') - 0.1) { darkBg(ctx, '#0E2A20', '#1C4A36'); rays(ctx, t, 'rgba(244,208,63,0.08)', W / 2, 520); hdr(ctx, 'BUT THE MAP DEALS THE CARDS', pop(t - 53.39), { size: 44, stroke: C.yellow });
     [-1, 0, 1].forEach((d, i) => { const u = easeOut(clamp((t - 53.79 - i * 0.22) / 0.5)); card(ctx, lerp(W / 2, W / 2 + d * 300, u), lerp(-200, 560, u), 1.3, 1, 0, {}, d * 0.12 * u); });
-    if (t > 55.5) chip(ctx, "LET'S SEE HOW", W / 2, 900, pop(t - 55.66), { size: 34 }); return; }
-  darkBg(ctx, '#2A2410', '#5A4A1A'); rays(ctx, t, 'rgba(244,208,63,0.14)', W / 2, 520);
-  odometer(ctx, t, 58.27, 0.8, 0, 10000, (v) => Math.round(v).toLocaleString('en-US') + ' YEARS', W / 2, 160, 80, { k: popOut(59.6 - t) });
-  emo(ctx, '🌾', W / 2, 520, 300 * (1 + 0.03 * Math.sin(t * 3)), pop(t - 59.6)); if (t > 59.6) title(ctx, 'A SEED OF WHEAT', 160, pop(t - 59.71), 110);
+    return; }
+  { const r = REAL(t), t0 = WT(4, 'mountain'); const c = camMix(cam(25, 38, 3.2, 470), cam(40, 37.5, 9.2, 470), (r - t0) / 2.0); wmap(ctx, c); const [mx, my] = P(c, 39.8, 37.7);   // the first card lands on a mountain in Turkey
+    const u = easeOut(clamp((r - t0) / 0.8)); card(ctx, lerp(W / 2, mx, u), lerp(-160, my - 60, u), lerp(1.1, 0.45, u), 1, 0, {}, 0.35 * (1 - u)); chip(ctx, 'SOUTHEASTERN TURKEY', mx, my + 70, pop(r - WT(4, 'southeastern')), { size: 30 }); }
 }
 function c5(ctx, t) {   // 61.55–79.63 a mountain in southeastern Turkey; DNA; farming -> storage -> towns -> kings, armies, writing
   if (t < 73.2) { const c = camMix(cam(40, 37.5, 9.2, 470), TURK, (t - 61.6) / 1.3); wmap(ctx, c); fillW(ctx, c, 'tur', '#C9A227', 0.22 * clamp((t - 63.4) / 0.5));
@@ -236,14 +235,14 @@ function c8(ctx, t) {   // 123.66–129.94 historians still argue; but it helps 
   stamp(ctx, 'A HEAD START', 1260, 760, t, 128.57, { size: 70, rot: -5, bg: WS, color: '#1E9E57' });
 }
 function c9(ctx, t) {   // 129.94–147.92 follow the wheat to market: float it; one barge = about 60 trucks
-  if (t < 138.1) { parchment(ctx, t, 1); kinetic(ctx, 'WHY THERE AND NOT ELSEWHERE?', 150, pop(t - 130.26) * popOut(133.3 - t), 72); if (t < 133.3) { emo(ctx, '🌍', W / 2, 560, 300 * (1 + 0.02 * Math.sin(t * 3)), pop(t - 130.4) * popOut(133.3 - t)); for (let i = 0; i < 6; i++) { const a = t * 1.2 + i * Math.PI / 3; emo(ctx, '💰', W / 2 + Math.cos(a) * 260, 560 + Math.sin(a) * 200, 60, pop(t - 130.8 - i * 0.08) * popOut(133.3 - t)); } }
-    if (t > 133.3) { hdr(ctx, 'FOLLOW THE WHEAT TO MARKET', pop(t - 133.45), { stroke: C.yellow }); ctx.save(); ctx.translate(1300, 640); ctx.scale(pop(t - 133.8), pop(t - 133.8)); ctx.fillStyle = '#8B5A2B'; ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.fillRect(-260, -40, 520, 200); ctx.strokeRect(-260, -40, 520, 200); for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#FFF' : '#E2463A'; ctx.beginPath(); ctx.moveTo(-280 + i * 70, -200); ctx.lineTo(-210 + i * 70, -200); ctx.lineTo(-210 + i * 70, -120); ctx.quadraticCurveTo(-245 + i * 70, -90, -280 + i * 70, -120); ctx.closePath(); ctx.fill(); ctx.stroke(); } setFont(ctx, 'Montserrat', 44); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('MARKET', 0, 60); ctx.restore(); }
+  if (t < 138.1) { parchment(ctx, t, 1); kinetic(ctx, "A HEAD START ISN'T MONEY", 150, pop(t - 130.26) * popOut(133.3 - t), 72); if (t < 133.3) { emo(ctx, '🌍', W / 2, 560, 300 * (1 + 0.02 * Math.sin(t * 3)), pop(t - 130.4) * popOut(133.3 - t)); for (let i = 0; i < 6; i++) { const a = t * 1.2 + i * Math.PI / 3; emo(ctx, '💰', W / 2 + Math.cos(a) * 260, 560 + Math.sin(a) * 200, 60, pop(t - 130.8 - i * 0.08) * popOut(133.3 - t)); } }
+    if (t > 133.3) { hdr(ctx, 'THE SEED GOES TO MARKET', pop(t - 133.45), { stroke: C.yellow }); ctx.save(); ctx.translate(1300, 640); ctx.scale(pop(t - 133.8), pop(t - 133.8)); ctx.fillStyle = '#8B5A2B'; ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.fillRect(-260, -40, 520, 200); ctx.strokeRect(-260, -40, 520, 200); for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#FFF' : '#E2463A'; ctx.beginPath(); ctx.moveTo(-280 + i * 70, -200); ctx.lineTo(-210 + i * 70, -200); ctx.lineTo(-210 + i * 70, -120); ctx.quadraticCurveTo(-245 + i * 70, -90, -280 + i * 70, -120); ctx.closePath(); ctx.fill(); ctx.stroke(); } setFont(ctx, 'Montserrat', 44); ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('MARKET', 0, 60); ctx.restore(); }
     if (t > 135.0) { for (let i = 0; i < 9; i++) emo(ctx, '🌾', 260 + (i % 3) * 120, 760 - Math.floor(i / 3) * 110, 100, pop(t - 135.3 - i * 0.12)); emo(ctx, '🍞', 700, 800, 80, pop(t - 136.4)); chip(ctx, 'MORE THAN THEY CAN EAT', 520, 920, pop(t - 136.0), { size: 30 }); }
     if (t > 137.3) stamp(ctx, 'SELL IT 💰', 1300, 900, t, 137.56, { size: 60, rot: -5, bg: WS, color: '#1E9E57' }); return; }
   sea(ctx, t, 560, {}); hdr(ctx, 'THE CHEAPEST WAY TO MOVE ANYTHING HEAVY', pop(t - 138.46) * popOut(142.9 - t), { size: 34 });
   if (t < 142.9) { ctx.fillStyle = '#B9A27A'; ctx.beginPath(); ctx.moveTo(0, 520); ctx.lineTo(880, 520); ctx.lineTo(980, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill(); ctx.strokeStyle = C.coast; ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = '#8A7A5C'; ctx.fillRect(0, 610, 900, 70); const u = (t - 139.0) * 0.12; cart(ctx, 260 + u * 200, 620, 1.6, t); emo(ctx, '🐢', 260 + u * 200, 470, 70, pop(t - 139.8)); chip(ctx, 'OVERLAND: SLOW + COSTLY', 420, 380, pop(t - 139.8), { size: 28 }); bargeSide(ctx, 1560 - (t - 141.6) * 100, 640, 1.1, pop(t - 141.8)); kinetic(ctx, 'FLOAT IT', 260, pop(t - 142.16), 96); return; }
   bargeSide(ctx, 1480, 680, 1.6, pop(t - 143.6)); chip(ctx, 'ONE RIVER BARGE', 1480, 480, pop(t - 143.95), { size: 34 });
-  const n = Math.round(60 * clamp((t - 145.0) / 1.2)); for (let i = 0; i < n; i++) emo(ctx, '🚚', 120 + (i % 10) * 82, 220 + Math.floor(i / 10) * 70, 58, 1); if (t > 145.0) chip(ctx, '= ABOUT 60 TRUCKS', 520, 690, pop(t - 145.93), { size: 44, stroke: C.yellow });
+  const n = Math.round(70 * clamp((t - 145.0) / 1.2)); for (let i = 0; i < n; i++) emo(ctx, '🚚', 120 + (i % 10) * 82, 220 + Math.floor(i / 10) * 70, 58, 1); if (t > 145.0) chip(ctx, '= ABOUT 70 TRUCKS', 520, 690, pop(t - 145.93), { size: 44, stroke: C.yellow });
 }
 const SEAWAY = [[-52, 46.5], [-60, 47.8], [-64.5, 49.3], [-68.5, 48.8], [-71.2, 46.8], [-73.6, 45.5], [-75.6, 44.6], [-77.5, 43.6], [-79.2, 43.2], [-81.2, 42.3], [-82.6, 42.4], [-82.4, 44.6], [-84.4, 46.5], [-86.5, 47.0], [-89, 47.4], [-92.1, 46.78]];
 const MISSP = [[-93.2, 44.95], [-91.6, 44.0], [-91.1, 42.6], [-90.4, 41.5], [-91.2, 40.2], [-90.2, 38.7], [-89.4, 37.0], [-90.0, 35.2], [-91.1, 33.4], [-91.5, 31.2], [-90.5, 30.4], [-89.6, 29.6], [-89.3, 29.15]];
@@ -285,7 +284,7 @@ function c12(ctx, t) {   // 196.02–206.66 tropical soil: rain washes nutrients
   if (t > 204.0) stamp(ctx, 'WORN OUT IN A FEW YEARS', 960, 580, t, 204.54, { size: 60, rot: -4, bg: WS, color: '#5A3A1E' });
 }
 function c13(ctx, t) {   // 206.66–229.84 Africa's hard card: the plateau; the Congo; 90 miles vs 2,000
-  if (t < 209.2) { darkBg(ctx, '#0E2A20', '#1C4A36'); hdr(ctx, 'AFRICA WAS DEALT ONE MORE HARD CARD', pop(t - 206.89), { size: 40, stroke: C.red }); const u = easeOut(clamp((t - 207.5) / 0.6)); card(ctx, W / 2, lerp(-200, 560, u), 2.0, 1, clamp((t - 208.3) / 0.4), { icon: '⛰️', lab: 'A HIGH\nPLATEAU', col: '#BA0C2F' }, -0.05); return; }
+  if (t < 209.2) { darkBg(ctx, '#0E2A20', '#1C4A36'); hdr(ctx, 'A ROUGH HAND… TWICE', pop(t - 206.89), { size: 40, stroke: C.red }); const u = easeOut(clamp((t - 207.5) / 0.6)); card(ctx, W / 2, lerp(-200, 560, u), 2.0, 1, clamp((t - 208.3) / 0.4), { icon: '⛰️', lab: 'A HIGH\nPLATEAU', col: '#BA0C2F' }, -0.05); return; }
   if (t < 216.8) { plateau(ctx, t, { table: clamp((t - 211.1) / 0.4) * popOut(212.6 - t, 0.4), river: (t - 212.39) / 1.2, fall: (t - 214.07) / 0.5 });
     chip(ctx, 'HIGH PLATEAU', 1300, 260, pop(t - 210.11), { size: 36 }); stamp(ctx, 'LIKE A GIANT TABLE', 1300, 140, t, 211.62, { size: 60, rot: -4, bg: WS, color: '#5A3A1E', until: 212.9 });
     if (t > 212.6) hdr(ctx, 'RIVERS RUN ACROSS THE TOP…', pop(t - 212.76) * popOut(214.0 - t)); if (t > 214.0) hdr(ctx, '…THEN TUMBLE OFF THE EDGE', pop(t - 214.07), { stroke: C.yellow });
@@ -302,8 +301,10 @@ function c13(ctx, t) {   // 206.66–229.84 Africa's hard card: the plateau; the
 }
 const EAROUTE = [[39.67, -4.05], [38.5, -3.4], [36.82, -1.29], [35.3, -0.3], [34.1, 0.6], [32.58, 0.35], [31.0, -0.6], [30.06, -1.95]];
 function c14(ctx, t) {   // 229.84–241.57 old cards still matter: 16 landlocked African countries; borders, fees, roads
-  if (t < 234.7) { const land = wmap(ctx, AFR); fillW(ctx, AFR, 'landlocked', '#E9853A', 0.85 * clamp((t - 232.0) / 0.8), '#FFD1A6'); hdr(ctx, 'THOSE OLD CARDS STILL MATTER', pop(t - 230.05) * popOut(232.0 - t));
-    odometer(ctx, t, 232.16, 0.8, 0, 16, (v) => Math.round(v) + ' AFRICAN COUNTRIES', 1450, 380, 50, { rot: -3 }); if (t > 233.3) chip(ctx, 'NO COAST AT ALL', 1450, 470, pop(t - 233.48), { size: 36, stroke: '#E9853A' }); return; }
+  if (t < 234.7) { const r = REAL(t), tb = WT(14, 'bolivia'); wmap(ctx, AFR); fillW(ctx, AFR, 'landlocked', '#E9853A', 0.85 * clamp((r - WT(14, 'sixteen')) / 0.8), '#FFD1A6');
+    hdr(ctx, 'THOSE CARDS STILL MATTER', pop(r - WT(14, 'those')) * popOut(tb - 0.1 - r)); if (r > tb - 0.1) hdr(ctx, 'BOLIVIA IS ONE OF…', pop(r - tb), { stroke: BOLC });
+    odometer(ctx, r, WT(14, 'forty'), 0.8, 0, 44, (v) => Math.round(v) + ' COUNTRIES', 1450, 380, 50, { rot: -3 }); chip(ctx, 'NO COAST AT ALL', 1450, 470, pop(r - WT(14, 'coast')), { size: 36, stroke: '#E9853A' });
+    chip(ctx, '16 OF THEM IN AFRICA', 1450, 550, pop(r - WT(14, 'sixteen')), { size: 32, stroke: '#E9853A' }); return; }
   const c = EAF; wmap(ctx, c); ['ken', 'uga', 'rwa'].forEach((k, i) => fillW(ctx, c, k, ['#C9A227', '#E9853A', '#8FB339'][i], 0.3)); [['KENYA', 37.5, 0.5], ['UGANDA', 32.4, 1.8], ['RWANDA', 29.4, -2.4]].forEach(([n, lo, la]) => { const [x, y] = P(c, lo, la); txt(ctx, n, x, y, 30, 1, 'rgba(255,255,255,0.8)'); });
   const pts = scr(c, EAROUTE), u = easeIO(clamp((t - 235.0) / 5.2)); lineTo2(ctx, pts, u, '#3A3A40', 14); lineTo2(ctx, pts, u, '#FFD43B', 3, [14, 12]); const [x, y] = pointAt(pts, u); emo(ctx, '🚚', x, y - 30, 70, pop(t - 235.14)); const [px, py] = P(c, 39.67, -4.05); port(ctx, px + 30, py + 20, 0.7, pop(t - 235.0), null, t); chip(ctx, 'MOMBASA PORT', px, py + 70, pop(t - 235.1), { size: 24 });
   hdr(ctx, 'EVERY CONTAINER THEY IMPORT…', pop(t - 235.14), { size: 34 });
@@ -311,7 +312,7 @@ function c14(ctx, t) {   // 229.84–241.57 old cards still matter: 16 landlocke
   [["SOMEONE ELSE'S BORDER", 237.18], ["SOMEONE ELSE'S FEES", 238.46], ["SOMEONE ELSE'S ROADS", 240.31]].forEach(([lab, t0], i) => chip(ctx, lab, 1580, 500 + i * 80, pop(t - t0), { size: 30, stroke: C.yellow }));
 }
 function c15(ctx, t) {   // 241.57–265.56 cards aren't destiny: Switzerland (Rhine), Singapore (air conditioning), the two Koreas
-  if (t < 248.0) { const c = SWI; wmap(ctx, c); fillW(ctx, c, 'che', '#E2463A', 0.55); kinetic(ctx, "BUT CARDS AREN'T DESTINY", 140, pop(t - 241.78) * popOut(243.1 - t), 84);
+  if (t < 248.0) { const c = SWI; wmap(ctx, c); fillW(ctx, c, 'che', '#E2463A', 0.55); kinetic(ctx, 'A BAD HAND CAN BE PLAYED WELL', 140, pop(t - 241.78) * popOut(243.1 - t), 84);
     const [cx, cy] = P(c, 8.2, 46.8); chip(ctx, 'SWITZERLAND', cx, cy + 90, pop(t - 243.23), { size: 30 }); if (t > 243.8) chip(ctx, 'NO COAST', cx, cy + 140, pop(t - 244.0), { size: 26, stroke: C.red });
     [['deu', 10.4, 51.2, 245.5], ['fra', 2.5, 47.2, 245.6], ['ita', 12.4, 45.4, 245.7], ['aut', 14.5, 47.6, 245.8]].forEach(([iso, lo, la, t0]) => { const [x, y] = P(c, lo, la); flagPin(ctx, iso, x, y, 30, pop(t - t0)); }); if (t > 245.3) chip(ctx, 'RICH NEIGHBORS', 1500, 860, pop(t - 245.5), { size: 30 });
     RHINE().forEach(l => river(ctx, c, l, RIV, 8, clamp((t - 246.4) / 0.8), t, true)); if (t > 246.8) { const [bx, by] = along(c, [[7.6, 47.56], [8.2, 49.0], [7.0, 50.8], [6.2, 51.85], [4.5, 51.9]], clamp((t - 246.95) / 1.0)); emo(ctx, '🛳️', bx, by - 26, 56, 1); chip(ctx, 'DOWN THE RHINE', 1500, 200, pop(t - 247.27), { size: 32, stroke: RIV }); } return; }
@@ -323,12 +324,19 @@ function c15(ctx, t) {   // 241.57–265.56 cards aren't destiny: Switzerland (R
       txt(ctx, 'AIR CONDITIONING', 1640, 420, 30, pop(t - 254.56), RIV); if (t > 257.5) chip(ctx, 'PEOPLE COULD WORK THROUGH THE HEAT', 1480, 880, pop(t - 258.03), { size: 28, stroke: RIV }); } return; }
   wmap(ctx, KORE, { night: 1 }); lights(ctx, KORE, 'kor', 380, 3, 'rgba(255,214,110,1)', 1, t, 5); lights(ctx, KORE, 'prk', 6, 9, 'rgba(255,214,110,1)', 1, t, 4);
   person(ctx, 'prk', 360, 960, 280, { k: pop(t - 260.3), sq: 0.015 * Math.sin(t * 5) }); person(ctx, 'kor', 1560, 960, 280, { k: pop(t - 260.5), flip: true, sq: 0.015 * Math.sin(t * 5) });
-  hdr(ctx, 'SAME MAP · WORLDS APART', pop(t - 260.5), { stroke: C.yellow }); stamp(ctx, 'CHOICES PEOPLE MADE', W / 2, 860, t, 263.8, { size: 58, rot: -4, bg: WS, color: '#1E9E57' });
+  hdr(ctx, 'SAME CARDS', pop(t - 260.5), { stroke: C.yellow }); stamp(ctx, 'DIFFERENT PLAYERS', W / 2, 860, REAL(t), WT(15, 'different'), { size: 64, rot: -4, bg: WS, color: '#1E9E57' });
 }
-function c16(ctx, t) {   // 265.56–277.32 so why? people write most of the story; the map writes the first page: three cards
-  wmap(ctx, WORLD, { dim: 0.6 }); fillW(ctx, WORLD, 'band', GOLDB, 0.85); kinetic(ctx, 'SO… WHY ARE SOME COUNTRIES RICH?', 120, pop(t - 266.4) * popOut(268.9 - t), 70);
-  if (t > 268.9 && t < 272.9) { hdr(ctx, 'PEOPLE WRITE MOST OF THE STORY', pop(t - 269.14), { size: 40 }); if (t > 271.0) chip(ctx, 'BUT THE MAP WRITES THE FIRST PAGE', W / 2, 160, pop(t - 271.2), { size: 40, stroke: C.yellow }); }
-  if (t > 272.6) { hdr(ctx, 'THE FIRST PAGE', pop(t - 272.6), { stroke: C.yellow }); [['🌊', 'EASY\nWATER', 273.02, RIV], ['⛅', 'MILD\nWEATHER', 274.0, '#1E9E57'], ['↔️', 'SIDEWAYS\nCONTINENT', 274.99, '#C9971F']].forEach(([e, lab, t0, col], i) => card(ctx, 520 + i * 440, 580, 1.75, 1, clamp((t - t0 + 0.1) / 0.35), { icon: e, lab, col }, (i - 1) * 0.06)); }
+function c16(ctx, t) {   // so why? people write most of the story; the map writes the first page; the three cards; Chile two, Bolivia none
+  const r = REAL(t), tP = WT(16, 'people'), tS = WT(16, 'our'), tC = WT(16, 'chile'); wmap(ctx, WORLD, { dim: 0.6 }); fillW(ctx, WORLD, 'band', GOLDB, 0.85);
+  kinetic(ctx, 'SO… WHY ARE SOME COUNTRIES RICH?', 120, pop(r - WT(16, 'so')) * popOut(tP - 0.1 - r), 70);
+  if (r > tP - 0.1 && r < tS - 0.1) { hdr(ctx, 'PEOPLE WRITE MOST OF THE STORY', pop(r - tP), { size: 40 }); if (r > WT(16, 'but') - 0.1) chip(ctx, 'BUT THE MAP WRITES THE FIRST PAGE', W / 2, 160, pop(r - WT(16, 'but')), { size: 40, stroke: C.yellow }); }
+  if (r < tS - 0.1) return;
+  if (r > tC - 0.2) dim(ctx, 0.45 * clamp((r - tC + 0.2) / 0.4)); hdr(ctx, 'THE CARDS', pop(r - tS), { stroke: C.yellow }); const mv = easeIO(clamp((r - tC + 0.2) / 0.6));
+  [[CARD_SIDE, WT(16, 'continent'), 'NEITHER', '#7D8A96', WT(16, 'chile')], [CARD_WATER, WT(16, 'easy'), 'CHILE ✓', '#0039A6', WT(16, 'two')], [CARD_MILD, WT(16, 'mild'), 'CHILE ✓', '#0039A6', WT(16, 'two') + 0.15]].forEach(([f, t0, lab, bg, tl], i) => {
+    const x = lerp(520 + i * 440, 700 + i * 260, mv), y = lerp(580, 330, mv); card(ctx, x, y, lerp(1.75, 0.95, mv), pop(r - tS - 0.2 - i * 0.08), clamp((r - t0 + 0.1) / 0.35), f, (i - 1) * 0.06 * (1 - mv));
+    if (r > tl - 0.1) chip(ctx, lab, x, y + 165, pop(r - tl), { size: 28, bg, stroke: '#FFF' }); });
+  if (r > tC - 0.2) { person(ctx, 'chl', 380, 1010, 260, { k: pop(r - tC), sq: 0.015 * Math.sin(r * 5) }); person(ctx, 'bol_sad', 1560, 1010, 260, { k: pop(r - WT(16, 'bolivia')), sq: 0.015 * Math.sin(r * 5) });
+    stamp(ctx, 'BOLIVIA: NONE', 1560, 640, r, WT(16, 'none'), { size: 60, rot: -5, bg: WS, color: '#BA0C2F' }); }
 }
 function c17(ctx, t) {   // 277.32–end: Bolivia's trade still leaves through Chile's ports, including Antofagasta; every March they march for the sea
   if (t < 283.4) { const c = BOLT; bolMap(ctx, c, t, { lost: 1 }); hdr(ctx, 'AND BOLIVIA?', pop(t - 277.43) * popOut(279.0 - t), { stroke: BOLC });
@@ -341,12 +349,49 @@ function c17(ctx, t) {   // 277.32–end: Bolivia's trade still leaves through C
   if (t > 285.4) kinetic(ctx, '…FOR THE SEA', 260, pop(t - 285.69), 96);
 }
 const END = 286.6;
-const CUTS = [12.42, 18.0, 21.85, 26.35, 44.17, 53.0, 58.0, 61.55, 73.2, 79.63, 106.23, 123.66, 129.94, 138.1, 147.92, 154.6, 171.01, 186.5, 191.85, 196.02, 206.66, 209.2, 216.8, 225.4, 229.84, 234.7, 241.57, 248.0, 260.0, 265.56, 277.32, 283.4];
+const CUTS = [12.42, 26.35, 44.17, 53.0, 61.55, 73.2, 79.63, 106.23, 123.66, 129.94, 138.1, 147.92, 154.6, 171.01, 186.5, 191.85, 196.02, 206.66, 209.2, 216.8, 225.4, 229.84, 234.7, 241.57, 248.0, 260.0, 265.56, 277.32, 283.4];
+const TLD = window.TLD || { kr: [0, 1e6], kn: [0, 1e6], w: {} };   // real<->nominal knots + the voice's word times (tools/render.py)
+function REAL(tn) { const a = TLD.kn, b = TLD.kr; if (tn <= a[0]) return b[0]; for (let i = 1; i < a.length; i++) if (tn <= a[i]) return b[i - 1] + (b[i] - b[i - 1]) * (tn - a[i - 1]) / Math.max(1e-6, a[i] - a[i - 1]); return b[b.length - 1] + tn - a[a.length - 1]; }
+function WT(b, w, n = 0) { let c = 0; for (const x of (TLD.w[b] || [])) if (x[0] === w) { if (c === n) return x[1]; c++; } return 1e9; }
+const CARD_SIDE = { icon: '↔️', lab: 'SIDEWAYS\nCONTINENT', col: '#C9971F' }, CARD_TALL = { icon: '↕️', lab: 'TALL\nCONTINENT', col: '#7D8A96', bg: '#E4E1D8' },
+  CARD_WATER = { icon: '🌊', lab: 'EASY\nWATER', col: '#1F6FB2' }, CARD_MILD = { icon: '⛅', lab: 'MILD\nWEATHER', col: '#1E9E57' };
+function slot(ctx, x, y, s, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k); ctx.setLineDash([16, 12]); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-90, -125, 180, 250, 18); ctx.stroke(); ctx.setLineDash([]); setFont(ctx, 'Montserrat', 110); ctx.fillStyle = '#E2463A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✗', 0, 0); ctx.restore(); }
+function hands(ctx, r, o) {   // Chile (left) vs Bolivia (right), each with the card(s) the map dealt
+  person(ctx, 'chl', 470, 1010, 280, { k: pop(r - o.t0), sq: 0.015 * Math.sin(r * 5) }); chip(ctx, 'CHILE', 470, 560, pop(r - o.t0 - 0.05), { size: 30, bg: '#0039A6', stroke: '#FFF' });
+  person(ctx, 'bol_sad', 1450, 1010, 280, { k: pop(r - o.t0 - 0.12), sq: 0.015 * Math.sin(r * 5) }); chip(ctx, 'BOLIVIA', 1450, 560, pop(r - o.t0 - 0.15), { size: 30, bg: '#007934', stroke: '#FFF' });
+  if (o.chl) card(ctx, 790, 720, 1.3, pop(r - o.tc), clamp((r - o.tc - 0.15) / 0.35), o.chl, 0.06); if (o.bol) card(ctx, 1130, 720, 1.3, pop(r - o.tb), clamp((r - o.tb - 0.15) / 0.35), o.bol, -0.06); else slot(ctx, 1130, 720, 1.3, pop(r - o.tb)); }
+function overlays(ctx, t) {
+  const r = REAL(t);
+  const s5 = WT(5, 'people'); if (r > s5 && r < s5 + 3.4) { const k = pop(r - s5) * popOut(s5 + 3.2 - r), x = 1690, y = 900;   // subscribe: the seed holds up a sign
+    ctx.save(); ctx.globalAlpha = clamp(k); ctx.strokeStyle = '#6B4A2B'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x - 40, y - 40); ctx.lineTo(x - 110, y - 120); ctx.stroke(); ctx.restore();
+    emo(ctx, '🌾', x, y, 170 * (1 + 0.03 * Math.sin(r * 6)), k); chip(ctx, 'SUBSCRIBE · EVERY BORDER HAS A STORY', x - 300, y - 140, k, { size: 30, stroke: C.red }); }
+  const s6 = WT(6, "that's"); if (r > s6 - 0.1 && t < 106.23) { dim(ctx, 0.62 * clamp((r - s6 + 0.1) / 0.3)); card(ctx, W / 2, 540, 1.9, pop(r - s6), clamp((r - WT(6, 'card')) / 0.35), CARD_SIDE);
+    chip(ctx, 'A CARD WORTH HAVING', W / 2, 150, pop(r - WT(6, 'worth')), { size: 40, stroke: C.yellow }); }
+  const s7 = WT(7, 'so'); if (r > s7 - 0.1 && t < 123.66) { darkBg(ctx, '#0E2A20', '#1C4A36'); hdr(ctx, 'THE CARD THEY BOTH DREW', pop(r - s7), { stroke: C.yellow });
+    hands(ctx, r, { t0: s7, chl: CARD_TALL, bol: CARD_TALL, tc: WT(7, 'drew'), tb: WT(7, 'drew') + 0.1 }); stamp(ctx, 'STILL A TIE', W / 2, 330, r, WT(7, 'tie'), { size: 84, rot: -5, bg: WS, color: '#5A3A1E' }); }
+  const s10 = WT(10, 'remember'); if (r > s10 - 0.1 && t < 171.01) { const tc = WT(10, 'card');
+    if (r < tc - 0.1) { const c = ANTO; bolMap(ctx, c, r, { lost: 1 }); const [ax, ay] = P(c, -70.4, -23.65); port(ctx, ax - 40, ay + 30, 1.3, 1, 'chl', r); chip(ctx, 'ANTOFAGASTA', ax - 60, ay + 80, pop(r - s10 - 0.2), { size: 30 }); kinetic(ctx, 'REMEMBER?', 200, pop(r - s10), 110); }
+    else { darkBg(ctx, '#0E2A20', '#1C4A36'); hdr(ctx, 'THE CARD BOLIVIA LOST', pop(r - tc), { stroke: C.yellow }); hands(ctx, r, { t0: tc, bol: null, tb: WT(10, 'lost'), chl: CARD_WATER, tc: WT(10, 'kept') });
+      stamp(ctx, 'TIE BROKEN', W / 2, 330, r, WT(10, 'broken'), { size: 84, rot: -5, bg: WS, color: '#1E9E57' }); } }
+  const s12 = WT(12, 'bolivia') - 0.3, sc = WT(12, "chile's"); if (r > s12 && t < 206.66) {
+    if (r < sc - 0.15) { const c = cam(-64.8, -16.8, 44, 470); bolMap(ctx, c, r, { lost: 1 }); hdr(ctx, 'AND BOLIVIA?', pop(r - s12), { stroke: BOLC });
+      const tt = WT(12, 'tropical'), tq = WT(12, 'cold'); [[-63.5, -14.5], [-61.5, -17.0], [-64.5, -11.5], [-60.5, -15.0]].forEach(([lo, la], i) => { const [x, y] = P(c, lo, la); emo(ctx, '🌴', x, y, 80, pop(r - tt - i * 0.08)); });
+      { const [x, y] = P(c, -62.5, -15.5); chip(ctx, 'TROPICAL LOWLAND · ⅔', x, y + 80, pop(r - tt), { size: 30, stroke: '#1E9E57' }); }
+      [[-68.3, -18.0], [-67.4, -19.6]].forEach(([lo, la], i) => { const [x, y] = P(c, lo, la); emo(ctx, '🥶', x, y, 70, pop(r - tq - i * 0.1)); }); { const [x, y] = P(c, -67.8, -19.0); chip(ctx, 'COLD HIGH PLATEAU', x, y + 80, pop(r - tq), { size: 30, stroke: '#9ED5EA' }); } }
+    else { parchment(ctx, r, 1); hdr(ctx, "CHILE'S HEARTLAND", pop(r - sc), { stroke: C.yellow }); person(ctx, 'chl', 560, 980, 300, { k: pop(r - sc), sq: 0.015 * Math.sin(r * 5) });
+      emo(ctx, '☀️', 1480, 300, 130, pop(r - WT(12, 'santiago'))); chip(ctx, 'SANTIAGO: WEATHER LIKE CALIFORNIA', 1100, 450, pop(r - WT(12, 'weather')), { size: 32, stroke: C.yellow });
+      card(ctx, 1500, 720, 1.25, pop(r - WT(12, 'another') + 0.2), clamp((r - WT(12, 'another')) / 0.35), CARD_MILD, -0.05); stamp(ctx, 'ANOTHER CARD TO CHILE', 1020, 640, r, WT(12, 'card'), { size: 48, rot: -4, bg: WS, color: '#1E9E57' }); } }
+  // the running score, between the reveals
+  const sT = WT(7, 'tie') + 0.8, inReveal = (r > s7 - 0.1 && t < 123.66) || (r > s10 - 0.1 && t < 171.01) || (r > s12 && t < 206.66) || r < sT || t >= 265.56;
+  if (!inReveal) { const tb = WT(10, 'broken'), ta = WT(12, 'another'), ch = (r > tb ? 1 : 0) + (r > ta ? 1 : 0), last = ch === 2 ? ta : ch === 1 ? tb : sT;
+    chip(ctx, 'CHILE ' + ch + ' · 0 BOLIVIA', 1680, 56, Math.min(pop(r - sT), 0.7 + 0.3 * pop(r - last - 0.6)), { size: 32, stroke: C.yellow }); }
+}
 function scene(ctx, t) {
   const S = [[12.42, c1], [26.35, c2], [44.17, c3], [61.55, c4], [79.63, c5], [106.23, c6], [123.66, c7], [129.94, c8], [147.92, c9], [171.01, c10], [196.02, c11], [206.66, c12], [229.84, c13], [241.57, c14], [265.56, c15], [277.32, c16], [1e9, c17]];
   for (const [t1, f] of S) if (t < t1) { f(ctx, t); break; }
-  for (const tc of CUTS) { const d = t - tc; if (d > -0.15 && d < 0.15) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.15; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
-  flash(ctx, clamp((t - 9.66) / 0.3)); flash(ctx, clamp((t - 34.16) / 0.3)); flash(ctx, clamp((t - 51.48) / 0.3)); flash(ctx, clamp((t - 59.71) / 0.3)); flash(ctx, clamp((t - 181.03) / 0.3), '#FF8A80');
+  overlays(ctx, t);
+  const rt = REAL(t); for (const tc of CUTS) { const d = rt - REAL(tc); if (d > -0.15 && d < 0.15) { ctx.save(); ctx.globalAlpha = 1 - Math.abs(d) / 0.15; ctx.fillStyle = '#05080A'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+  flash(ctx, clamp((t - 9.66) / 0.3)); flash(ctx, clamp((t - 34.16) / 0.3)); flash(ctx, clamp((t - 51.48) / 0.3)); flash(ctx, clamp((t - 181.03) / 0.3), '#FF8A80');
   if (t > END) { const kc = clamp((t - END) / 0.4); dim(ctx, 0.9 * kc); if (t > END + 0.4) darkBg(ctx); title(ctx, 'WHY ARE SOME COUNTRIES RICH?', 330, pop(t - END - 0.05), 96);
     chip(ctx, 'SUBSCRIBE · EVERY BORDER HAS A STORY', W / 2, 770, pop(t - END - 0.6), { size: 34 }); atlasSeal(ctx, W / 2, 140, pop(t - END - 0.8));
     [['chl', 360], ['bol_sailor', 660], ['farm_esp', 960], ['sgp', 1260], ['kor', 1560]].forEach(([nm, x], i) => person(ctx, nm, x, 1060, 150, { k: pop(t - END - 0.3 - i * 0.08), sq: 0.015 * Math.sin(t * 5 + i) })); }

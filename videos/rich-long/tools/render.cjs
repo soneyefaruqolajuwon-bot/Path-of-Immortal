@@ -29,7 +29,7 @@ async function grab(pg, t, type = 'jpeg', scale = 1) {
   if (mode === 'stills') {
     const [dir, ...ts] = args; fs.mkdirSync(dir, { recursive: true });
     const pg = await openPage(browser);
-    for (const t of ts) { fs.writeFileSync(path.join(dir, `t${(+t).toFixed(1).padStart(5, '0')}.png`), await grab(pg, +t, 'png', 0.5)); }
+    for (const t of ts) { fs.writeFileSync(path.join(dir, `t${(+t).toFixed(1).padStart(5, '0')}.png`), await grab(pg, +t, 'png', +(process.env.SCALE || 0.5))); }
   } else {
     const [framesFile, dir, nStr] = args; const frames = JSON.parse(fs.readFileSync(framesFile)); const N = +nStr || 4;
     fs.mkdirSync(dir, { recursive: true });

@@ -34,6 +34,7 @@ body.render #wrap{{padding:0}} body.render canvas{{height:auto;width:{1080 if SH
 window.ASSETS={json.dumps(assets)};{'window.VERTICAL=true;window.SHORT_END=74.6;' if SHORT else audio_js}</script>
 <script>{open(os.path.join(R, "src", "geo_data.js")).read()}</script>
 <script>{open(os.path.join(R, "src", "captions.js")).read()}</script>
+<script>{open(os.path.join(R, "src", "tl_data.js")).read()}</script>
 <script>{"".join(open(os.path.join(R, "src", f)).read() for f in ("head.js", "kit.js", "scene.js"))}</script>
 </body></html>"""
 out = os.path.join(R, "dist", "rich_long.html")

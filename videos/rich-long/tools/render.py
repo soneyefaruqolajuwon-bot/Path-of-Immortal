@@ -16,7 +16,8 @@ OUT = os.path.join(R, "out")
 FPS = 30
 
 BEATS = [(1, 0, 12.42), (2, 12.42, 26.35), (3, 26.35, 44.17), (4, 44.17, 61.55), (5, 61.55, 79.63), (6, 79.63, 106.23), (7, 106.23, 123.66), (8, 123.66, 129.94), (9, 129.94, 147.92), (10, 147.92, 171.01), (11, 171.01, 196.02), (12, 196.02, 206.66), (13, 206.66, 229.84), (14, 229.84, 241.57), (15, 241.57, 265.56), (16, 265.56, 277.32), (17, 277.32, 292.92)]   # last beat includes END_HOLD
-ANCHORS = []            # storyboard built on the voiceover's own clock (incl. 1.3 s breathers)
+from make_anchors import auto as _auto  # noqa: E402
+ANCHORS = _auto(skip={2})   # Dec 9 re-record: same words -> same visual moment as the old storyboard (beat 2 is fully real-time)
 VO_DELAY, VO_TAIL = 0.06, 0.6
 END_HOLD = 6.0          # end card: question + subscribe + Atlasly seal
 
@@ -25,7 +26,6 @@ SFX_CUES = [
     (0.40, "pop", 0),
     (2.32, "drums", 0),
     (4.05, "pop", 0),
-    (5.56, "pop", 0),
     (7.38, "tick", 0),
     (7.47, "tick", 0),
     (7.56, "tick", 0),
@@ -40,27 +40,6 @@ SFX_CUES = [
     (10.38, "slap", 0),
     (11.15, "pop", 0),
     (12.30, "whoosh", 0),
-    (14.60, "horn", 0),
-    (14.80, "pop", 0),
-    (15.63, "tick", 0),
-    (15.72, "tick", 0),
-    (15.81, "tick", 0),
-    (15.90, "tick", 0),
-    (15.99, "tick", 0),
-    (16.08, "tick", 0),
-    (16.17, "tick", 0),
-    (16.26, "tick", 0),
-    (16.43, "ding", 0),
-    (17.27, "slap", 0),
-    (17.88, "whoosh", 0),
-    (18.20, "pop", 0),
-    (19.81, "drums", 0),
-    (20.77, "pop", 0),
-    (21.73, "whoosh", 0),
-    (22.10, "pop", 0),
-    (22.30, "pop", 0),
-    (24.05, "chaching", 0),
-    (26.23, "whoosh", 0),
     (28.40, "pop", 0),
     (28.76, "pop", 0),
     (31.84, "pop", 0),
@@ -100,17 +79,6 @@ SFX_CUES = [
     (54.23, "whoosh", 0),
     (55.66, "pop", 0),
     (57.88, "whoosh", 0),
-    (58.27, "tick", 0),
-    (58.36, "tick", 0),
-    (58.45, "tick", 0),
-    (58.54, "tick", 0),
-    (58.63, "tick", 0),
-    (58.72, "tick", 0),
-    (58.81, "tick", 0),
-    (58.90, "tick", 0),
-    (59.07, "ding", 0),
-    (59.71, "harp", 0),
-    (61.43, "whoosh", 0),
     (62.55, "pop", 0),
     (63.00, "pop", 0),
     (64.11, "pop", 0),
@@ -336,6 +304,30 @@ def music_env(T):
     return 0.85
 
 
+REAL_SFX = [(2, 'chile', 0, 0, 'pop'), (2, 'bolivia', 0, 0.05, 'pop'), (2, 'four', 0, 0, 'slap'), (2, 'bolivia', 0, -0.1, 'whoosh'), (2, 'five', 0, 0, 'tick'),
+            (2, 'on', 0, 0.1, 'slap'), (2, 'how', 0, -0.25, 'whoosh'), (2, 'seed', 0, 0, 'harp'), (2, 'cards', 0, 0, 'whoosh'), (2, 'dealt', 0, 0, 'pop'),
+            (4, 'mountain', 0, 0, 'whoosh'), (4, 'southeastern', 0, 0, 'pop'), (5, 'people', 0, 0, 'boing'),
+            (6, "that's", 0, 0, 'whoosh'), (6, 'card', 0, 0, 'ding'), (6, 'worth', 0, 0, 'pop'),
+            (7, 'so', 0, -0.1, 'whoosh'), (7, 'drew', 0, 0, 'pop'), (7, 'drew', 0, 0.15, 'pop'), (7, 'tie', 0, 0, 'slap'),
+            (10, 'remember', 0, -0.1, 'whoosh'), (10, 'card', 0, -0.1, 'whoosh'), (10, 'lost', 0, 0, 'thud'), (10, 'kept', 0, 0, 'ding'), (10, 'broken', 0, 0, 'slap'),
+            (12, 'bolivia', 0, -0.3, 'whoosh'), (12, 'tropical', 0, 0, 'pop'), (12, 'cold', 0, 0, 'pop'), (12, "chile's", 0, -0.15, 'whoosh'), (12, 'weather', 0, 0, 'pop'), (12, 'another', 0, 0, 'ding'), (12, 'card', 0, 0, 'slap'),
+            (14, 'forty', 0, 0, 'tick'), (14, 'sixteen', 0, 0, 'pop'), (15, 'different', 0, 0, 'slap'),
+            (16, 'continent', 0, 0, 'ding'), (16, 'easy', 0, 0, 'ding'), (16, 'mild', 0, 0, 'ding'), (16, 'chile', 0, 0, 'pop'), (16, 'two', 0, 0, 'chaching'), (16, 'bolivia', 0, 0, 'pop'), (16, 'none', 0, 0, 'slap')]
+
+
+def real_word(tl, b, w, nth=0):
+    rs = dict((bb, s) for bb, s, e in tl.real)[b]
+    hits = [x for x in tl.words.get(b, []) if x[0] == w]
+    return rs + VO_DELAY + hits[nth][1] if len(hits) > nth else None
+
+
+def write_tl_js(tl):
+    """Export the real<->nominal knots + every word's real start time for the real-time reveals in scene.js."""
+    w = {b: [[x[0], round(dict((bb, s) for bb, s, e in tl.real)[b] + VO_DELAY + x[1], 3)] for x in ws] for b, ws in tl.words.items()}
+    js = "window.TLD = " + json.dumps({"kr": [round(float(v), 3) for v in tl.kr], "kn": [round(float(v), 3) for v in tl.kn], "w": w}) + ";\n"
+    open(os.path.join(R, "src", "tl_data.js"), "w").write(js)
+
+
 def _register_sfx():
     def jet():
         d = 3.6
@@ -409,9 +401,11 @@ class Timeline:
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--no-vo", action="store_true"); ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
-    subprocess.run([sys.executable, os.path.join(HERE, "build_html.py")], check=True)
     _register_sfx()
     tl = Timeline(not a.no_vo)
+    write_tl_js(tl)
+    import make_captions; make_captions.build(tl)
+    subprocess.run([sys.executable, os.path.join(HERE, "build_html.py")], check=True)
     print(f"duration {tl.duration:.2f}s, VO lines: {len(tl.vo)}/{len(BEATS)}")
     n = int(round(tl.duration * FPS))
     frames = [round(tl.nominal(i / FPS), 4) for i in range(n)]
@@ -426,7 +420,8 @@ def main():
     silent = os.path.join(seg, "silent.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(seg, "list.txt"), "-c", "copy", silent], check=True)
     wav = os.path.join(seg, "mix.wav")
-    AU.mix(tl.duration, [(tl.to_real(t), nm, pan) for t, nm, pan in SFX_CUES], tl.vo_events(),
+    rsfx = [(real_word(tl, b, w, n) + off, nm, 0) for b, w, n, off, nm in REAL_SFX if tl.words and real_word(tl, b, w, n) is not None]
+    AU.mix(tl.duration, [(tl.to_real(t), nm, pan) for t, nm, pan in SFX_CUES] + rsfx, tl.vo_events(),
            lambda tr: music_env(tl.nominal(tr)), wav, music_gain=0.14 if tl.vo else 0.18, sfx_duck=0.6)
     loud = os.path.join(seg, "mix_loud.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", loud], check=True)
