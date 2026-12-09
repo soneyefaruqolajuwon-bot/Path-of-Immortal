@@ -86,7 +86,7 @@ function bolMap(ctx, c, t, o = {}) { const land = wmap(ctx, c); fillW(ctx, c, 'b
 
 // ------------------------------------------------------------------ chapters
 function c1(ctx, t) {   // 0–12.42 cold open: 1879, Chile takes Antofagasta; Bolivia loses its coast
-  const c = camMix(SAM, ANTO, (t - 0.2) / 7), lost = clamp((t - 9.5) / 0.5); bolMap(ctx, c, t, { lost });
+  const c = camMix(SAM, ANTO, (t - 0.2) / 4.5), lost = clamp((t - 9.5) / 0.5); bolMap(ctx, c, t, { lost });
   const [ax, ay] = P(c, -70.4, -23.65); port(ctx, ax - 40, ay + 30, 1.3, pop(t - 3.9), lost < 0.5 ? 'bol' : 'chl', t); chip(ctx, 'ANTOFAGASTA', ax - 60, ay + 80, pop(t - 4.05) * popOut(9.4 - t), { size: 30 });
   stamp(ctx, '1879', 230, 120, t, 0.11, { size: 96, rot: -6, bg: WS, color: '#5A3A1E', until: 7.0 });
   const mu = easeIO(clamp((t - 2.32) / 1.8)); for (let i = 0; i < 3; i++) person(ctx, 'chl_soldier', lerp(-200 + i * 130, 190 + i * 125, mu), 820 + (i % 2) * 24, 210, { k: pop(t - 2.32 - i * 0.1) * popOut(7.0 - t), sq: 0.02 * Math.sin(t * 9 + i) });
@@ -235,7 +235,7 @@ function c13(ctx, t) {   // 206.66–229.84 Africa's hard card: the plateau; the
     if (t > 215.0) { emo(ctx, '🚢', 260, 760, 110, pop(t - 215.5)); chip(ctx, 'THE SEA', 260, 870, pop(t - 216.12), { size: 30 }); } return; }
   if (t < 225.4) { const g = congo(); const c = t < 221.6 ? CNG : camMix(CNG, LOWC, (t - 221.6) / 0.8); wmap(ctx, c); fillW(ctx, c, 'cod', '#C9A227', 0.2); g.trib.forEach(l => river(ctx, c, l, RIV, 5, 1, t)); river(ctx, c, g.all, RIV, 10, 1, t, true);
     if (t < 221.6) { hdr(ctx, 'THE CONGO', pop(t - 216.95), { stroke: RIV }); const base = 820, sc = 0.012; [[1300, 41000, '#2E9BD6', 217.4, 'CONGO']].forEach(([x, q, col, t0, lab]) => { const h = q * sc * easeOut(clamp((t - t0) / 0.6)); ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.fillRect(x - 90, base - h, 180, h); ctx.strokeRect(x - 90, base - h, 180, h); chip(ctx, lab, x, base + 40, pop(t - t0), { size: 26 }); });
-      let y = 820; [['MISSISSIPPI', 16800, '#D9822B', 218.45], ['ST. LAWRENCE', 10100, '#C9A227', 219.22], ['COLUMBIA', 7500, '#8FB339', 220.17]].forEach(([n, q, col, t0]) => { const h = q * sc * easeOut(clamp((t - t0) / 0.45)); if (h <= 0) return; ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.fillRect(1600 - 90, y - h, 180, h); ctx.strokeRect(1600 - 90, y - h, 180, h); txt(ctx, n, 1600, y - h / 2, 20, pop(t - t0 - 0.1)); y -= h; });
+      let y = 820; [['MISSISSIPPI', 16800, '#D9822B', 218.45], ['ST. LAWRENCE', 10100, '#C9A227', 219.22]].forEach(([n, q, col, t0]) => { const h = q * sc * easeOut(clamp((t - t0) / 0.45)); if (h <= 0) return; ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.fillRect(1600 - 90, y - h, 180, h); ctx.strokeRect(1600 - 90, y - h, 180, h); txt(ctx, n, 1600, y - h / 2, 20, pop(t - t0 - 0.1)); y -= h; });
       stamp(ctx, 'COMBINED', 1600, 230, t, 220.69, { size: 54, rot: -6, bg: WS, color: '#BA0C2F' }); return; }
     const est = g.est.slice().reverse(), u = easeIO(clamp((t - 222.0) / 1.6)), [sx, sy] = along(c, est, u); lineTo2(ctx, scr(c, est), u, C.yellow, 6, [12, 10]); emo(ctx, '🚢', sx - 10, sy - 30, 70, 1); const [mx, my] = P(c, 13.47, -5.82); port(ctx, mx, my + 10, 0.8, 1, null, t);
     const rp = scr(c, g.rap); ctx.save(); lineTo2(ctx, rp, 1, '#FFFFFF', 14, [6, 14]); ctx.restore(); if (t > 223.9) { emo(ctx, '🛑', sx - 70, sy - 110, 60, pop(t - 224.4)); chip(ctx, 'RAPIDS', rp[Math.floor(rp.length / 2)][0], rp[Math.floor(rp.length / 2)][1] + 60, pop(t - 224.47), { size: 30 }); }

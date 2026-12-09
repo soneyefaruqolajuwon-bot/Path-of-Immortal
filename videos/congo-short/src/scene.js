@@ -61,7 +61,7 @@ function s1(ctx, t) {   // 0–7.34 the Congo: second-biggest river; more water 
   if (t > 2.8) { dim(ctx, 0.72 * clamp((t - 2.8) / 0.3)); chip(ctx, 'WATER PER SECOND', 540, 250, pop(t - 2.97), { size: 40, stroke: C.yellow });
     const base = 1330, sc = 0.0215, bar = (x, y0, h, col, k) => { if (k <= 0) return; const hh = h * easeOut(k); ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.fillRect(x - 150, y0 - hh, 300, hh); ctx.strokeRect(x - 150, y0 - hh, 300, hh); ctx.restore(); return hh; };
     const kc = clamp((t - 3.0) / 0.7); bar(300, base, 41000 * sc, '#2E9BD6', kc); if (kc > 0) { chip(ctx, 'CONGO', 300, base + 60, pop(t - 3.0), { size: 40, bg: '#0B5E8A', stroke: '#FFF' }); }
-    let y = base; [['MISSISSIPPI', 16800, '#D9822B', 3.91], ['ST. LAWRENCE', 10100, '#C9A227', 4.68], ['COLUMBIA', 7500, '#8FB339', 5.63]].forEach(([n, q, col, t0]) => { const hh = bar(780, y, q * sc, col, clamp((t - t0) / 0.45)); if (hh) { styledText(ctx, n, 780, y - hh / 2, 34, { k: pop(t - t0 - 0.1), shadow: 2 }); y -= hh; } });
+    let y = base; [['MISSISSIPPI', 16800, '#D9822B', 3.91], ['ST. LAWRENCE', 10100, '#C9A227', 4.68]].forEach(([n, q, col, t0]) => { const hh = bar(780, y, q * sc, col, clamp((t - t0) / 0.45)); if (hh) { styledText(ctx, n, 780, y - hh / 2, 34, { k: pop(t - t0 - 0.1), shadow: 2 }); y -= hh; } });
     styledText(ctx, '🇺🇸 + 🇨🇦', 780, base + 60, 44, { k: pop(t - 3.9), shadow: 0 });
     stamp(ctx, 'COMBINED', 780, 470, t, 6.28, { size: 64, rot: -6, bg: 'rgba(255,255,255,0.95)', color: '#BA0C2F' });
     if (t > 6.5) { ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.setLineDash([16, 12]); ctx.beginPath(); ctx.moveTo(150, base - 41000 * sc); ctx.lineTo(930, base - 41000 * sc); ctx.stroke(); ctx.restore(); emo(ctx, '🏆', 300, base - 41000 * sc - 70, 90, pop(t - 6.6)); } }
@@ -184,7 +184,7 @@ function scene(ctx, t) {
 }
 const QUESTION = 'SHOULD AFRICA BUILD\nA CANAL HERE? 👇';
 const CAPTIONS = [
-  [0.0, 0.85, 'The Congo'], [0.85, 2.0, 'is the second-biggest river'], [2.0, 2.85, 'on Earth'], [2.87, 3.85, 'It carries more water'], [3.85, 4.55, 'than the Mississippi'], [4.55, 5.25, 'the St. Lawrence'], [5.25, 6.2, 'and the Columbia'], [6.2, 7.2, 'COMBINED'],
+  [0.0, 0.85, 'The Congo'], [0.85, 2.0, 'is the second-biggest river'], [2.0, 2.85, 'on Earth'], [2.87, 3.85, 'It carries more water'], [3.85, 4.55, 'than the Mississippi'], [4.55, 5.53, 'and the St. Lawrence'], [6.2, 7.2, 'COMBINED'],
   [7.42, 8.2, "So you'd think ships"], [8.2, 9.05, 'could sail right into'], [9.05, 10.2, 'the heart of Africa'], [10.2, 11.0, "They can't"], [11.05, 11.83, 'Ocean ships make it'], [11.83, 13.2, 'about 90 miles in'], [13.2, 14.1, 'then the river turns into'], [14.1, 16.3, 'more than 200 miles of rapids'],
   [16.52, 17.7, "It's not too shallow"], [17.7, 18.5, 'Parts of the Congo'], [18.5, 19.7, 'are the deepest river water'], [19.7, 20.55, 'on Earth'], [20.6, 21.2, "It's the shape"], [21.2, 22.4, 'of Africa itself'],
   [22.6, 23.9, 'In 1877'], [23.9, 24.4, 'the explorer'], [24.4, 25.4, 'Henry Morton Stanley'], [25.4, 26.45, 'came down the Congo'], [26.45, 27.5, 'almost three years'], [27.5, 28.65, 'into crossing Africa'], [28.72, 29.6, 'Then the river'], [29.6, 31.15, 'started falling'],
