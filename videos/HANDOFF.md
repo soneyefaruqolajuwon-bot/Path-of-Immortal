@@ -20,3 +20,11 @@ Repo: soneyefaruqolajuwon-bot/Path-of-Immortal, branch `claude/blender-editing-c
 
 ## Workflow reminders
 Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py`, stills `tools/render.cjs stills`, render `tools/render.py` (~10 min), SFX `tools/make_sfx.py`, captions `tools/make_captions.py`. QA 3 passes (stills, timing, final mp4 frames + -14 LUFS). Commit + push, then send files with titles (5-8 + pick), description, pinned comment, Related video.
+
+## Rich vs Poor remake (videos/bolivia-lost) — Dec 10, 2026
+- Title kept: "Why Are Some Countries Rich and Others Poor?" — now answered through Chile vs Bolivia (the opening states the 4× gap; the ending answers the title: where you sit / what's under your feet / what you do with both).
+- 5:50, 18 beats, −14.2 LUFS. out/bolivia_lost.mp4 + out/thumbnail.png ("4× RICHER / WHY?").
+- Voice = first take + 4 fact fixes + 15 new story lines + 1 framing line, spliced in pauses: tools/make_take.py → tools/assemble.py → tools/align_pauses.py vo/take_full.mp3 → tools/set_beats.py → tools/render.py.
+- Fact fixes made: quintal ≈ 100 lb (not 100 kg); "every mile of that coast" (the Puna went to Argentina, 1899); copper "half" is the modern region (Escondida sits south of the old 24°S border — line cut); "helps pay them" not "a big share".
+- Story beats: no Bolivian warships in 1879 (letters of marque), Abaroa at Topáter (Mar 23 = Día del Mar), Huáscar captured off Angamos, Daza's wine march + Camarones, 1904 treaty, nitrate (Peru's Tarapacá richer), Haber, Chuquicamata (Guggenheims 1915, unanimous 1971), Luksic great-grandson, Salar de Atacama lithium (San Pedro = Abaroa's birthplace), Charaña 1975, ICJ 12–3.
+- When posted: make the OLD Rich vs Poor upload private (same title); set Related video on the Congo + beach Shorts to this one; ask for the old video's retention graph.

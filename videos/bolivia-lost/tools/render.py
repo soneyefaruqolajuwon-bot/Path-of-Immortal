@@ -28,16 +28,24 @@ def music_env(T):
 
 
 REAL_SFX = [   # (beat, word, nth, offset, sfx): every pop-in gets a sound, on the word it illustrates
-    (1, 'navy', 0, 0, 'pop'), (1, 'five', 0, 0, 'tick'), (1, 'ocean', 0, 0, 'slap'),
-    (2, 'february', 0, -0.1, 'whoosh'), (2, 'auction', 0, 0, 'hammer'), (2, 'tax', 0, 0, 'pop'), (2, 'ten', 0, 0, 'scribble'), (2, 'bidders', 0, 0, 'drums'), (2, 'soldiers', 0, 0, 'cannon'),
-    (3, 'today', 0, -0.1, 'whoosh'), (3, 'four', 0, 0, 'slap'), (3, 'ask', 0, -0.1, 'whoosh'), (3, 'beach', 0, 0, 'pop'), (3, 'evidence', 0, 0, 'thud'),
-    (4, 'start', 0, -0.1, 'whoosh'), (4, 'miles', 0, 0, 'tick'), (4, 'four', 0, 0, 'pop'), (4, 'ohio', 0, 0, 'boing'), (4, 'chile', 0, 0, 'thud'), (4, 'looks', 0, -0.1, 'whoosh'), (4, 'driest', 0, 0, 'pop'),
-    (5, 'door', 0, 0, 'clink'), (5, 'nineteen', 0, 0, 'scribble'), (5, 'paid', 0, 0, 'chaching'), (5, 'railway', 0, 0, 'horn'), (5, 'generous', 0, 0, 'pop'), (5, 'which', 0, -0.1, 'whoosh'), (5, 'why', 0, 0, 'pop'),
-    (6, 'because', 0, -0.1, 'whoosh'), (6, 'nitrate', 0, 0, 'harp'), (6, 'farmers', 0, 0, 'pop'), (6, 'armies', 0, 0, 'bang'), (6, 'taxed', 0, 0, 'thud'), (6, 'half', 0, 0, 'chaching'), (6, 'railways', 0, 0, 'pop'),
-    (7, 'german', 0, -0.1, 'whoosh'), (7, 'air', 0, 0, 'zap'), (7, 'factories', 0, 0, 'pop'), (7, 'collapsed', 0, 0, 'thud'), (7, 'if', 0, -0.1, 'whoosh'), (7, 'finished', 0, 0, 'drums'),
-    (8, 'copper', 0, 0, 'harp'), (8, 'nineteen', 0, 0, 'pop'), (8, 'empire', 0, 0, 'boing'), (8, 'half', 0, 0, 'chaching'), (8, 'biggest', 0, 0, 'ding'), (8, 'escondida', 0, 0, 'slap'),
-    (9, 'region', 0, 0, 'pop'), (9, 'thirteen', 0, 0, 'chaching'), (9, 'trade', 0, 0, 'horn'), (9, 'remember', 0, -0.1, 'whoosh'), (9, 'lake', 0, 0, 'boing'), (9, 'court', 0, 0, 'thud'), (9, 'no', 0, 0, 'hammer'), (9, 'twelve', 0, 0, 'slap'),
-    (10, 'lose', 0, 0, 'whoosh'), (10, 'beach', 0, 0, 'pop'), (10, 'door', 0, 0, 'ding'), (10, 'tax', 0, 0, 'ding'), (10, 'ground', 0, 0, 'ding'), (10, 'lithium', 0, 0, 'pop'), (10, 'march', 0, 1, 'drums'),
+    (1, 'navy', 0, 0, 'pop'), (1, 'five', 0, 0, 'tick'), (1, 'ocean', 0, 0, 'slap'), (1, 'today', 0, -0.1, 'whoosh'), (1, 'chile', 0, 0, 'chaching'), (1, 'four', 0, 0, 'slap'), (1, 'same', 0, -0.1, 'whoosh'), (1, 'continent', 0, 0, 'ding'), (1, 'mountains', 0, 0, 'ding'), (1, 'spanish', 0, 0, 'ding'),
+    (2, 'february', 0, -0.1, 'whoosh'), (2, 'officials', 0, 0, 'pop'), (2, 'auction', 0, 0, 'hammer'), (2, 'company', 0, 0, 'thud'), (2, 'crime', 0, 0, 'pop'), (2, 'tax', 0, 0, 'scribble'), (2, 'ten', 0, 0, 'pop'), (2, 'chance', 0, 0, 'thud'), (2, 'soldiers', 0, 0, 'drums'), (2, 'shot', 0, 0, 'crickets'),
+    (3, 'ask', 0, -0.1, 'whoosh'), (3, 'say', 0, 0, 'pop'), (3, 'beach', 0, 0, 'pop'), (3, 'more', 0, 0, 'pop'), (3, 'paying', 0, 0, 'chaching'),
+    (4, 'start', 0, -0.1, 'whoosh'), (4, 'miles', 0, 0, 'tick'), (4, 'ports', 0, 0, 'pop'), (4, 'ohio', 0, 0, 'boing'), (4, 'chile', 0, 0, 'thud'), (4, 'looks', 0, -0.1, 'whoosh'), (4, 'driest', 0, 0, 'pop'), (4, 'why', 0, 0, 'pop'), (4, 'fast', 0, 0, 'tick'),
+    (5, 'three', 0, 0, 'pop'), (5, 'chilean', 0, 0, 'slap'), (5, 'andes', 0, 0, 'whoosh'), (5, 'warship', 0, 0, 'thud'), (5, 'license', 0, 0, 'scribble'), (5, 'pirates', 0, 0, 'boing'), (5, 'work', 0, 0, 'scratch'),
+    (6, 'calama', 0, 0, 'pop'), (6, 'thirty', 0, 0, 'tick'), (6, 'chileans', 0, 0, 'drums'), (6, 'abaroa', 0, 0, 'harp'), (6, 'surrender', 0, 0, 'pop'), (6, 'grandmother', 0, 0, 'slap'), (6, 'word', 0, 0, 'zap'), (6, 'stamps', 0, 0, 'thud'), (6, 'killed', 0, 0, 'thud'),
+    (7, 'alliance', 0, 0, 'pop'), (7, 'warships', 0, 0, 'horn'), (7, 'fourteen', 0, 0, 'cannon'), (7, 'cavalry', 0, 0, 'boing'), (7, 'water', 0, 0, 'pop'), (7, 'trapped', 0, 0, 'cannon'), (7, 'coast', 0, 0, 'ding'), (7, 'send', 0, 0, 'crickets'),
+    (8, 'sea', 0, 0, 'horn'), (8, 'wine', 0, 0, 'clink'), (8, 'two', 0, 0, 'thud'), (8, 'turned', 0, 0, 'scratch'), (8, 'overthrown', 0, 0, 'slap'), (8, 'war', 0, 0, 'thud'),
+    (9, 'door', 0, 0, 'clink'), (9, 'signed', 0, 0, 'scribble'), (9, 'paid', 0, 0, 'chaching'), (9, 'railway', 0, 0, 'horn'), (9, 'generous', 0, 0, 'pop'), (9, 'ports', 0, 0, 'ding'), (9, 'which', 0, -0.1, 'whoosh'), (9, 'war', 0, 0, 'bang'),
+    (10, 'nitrate', 0, 0, 'harp'), (10, 'farmers', 0, 0, 'pop'), (10, 'armies', 0, 0, 'bang'), (10, 'took', 0, 0, 'slap'), (10, 'taxed', 0, 0, 'thud'), (10, 'half', 0, 0, 'ding'), (10, 'railways', 0, 0, 'pop'), (10, 'ports', 0, 0, 'pop'), (10, 'schools', 0, 0, 'pop'),
+    (11, 'german', 0, -0.1, 'whoosh'), (11, 'air', 0, 0, 'zap'), (11, 'factories', 0, 0, 'pop'), (11, 'collapsed', 0, 0, 'thud'), (11, 'finished', 0, 0, 'drums'),
+    (12, 'copper', 0, 0, 'harp'), (12, 'chuquicamata', 0, 0, 'pop'), (12, 'abaroa', 0, 0, 'pop'), (12, 'guggenheims', 0, 0, 'pop'), (12, 'unanimous', 0, 0, 'slap'), (12, 'empire', 0, 0, 'boing'), (12, 'half', 0, 0, 'ding'), (12, 'biggest', 0, 0, 'chaching'),
+    (13, 'two', 0, 0, 'tick'), (13, 'thirteen', 0, 0, 'chaching'), (13, 'grandson', 0, 0, 'pop'), (13, 'richest', 0, 0, 'chaching'), (13, 'mining', 0, 0, 'pop'),
+    (14, 'salt', 0, 0, 'pop'), (14, 'born', 0, 0, 'pop'), (14, 'bolivian', 0, 0, 'thud'), (14, 'gram', 0, 0, 'ding'), (14, 'phone', 0, 0, 'pop'), (14, 'second', 0, 0, 'pop'),
+    (15, 'close', 0, 0, 'pop'), (15, 'corridor', 0, 0, 'harp'), (15, 'exchange', 0, 0, 'pop'), (15, 'agree', 0, 0, 'thud'), (15, 'arica', 0, 0, 'pop'), (15, 'no', 0, 0, 'scratch'), (15, 'ties', 0, 0, 'thud'),
+    (16, 'court', 0, 0, 'thud'), (16, 'negotiate', 0, 0, 'pop'), (16, 'no', 0, 0, 'hammer'), (16, 'twelve', 0, 0, 'slap'), (16, 'remember', 0, -0.1, 'whoosh'), (16, 'lake', 0, 0, 'boing'),
+    (17, 'beach', 0, 0, 'scratch'), (17, 'door', 0, 0, 'ding'), (17, 'tax', 0, 0, 'ding'), (17, 'ground', 0, 0, 'ding'), (17, 'salt', 0, 0, 'ding'), (17, 'choices', 0, 0, 'thud'), (17, 'lithium', 1, 0, 'pop'),
+    (18, 'sit', 0, 0, 'pop'), (18, 'feet', 0, 0, 'pop'), (18, 'both', 0, 0, 'pop'), (18, 'two', 0, 0, 'thud'), (18, 'third', 0, 0, 'ding'), (18, 'march', 0, 0, 'drums'), (18, 'this', 0, 0, 'harp'),
 ]
 
 
@@ -178,7 +186,7 @@ def main():
     subprocess.run([sys.executable, os.path.join(HERE, "build_html.py")], check=True)
     name = "bolivia_lost.mp4" if tl.vo else "bolivia_lost_draft_no_voice.mp4"
     final = os.path.join(OUT, name)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-c:v", "libx264", "-crf", "23", "-preset", "slow",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-c:v", "libx264", "-crf", "23", "-preset", "veryfast",
                     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final], check=True)
     print("wrote", final, f"{os.path.getsize(final) / 1e6:.1f} MB in {time.time() - t0:.0f}s")
 

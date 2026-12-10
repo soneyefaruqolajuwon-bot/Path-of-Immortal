@@ -67,6 +67,19 @@ def gavel(rx, ry):   # a wooden gavel held up in the right hand (hand drawn on t
             f'<rect x="-52" y="-25" width="14" height="50" rx="5" fill="#C9973F" stroke="{INK}" stroke-width="4"/><rect x="38" y="-25" width="14" height="50" rx="5" fill="#C9973F" stroke="{INK}" stroke-width="4"/></g>')
 
 
+def flag_per(x, y, w, h):
+    return "".join(f'<rect x="{x + i * w / 3:.1f}" y="{y}" width="{w / 3 + 0.5:.1f}" height="{h}" fill="{c}"/>' for i, c in enumerate(("#D91023", "#FFFFFF", "#D91023")))
+
+
+BOWLER = (f'<ellipse cx="{CX}" cy="{HY - HR * 0.72:.0f}" rx="{HR * 1.15:.0f}" ry="{HR * 0.2:.0f}" fill="#2A2420" stroke="{INK}" stroke-width="5"/>'
+          f'<path d="M{CX - HR * 0.72:.0f},{HY - HR * 0.75:.0f} Q{CX - HR * 0.75:.0f},{HY - HR * 1.6:.0f} {CX},{HY - HR * 1.6:.0f} Q{CX + HR * 0.75:.0f},{HY - HR * 1.6:.0f} {CX + HR * 0.72:.0f},{HY - HR * 0.75:.0f} Z" fill="#3A322C" stroke="{INK}" stroke-width="5"/>')
+
+
+def bottle(rx, ry):   # a wine bottle held up in the right hand (hand drawn on top afterwards)
+    return (f'<g transform="translate({min(rx, 250):.0f},{ry - 30:.0f}) rotate(12)"><rect x="-14" y="-40" width="28" height="70" rx="8" fill="#5B1A2A" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="-6" y="-66" width="12" height="28" fill="#5B1A2A" stroke="{INK}" stroke-width="4"/><rect x="-10" y="-12" width="20" height="18" fill="#F1E3C0"/></g>')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
@@ -77,6 +90,10 @@ def main():
     gv = -55; gx, gy = hand("rarm", gv)
     GM.caped_person("bol_off", flag_bol, dict(coat="#2E2E38", pants="#2B2B33", head=SKIN2, rarm=gv, larm=150, face="smile", tie="#F9E300"), arms_extra=gavel(gx, gy) + handdot(gx, gy))
     GM.caped_person("bol_dip", flag_bol, dict(coat="#2E2E38", pants="#2B2B33", head=SKIN2, rarm=up, larm=150, face="flat", tie="#F9E300"), arms_extra=handdot(ux, uy))
+    GM.caped_person("per_grau", flag_per, dict(coat="#1B2A4A", pants="#1B2A4A", head=SKIN2, rarm=up, larm=150, face="smile"), arms_extra=SAILOR + handdot(ux, uy))
+    GM.caped_person("bol_abaroa", flag_bol, dict(coat="#6B4A2B", pants="#2B2B33", head=SKIN2, rarm=up, larm=150, face="flat", tie="#7A1F1F"), arms_extra=BOWLER + handdot(ux, uy))
+    bv = -45; bx, by = hand("rarm", bv)
+    GM.caped_person("bol_gen", flag_bol, dict(coat="#3B4A32", pants="#2B2B33", head=SKIN2, rarm=bv, larm=150, face="smile"), hat="kepi", arms_extra=bottle(bx, by) + handdot(bx, by))
     GM.caped_person("chl_soldier", flag_chl, dict(coat="#2B3A67", pants="#B3121B", head=SKIN, rarm=-20, larm=150, face="flat"), hat="kepi")
     GM.caped_person("chl", flag_chl, dict(coat="#2B3A67", pants="#2B2B33", head=SKIN, rarm=up, larm=150, face="smile"), arms_extra=handdot(ux, uy))
     GM.caped_person("bol_sad", flag_bol, dict(coat="#5A4632", pants="#2B2B33", head=SKIN2, rarm=25, larm=155, face="flat", sweat=True))
