@@ -1,0 +1,11 @@
+5-min remake = the existing take (take_edit.mp3, with the 4 fixes) + NEW lines, spliced at pauses.
+Order (OLD = already recorded phrase, NEW = from the new recording, in recording order N1..N15):
+OLD b1 | OLD b2 | N1 nobody fires | OLD b3 minus "The evidence says more." | N2 more than sand | OLD b4 | N3 why fight / so fast
+N4 barely Bolivian | N5 Abaroa | N6 Huascar | N7 Daza
+OLD b5 (door, 1904, ten-cent tax) | OLD b6 up to "gunpowder." | N8 to be fair | OLD rest of b6 | OLD b7
+OLD b8 "Under the same ground… copper." + "In 1915 … used to be Bolivian." | N9 Calama/Guggenheims/1971 | OLD "Today that pit…" "The region around it…" "And Chile is the biggest…"
+OLD b9 "That one region … economy." | N10 great-grandson | N11 lithium | N12 Charana
+OLD "In 2013…" "In 2018…" "No." "12 votes to 3." | OLD "Remember that navy?" "It still patrols a lake."
+OLD "So what did Bolivia lose…" "Not a beach." "It lost its door to the world." | N13 share of the desert | OLD "And the ground that still helps pay them." | N14 salt flat
+OLD "Chile's own choices built the rest." "And Bolivia still sits on … lithium deposits." | N15 March 23rd | OLD "this is what they're marching for."
+DROPPED from the old take: "The evidence says more." / "Bolivia still sends much of its trade…" / "And it never stopped wanting the coast back." / "The tax that once paid Chile's bills." / "But every March, when Bolivians march for the sea…"
