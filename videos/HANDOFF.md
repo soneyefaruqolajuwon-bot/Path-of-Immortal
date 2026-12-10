@@ -28,3 +28,9 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - Fact fixes made: quintal ≈ 100 lb (not 100 kg); "every mile of that coast" (the Puna went to Argentina, 1899); copper "half" is the modern region (Escondida sits south of the old 24°S border — line cut); "helps pay them" not "a big share".
 - Story beats: no Bolivian warships in 1879 (letters of marque), Abaroa at Topáter (Mar 23 = Día del Mar), Huáscar captured off Angamos, Daza's wine march + Camarones, 1904 treaty, nitrate (Peru's Tarapacá richer), Haber, Chuquicamata (Guggenheims 1915, unanimous 1971), Luksic great-grandson, Salar de Atacama lithium (San Pedro = Abaroa's birthplace), Charaña 1975, ICJ 12–3.
 - When posted: make the OLD Rich vs Poor upload private (same title); set Related video on the Congo + beach Shorts to this one; ask for the old video's retention graph.
+
+## Joan of Arc Short (videos/joan-short) — Dec 10, 2026
+- "Why Isn't France Part of England?" 1:09.5, rewind/fast-forward structure (today's map → rewind to 1429 → Joan → fast-forward to Calais 1558 → "King of France" on paper until 1801).
+- out/joan_short.mp4 (YouTube, subscribe chip) + out/joan_short_tiktok.mp4 (SEARCH: ATLASLY). −14.4 LUFS.
+- Characters: joan (banner, royal lis cape), charles / charles_king, henry (boy king, St George cape), eng_soldier, fra_soldier. 1429 zones are approximate (England + Burgundian allies, clipped to France).
+- If it passes 3K views: plan the Joan long-form (user's call).
