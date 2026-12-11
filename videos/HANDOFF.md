@@ -34,3 +34,10 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - out/joan_short.mp4 (YouTube, subscribe chip) + out/joan_short_tiktok.mp4 (SEARCH: ATLASLY). −14.4 LUFS.
 - Characters: joan (banner, royal lis cape), charles / charles_king, henry (boy king, St George cape), eng_soldier, fra_soldier. 1429 zones are approximate (England + Burgundian allies, clipped to France).
 - If it passes 3K views: plan the Joan long-form (user's call).
+
+## Slave trade long-form (videos/slave-trade-long) — Dec 11, 2026
+- "Where Did the Slave Ships Really Go?" 4:29 (voice 4:15 at 1.2x + end card). Structure: two numbers that don't add up (388,000 landed in the US vs ~3.95M enslaved by 1860), opened at 1:05 and closed at 3:30. Cold open = the Clotilda burning on the Mobile River (1860), callback at 3:48, ending in Africatown + the 2019 find.
+- Tone rules for this one: no humor; captives are never cartoon characters (silhouettes + numbers only); caped characters only for countries (prt, esp, gbr, fra, nld, usa_law, gbr_law, bra_law).
+- out/slave_ships.mp4 (−14.0 LUFS). Thumbnail NOT final (user's call): candidates out/thumbnail.png (fire arrows + ONLY 4%?) and out/thumbnail_fire.png (burning Clotilda + THE LAST ONE). Scripts: tools/thumb.py, tools/thumb_fire.py.
+- Voice: vo/take1.mp3 (Jon). Beat-1 word times are approximate (pause aligner, no ASR); beat boundaries are solid.
+- Sources: SlaveVoyages (12.5M / 10.7M / 1.8M died / 388,747 to N. America / Brazil ~4.86M; Portugal 5.8M, Britain 3.3M), 1860 census 3.95M, ~1M domestic trade 1810–60 (EJI), São Tomé (settled 1486, top sugar producer 1530s), Clotilda (NMAAHC, NatGeo, AHC 2019).
