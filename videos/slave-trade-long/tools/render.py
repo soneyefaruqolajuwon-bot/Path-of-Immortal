@@ -15,7 +15,7 @@ VO_DIR = os.path.join(R, "vo")
 OUT = os.path.join(R, "out")
 FPS = 30
 
-BEATS = [(1, 0.0, 10.51), (2, 10.51, 26.91), (3, 26.91, 41.5), (4, 41.5, 63.32), (5, 63.32, 80.03), (6, 80.03, 95.59), (7, 95.59, 106.26), (8, 106.26, 127.14), (9, 127.14, 147.87), (10, 147.87, 152.87), (11, 152.87, 170.86), (12, 170.86, 188.51), (13, 188.51, 209.39), (14, 209.39, 218.86), (15, 218.86, 228.57), (16, 228.57, 238.9), (17, 238.9, 253.52), (18, 253.52, 269.12)]   # = the voice's own clock (nominal == real); last beat includes END_HOLD
+BEATS = [(1, 0.0, 11.14), (2, 11.14, 24.35), (3, 24.35, 32.93), (4, 32.93, 51.1), (5, 51.1, 65.27), (6, 65.27, 79.34), (7, 79.34, 90.4), (8, 90.4, 108.15), (9, 108.15, 130.87), (10, 130.87, 134.88), (11, 134.88, 150.64), (12, 150.64, 162.54), (13, 162.54, 178.52), (14, 178.52, 188.38), (15, 188.38, 201.5), (16, 201.5, 213.48), (17, 213.48, 227.71), (18, 227.71, 244.61)]   # = the voice's own clock (nominal == real); last beat includes END_HOLD
 ANCHORS = []
 VO_DELAY, VO_TAIL = 0.06, 0.45
 END_HOLD = 6.0          # end card: question + subscribe + Atlasly seal
@@ -40,9 +40,9 @@ REAL_SFX = [   # (beat, word, nth, offset, sfx)
     (10, 'why', 0, 0, 'whoosh'),
     (11, 'cutting', 0, -0.1, 'whoosh'), (11, 'boiling', 0, 0, 'pop'), (11, 'on', 0, -0.15, 'whoosh'), (11, 'deaths', 0, 0, 'thud'), (11, 'births', 0, 0, 'pop'), (11, 'plantation', 0, 0, 'pop'), (11, 'replaced', 0, 0, 'thud'), (11, 'next', 0, 0, 'whoosh'),
     (12, 'different', 0, 0, 'whoosh'), (12, 'grew', 0, 0, 'pop'), (12, 'banned', 0, 0, 'hammer'), (12, 'moved', 0, 0, 'thud'),
-    (13, 'cotton', 0, 0, 'pop'), (13, 'between', 0, 0, 'whoosh'), (13, 'one', 0, 0, 'tick'), (13, 'virginia', 0, 0, 'pop'), (13, 'maryland', 0, 0, 'pop'), (13, 'forced', 0, 0, 'whoosh'), (13, 'alabama', 0, 0, 'pop'), (13, 'mississippi', 0, 0, 'pop'), (13, 'louisiana', 0, 0, 'pop'), (13, 'husbands', 0, -0.15, 'thud'), (13, 'children', 0, 0, 'thud'),
+    (13, 'cotton', 0, 0, 'pop'), (13, 'between', 0, 0, 'whoosh'), (13, 'one', 0, 0, 'tick'), (13, 'virginia', 0, 0, 'pop'), (13, 'maryland', 0, 0, 'pop'), (13, 'forced', 0, 0, 'whoosh'), (13, 'sold', 0, 0, 'pop'), (13, 'alabama', 0, 0, 'pop'), (13, 'mississippi', 0, 0, 'pop'), (13, 'louisiana', 0, 0, 'pop'), (13, 'husbands', 0, -0.15, 'thud'), (13, 'children', 0, 0, 'thud'),
     (14, 'became', 0, 0, 'whoosh'), (14, 'four', 0, 0, 'tick'), (14, 'ships', 0, 0, 'thud'), (14, 'generations', 0, 0, 'pop'), (14, 'sold', 0, 0, 'pop'),
-    (15, 'by', 0, -0.1, 'whoosh'), (15, 'banned', 0, 0, 'hammer'), (15, 'later', 0, 0, 'hammer'), (15, 'kept', 0, 0, 'pop'), (15, 'last', 0, 0, 'ding'),
+    (15, 'by', 0, -0.1, 'whoosh'), (15, 'banned', 0, 0, 'hammer'), (15, 'later', 0, 0, 'hammer'), (15, 'cuba', 0, 0, 'pop'), (15, 'last', 0, 0, 'ding'),
     (16, 'gamble', 0, 0, 'whoosh'), (16, 'backer', 0, 0, 'pop'), (16, 'bet', 0, 0, 'ding'), (16, 'officers', 0, 0, 'pop'), (16, 'did', 0, 0, 'hammer'), (16, 'then', 0, -0.1, 'rumble'),
     (17, 'kossola', 0, 0, 'harp'), (17, 'thirty', 0, 0, 'pop'), (17, 'built', 0, 0, 'pop'), (17, 'africatown', 0, 0, 'ding'), (17, 'descendants', 0, 0, 'harp'),
     (18, 'twenty', 0, -0.1, 'whoosh'), (18, 'found', 0, 0, 'ding'), (18, 'foster', 0, 0, 'rumble'), (18, "didn't", 0, 0, 'harp'),

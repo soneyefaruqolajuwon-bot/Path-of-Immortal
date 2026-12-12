@@ -122,7 +122,7 @@ function b2(ctx, t) {   // a slave ship, the Clotilda · ~110 people from presen
     const land = new Path2D(); land.addPath(wpath('wide'), camMatrix(c)); ctx.fillStyle = '#0E2A33'; ctx.fillRect(-380, -230, 760, 460); ctx.fillStyle = '#5E5A42'; ctx.fill(land, 'evenodd');
     flow(ctx, qpts(c, LL.ouidah, [-40, 36], LL.mobile), clamp((t - T(2, 'taken')) / 1.6), 7, FIRE, t, { glow: 10 }); pinDot(ctx, c, LL.ouidah, clamp((t - T(2, 'benin') + 0.3) / 0.3), FIRE, 9); pinDot(ctx, c, LL.mobile, 1, C.gold, 9);
     ctx.restore(); chip(ctx, '~110 PEOPLE', 1480, 750, pop(t - T(2, 'hundred') * 1), { size: 34, stroke: EMBER }); chip(ctx, 'FROM PRESENT-DAY BENIN', 1480, 815, pop(t - T(2, 'benin')) * ki, { size: 28 }); }
-  if (t > ill) { stamp(ctx, 'ILLEGAL SINCE 1808', 1420, 400, t, ill + 0.3, { size: 58, color: '#FF5A4A', until: ev - 0.15 }); bigNum(ctx, '50+ YEARS', 1420, 540, 84, win(t, T(2, 'fifty') - 0.1, ev - 0.15)); }
+  if (t > ill) { stamp(ctx, 'ILLEGAL SINCE 1808', 1590, 330, t, ill + 0.3, { size: 58, color: '#FF5A4A', until: ev - 0.15 }); bigNum(ctx, '50+ YEARS', 1590, 470, 84, win(t, T(2, 'fifty') - 0.1, ev - 0.15)); }
   if (t > ev - 0.1) { kinetic(ctx, 'BURNED THE EVIDENCE', 760, pop(t - ev), 96, -2, '#FFD27A'); }
 }
 let VOY = null;
@@ -141,6 +141,7 @@ function b3(ctx, t) {   // the last known slave ship to reach the US · one of ~
 }
 function b4(ctx, t) {   // one map, three arrows: 12.5M forced onto ships · Brazil ~5M · Caribbean ~4M · US 388,000 (<4%)
   const t0 = BS(4); const c = ATL; atlMap(ctx, c, { dim: 0.3 });
+  { const kv = 1 - clamp((t - T(4, 'twelve') + 0.5) / 1.0); if (kv > 0) { ctx.save(); ctx.globalAlpha = 0.28 * kv; for (const [a, m, b] of voyages()) lineTo2(ctx, qpts(c, a, m, b, 20), 1, '#F2E6C8', 1.6); ctx.restore(); } }
   const tb = T(4, 'brazil'), tc = T(4, 'caribbean'), tu = T(4, 'united'), tl = T(4, 'less');
   fillW(ctx, c, 'bra', '#009C3B', 0.35 * clamp((t - tb) / 0.5)); fillW(ctx, c, 'usa', '#3C6EAA', 0.3 * clamp((t - tu) / 0.5));
   const SRC = [6, 3];
@@ -204,7 +205,7 @@ function b8(ctx, t) {   // the blueprint crosses to Brazil · Spain, Britain, Fr
   if (t > T(8, 'caribbean') - 0.3) isl.forEach((ll, i) => { const [x, y] = P(c, ...ll); ring(ctx, x, y, 26, t + i * 0.2, '#FF9A3A'); });
   const who = [['esp', 'spain'], ['gbr', 'britain'], ['fra', 'france'], ['nld', 'netherlands']];
   const kOut = 1 - clamp((t - T(8, 'portugal') + 0.3) / 0.4);
-  who.forEach(([nm, w], i) => person(ctx, nm, 1000 + i * 190, 800, 170, { k: pop(t - T(8, w)) * kOut, sq: 0.015 * Math.sin(t * 4 + i) }));
+  who.forEach(([nm, w], i) => person(ctx, nm, 1180 + i * 175, 800, 165, { k: pop(t - T(8, w)) * kOut, sq: 0.015 * Math.sin(t * 4 + i) }));
   if (t > T(8, 'portugal') - 0.2) { ctx.save(); ctx.fillStyle = 'rgba(5,10,16,0.78)'; ctx.fillRect(0, 0, W, H); ctx.restore();
     person(ctx, 'prt', 640, 840, 230, { k: pop(t - T(8, 'portugal')) }); person(ctx, 'gbr', 1280, 840, 230, { k: pop(t - T(8, 'britain', 1)) });
     odometer(ctx, t, T(8, 'close'), 1.6, 0, 5.8e6, v => '~' + (v / 1e6).toFixed(1) + ' MILLION', 640, 300, 70, { rot: -2 });
@@ -275,7 +276,7 @@ function b13(ctx, t) {   // cotton boom · 1810–1860 ~1 million sold from Virg
     for (const [s, nm] of [[LL.virginia, 'virginia'], [LL.maryland, 'maryland']]) { pinDot(ctx, c, s, clamp((t - T(13, nm)) / 0.3), '#F2E6C8', 12); }
     chip(ctx, 'VIRGINIA', ...P(c, -79.2, 38.3), pop(t - T(13, 'virginia')), { size: 26 }); chip(ctx, 'MARYLAND', ...P(c, -76.2, 40.0), pop(t - T(13, 'maryland')), { size: 26 });
     [['alabama', LL.alabama], ['mississippi', LL.mississippi], ['louisiana', LL.louisiana]].forEach(([w, d], i) => { flow(ctx, qpts(c, i === 1 ? LL.maryland : LL.virginia, [(LL.virginia[0] + d[0]) / 2, 37.5], d), clamp((t - T(13, 'forced') - i * 0.25) / 1.4), 12, FIRE, t, { glow: 12 }); chip(ctx, w.toUpperCase(), ...P(c, d[0], d[1] - 1.1), pop(t - T(13, w)), { size: 26, stroke: EMBER }); });
-    odometer(ctx, t, T(13, 'one'), 1.6, 0, 1e6, v => '~' + fmt(Math.round(v / 1000) * 1000), 400, 290, 82, { rot: -2 }); chip(ctx, 'SOLD AWAY', 400, 375, pop(t - T(13, 'sold')), { size: 30, stroke: EMBER }); }
+    odometer(ctx, t, T(13, 'one'), 1.6, 0, 1e6, v => '~' + fmt(Math.round(v / 1000) * 1000), 1500, 620, 82, { rot: -2 }); chip(ctx, 'FORCED SOUTH', 1500, 705, pop(t - T(13, 'forced')), { size: 30, stroke: EMBER }); chip(ctx, 'MOST OF THEM SOLD', 1500, 775, pop(t - T(13, 'sold')), { size: 30, stroke: '#FF6A5A' }); }
   else { darkBg(ctx, '#0A1018', '#121A24'); const gap = easeIO(clamp((t - th) / 1.4)) * 360, gap2 = easeIO(clamp((t - T(13, 'children')) / 1.4)) * 360;
     const g1 = gap * 0.72; figureSil(ctx, 520 - g1 * 0.5, 720, 300, { col: '#E9E2D2' }); figureSil(ctx, 640 + g1 * 0.5, 720, 285, { col: '#E9E2D2' });
     if (t > T(13, 'children') - 0.3) { figureSil(ctx, 1300 - gap2 * 0.4, 720, 280, { col: '#E9E2D2', k: pop(t - T(13, 'children') + 0.3) }); figureSil(ctx, 1420 + gap2 * 0.5, 720, 150, { col: '#E9E2D2', k: pop(t - T(13, 'children') + 0.2) }); }
@@ -294,7 +295,7 @@ function b15(ctx, t) {   // closing: Britain bans 1807 · US a year later · Bra
   ctx.save(); ctx.strokeStyle = '#4A3A22'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(180, 560); ctx.lineTo(180 + 1560 * clamp((t - t0) / 1.2), 560); ctx.stroke(); ctx.restore();
   [['gbr_law', 'britain', '1807', 380], ['usa_law', 'united', '1808', 760], ['bra_law', 'eighty', '1888', 1500]].forEach(([nm, w, yr, x]) => { const k = pop(t - T(15, w) + 0.1); person(ctx, nm, x, 520, 220, { k }); styledText(ctx, yr, x, 640, 70, { k, font: 'Playfair Display', fill: '#2A1A10', stroke: 'rgba(255,255,255,0.4)', shadow: 0 }); });
   chip(ctx, 'BAN', 380, 730, pop(t - T(15, 'banned')), { size: 28 }); chip(ctx, 'BAN', 760, 730, pop(t - T(15, 'later')), { size: 28 });
-  chip(ctx, 'KEPT BUYING THE LONGEST', 1180, 300, win(t, T(15, 'kept'), T(15, 'eighty') + 0.2), { size: 28, stroke: '#009C3B' });
+  chip(ctx, 'CUBA KEPT BUYING UNTIL 1867', 1250, 225, win(t, T(15, 'cuba') - 0.1, T(15, 'eighty') + 0.4), { size: 30, stroke: '#FF6A5A' });
   chip(ctx, 'LAST IN THE AMERICAS TO END SLAVERY', 1380, 730, pop(t - T(15, 'last')), { size: 28, stroke: '#009C3B' });
 }
 function b16(ctx, t) {   // the gamble: Timothy Meaher bet he could sneak a shipload in under the officers' noses · he did · then Foster burned the ship
