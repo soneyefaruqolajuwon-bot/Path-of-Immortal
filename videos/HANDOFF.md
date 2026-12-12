@@ -42,3 +42,8 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - Voice: vo/take1.mp3 = the real slave-trade take (Dec 12, includes the two fixes); aligner ratios all 0.75–1.5. The Bolivia take uploaded by mistake is kept in vo/wrong_bolivia/. Final out/slave_ships.mp4 4:05, −13.8 LUFS.
 - Script fixed Dec 11: Cuba (not Brazil) kept importing longest (to 1867); ~1M moved south 'from states like Virginia and Maryland… Most of them were sold' (≈2/3 via the trade).
 - Sources: SlaveVoyages (12.5M / 10.7M / 1.8M died / 388,747 to N. America / Brazil ~4.86M; Portugal 5.8M, Britain 3.3M), 1860 census 3.95M, ~1M domestic trade 1810–60 (EJI), São Tomé (settled 1486, top sugar producer 1530s), Clotilda (NMAAHC, NatGeo, AHC 2019).
+
+## Slave trade companion Short (videos/slave-short) — Dec 12, 2026
+- "Only 4 in 100" 61 s, 9:16. 100 silhouettes split across the Atlantic map: USA 4 · Spain's colonies 12 · Caribbean 37 · Brazil 45 · elsewhere 2 (shares of the ~10.7M who survived). Sugar → births vs deaths → ships 1550–1850 → Brazil ~4.9M, 12× the US → 1888.
+- out/slave_short.mp4 + out/slave_short_tiktok.mp4 (−14.5 LUFS). Scene = joan-short helpers + slave-trade-long helpers (flames/schooner/figureSil/flow) + src/story.js; built by `cat`.
+- Gotcha: set_beats.py only rewrites BEATS in render.py if the line ends with "]   # comment" — otherwise frames use the old storyboard clock (first render here was scrambled because of it).
