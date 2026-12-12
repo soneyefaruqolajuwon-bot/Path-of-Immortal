@@ -55,3 +55,8 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - Purchase regions are rough lon/lat polygons (REG) clipped to the 'usa' outline.
 - TLD word tokens keep apostrophes ("didn't", "polk's", "napoleon's").
 - Paired Short: Diomede (not recorded yet); set it as the Related video.
+
+## diomede-short — "Russia and the US Are 2.4 Miles Apart" (Dec 12, 2026)
+- 9:16, 56.3 s, −14.1 LUFS: out/diomede_short.mp4 + out/diomede_short_tiktok.mp4. Companion to america-bought-long (set it as the Related video).
+- Second-person structure: you stand on Little Diomede (horizon view), top-down islands map for the treaty and Date Line, then walk to Tuesday.
+- scene.js = slave-short scene.js lines 1–12 + src/story.js + slave-short scene.js lines 171–189. alaskaPath() = GEO.usa[1].
