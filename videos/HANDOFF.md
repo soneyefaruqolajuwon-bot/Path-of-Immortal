@@ -47,3 +47,11 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - "Only 4 in 100" 61 s, 9:16. 100 silhouettes split across the Atlantic map: USA 4 · Spain's colonies 12 · Caribbean 37 · Brazil 45 · elsewhere 2 (shares of the ~10.7M who survived). Sugar → births vs deaths → ships 1550–1850 → Brazil ~4.9M, 12× the US → 1888.
 - out/slave_short.mp4 + out/slave_short_tiktok.mp4 (−14.5 LUFS). Scene = joan-short helpers + slave-trade-long helpers (flames/schooner/figureSil/flow) + src/story.js; built by `cat`.
 - Gotcha: set_beats.py only rewrites BEATS in render.py if the line ends with "]   # comment" — otherwise frames use the old storyboard clock (first render here was scrambled because of it).
+
+## america-bought-long — "How Did America Buy Half Its Land?" (Dec 12, 2026)
+- 16:9, 9:01 (540.9 s), −14.0 LUFS, out/america_bought.mp4; thumbnail out/thumbnail.png (tools/thumb.py).
+- 36 beats; src/scene.js = /tmp/scene_head.js (bolivia-lost scene.js lines 1–148) + joan-short scene.js lines 35–41 (castle/poleFlag2) + src/story.js.
+- Through-line: land meter + total paid (top right), steps 23→25→40→41→57% and $15M→$55.45M (meter()/MSTEPS in story.js).
+- Purchase regions are rough lon/lat polygons (REG) clipped to the 'usa' outline.
+- TLD word tokens keep apostrophes ("didn't", "polk's", "napoleon's").
+- Paired Short: Diomede (not recorded yet); set it as the Related video.
