@@ -60,3 +60,4 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - 9:16, 56.3 s, −14.1 LUFS: out/diomede_short.mp4 + out/diomede_short_tiktok.mp4. Companion to america-bought-long (set it as the Related video).
 - Second-person structure: you stand on Little Diomede (horizon view), top-down islands map for the treaty and Date Line, then walk to Tuesday.
 - scene.js = slave-short scene.js lines 1–12 + src/story.js + slave-short scene.js lines 171–189. alaskaPath() = GEO.usa[1].
+- Dec 12: added 3 user-supplied public-domain documents (assets/doc_*.jpg, docPhoto()): Louisiana handover 1804 (B11), Alaska $7.2M check (B32), 1868 transfer report (B33). build_html now also bundles assets/*.jpg.

@@ -59,6 +59,17 @@ function cutFade(ctx, t, times) { for (const tc of times) { const d = t - tc; if
 function figure(ctx, x, y, h, col = '#1A1410', o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(h / 200, h / 200); if (o.flip) ctx.scale(-1, 1); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, -170, 22, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(-30, -142); ctx.quadraticCurveTo(-40, -70, -26, 0); ctx.lineTo(26, 0); ctx.quadraticCurveTo(40, -70, 30, -142); ctx.closePath(); ctx.fill(); if (o.hat) { ctx.fillRect(-34, -192, 68, 8); ctx.beginPath(); ctx.arc(0, -192, 22, Math.PI, 0); ctx.fill(); } ctx.restore(); }
 function gunSmoke(ctx, x, y, t, t0) { const e = t - t0; if (e < 0 || e > 1.6) return; ctx.save(); for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.7 * (1 - e / 1.6); ctx.fillStyle = '#E8E4DC'; ctx.beginPath(); ctx.arc(x + i * 18 * e * 4, y - i * 6 - e * 30, 20 + e * 40, 0, 7); ctx.fill(); } ctx.restore(); }
 
+function desk(ctx) { const g = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1200); g.addColorStop(0, '#5A4230'); g.addColorStop(1, '#22160E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(NOISE, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function docPhoto(ctx, name, t, t0, dur, o = {}) {   // a real archive document (user-supplied, public domain) on a desk, slow push-in toward a focus point
+  const im = IMG[name]; if (!im) return; desk(ctx); const u = clamp((t - t0) / dur), k = pop(t - t0 + 0.15);
+  const fit = Math.min((o.maxW || 1500) / im.width, (o.maxH || 900) / im.height), z = fit * lerp(1, o.zoom || 1.25, easeIO(u)) * (0.92 + 0.08 * k);
+  const [fx, fy] = o.focus || [0.5, 0.5], cx = W / 2 - (fx - 0.5) * im.width * (z - fit), cy = (o.cy || H / 2) - (fy - 0.5) * im.height * (z - fit);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate((o.rot ?? -1.5) * Math.PI / 180); ctx.globalAlpha = clamp(k * 1.4); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  ctx.fillStyle = '#EFE6CF'; ctx.fillRect(-im.width * z / 2, -im.height * z / 2, im.width * z, im.height * z); ctx.shadowColor = 'transparent'; ctx.drawImage(im, -im.width * z / 2, -im.height * z / 2, im.width * z, im.height * z); ctx.restore();
+  if (o.label) chip(ctx, o.label, W / 2, 80, pop(t - t0 - 0.25), { size: 30, stroke: GOLD });
+  const v = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
 // ---------------------------------------------------------------- the land meter (top right) and the running bill
 function stepVal(t, steps) { let v = steps[0][1]; for (let i = 1; i < steps.length; i++) { const [tt, val] = steps[i]; if (t >= tt) v = lerp(steps[i - 1][1] === undefined ? v : v, val, easeIO(clamp((t - tt) / 1.3))); } return v; }
 let MSTEPS = null, PSTEPS = null;
@@ -174,7 +185,9 @@ function b10(ctx, t) {   // Jefferson thought the Constitution didn't allow buyi
   if (t > T(10, 'senate') - 0.1) stamp(ctx, 'SENATE: APPROVED · OCT 1803', 780, 540, t, T(10, 'approved'), { size: 58, color: '#2E8B3A', rot: -10 });
 }
 function b11(ctx, t) {   // nearly doubled in size · 15 states · meter jumps to 23% · "Let the land rejoice, for you have bought Louisiana for a song"
-  const t0 = BS(11), tq = T(11, 'one', 1); usMap(ctx, CONUS, t, { dim: 0.1 });
+  const t0 = BS(11), tq = T(11, 'one', 1);
+  if (t < T(11, 'nearly') - 0.12) { docPhoto(ctx, 'doc_louisiana', t, t0 - 0.1, 2.0, { maxW: 900, maxH: 980, zoom: 1.45, focus: [0.55, 0.78], rot: 1.5, label: 'REAL DOCUMENT · LOUISIANA HANDOVER, 1804' }); meter(ctx, t); return; }
+  usMap(ctx, CONUS, t, { dim: 0.1 });
   const k2 = clamp((t - T(11, 'doubled')) / 0.8); region(ctx, CONUS, 'louisiana', 1);
   if (t > T(11, 'doubled') - 0.3) styledText(ctx, '×2', 420, 460, 160, { k: pop(t - T(11, 'doubled')), fill: GOLD, stroke: C.goldDark, rot: -4 });
   if (t > T(11, 'fifteen') - 0.2) chip(ctx, 'ALL OR PART OF 15 STATES', W / 2, 170, pop(t - T(11, 'fifteen')), { size: 38, stroke: ORANGE });
@@ -362,7 +375,8 @@ function b31(ctx, t) {   // why Russia hurried: lost the Crimean War to Britain 
 }
 function b32(ctx, t) {   // $7.2M, about 2 cents an acre, more than twice the size of Texas · people laughed: "Seward's Folly"
   const t0 = BS(32), tb = T(32, 'back');
-  if (t < tb - 0.15) { const c = cam(-125, 52, 10, 560); usMap(ctx, c, t, { dim: 0.1 }); region(ctx, c, 'alaska', 1); odometer(ctx, t, T(32, 'seven') - 0.2, 1.0, 0, 7.2e6, v => '$' + fmt(Math.round(v / 1e5) * 1e5), W / 2, 160, 110, { rot: -2 }); tagPrice(ctx, 1460, 420, '~2¢ AN ACRE', pop(t - T(32, 'cents')), -6, 54);
+  if (t < T(32, 'more') - 0.12) { docPhoto(ctx, 'doc_check', t, t0, 4.6, { maxW: 1400, maxH: 660, zoom: 1.12, focus: [0.4, 0.45], cy: 470, label: 'THE REAL CHECK · U.S. TREASURY, AUGUST 1868' }); odometer(ctx, t, T(32, 'seven') - 0.2, 1.0, 0, 7.2e6, v => '$' + fmt(Math.round(v / 1e5) * 1e5), W / 2, 860, 90, { rot: -2 }); tagPrice(ctx, 1560, 820, '~2¢ AN ACRE', pop(t - T(32, 'cents')), -6, 50); }
+  else if (t < tb - 0.15) { const c = cam(-125, 52, 10, 560); usMap(ctx, c, t, { dim: 0.1 }); region(ctx, c, 'alaska', 1); odometer(ctx, t, T(32, 'seven') - 0.2, 1.0, 0, 7.2e6, v => '$' + fmt(Math.round(v / 1e5) * 1e5), W / 2, 160, 110, { rot: -2 }); tagPrice(ctx, 1460, 420, '~2¢ AN ACRE', pop(t - T(32, 'cents')), -6, 54);
     if (t > T(32, 'twice') - 0.2) { usClip(ctx, c, () => {}); const [ax, ay] = P(c, -125, 46); region(ctx, c, 'texas', 0); ctx.save(); const k = pop(t - T(32, 'twice')); ctx.globalAlpha = 0.9; chip(ctx, 'MORE THAN 2× THE SIZE OF TEXAS', ax + 200, ay + 180, k, { size: 44, stroke: GREEN }); ctx.restore(); } }
   else { cutWorld(ctx, 1, 'parchment', t); ctx.save(); const k = pop(t - tb + 0.1); ctx.translate(W / 2, 520); ctx.rotate(-0.04); ctx.scale(k, k); ctx.fillStyle = '#F2EBDA'; ctx.strokeStyle = '#333'; ctx.lineWidth = 6; ctx.fillRect(-520, -330, 1040, 660); ctx.strokeRect(-520, -330, 1040, 660); setFont(ctx, 'Playfair Display', 54); ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.fillText('THE DAILY GAZETTE · 1867', 0, -250); ctx.fillRect(-470, -220, 940, 6);
       setFont(ctx, 'Anton', 120); ctx.fillText("SEWARD'S FOLLY", 0, -60); setFont(ctx, CAPTION.font, 40); ctx.fillText('$7.2 MILLION FOR A BOX OF ICE?', 0, 30); ctx.fillStyle = '#BBB'; for (let i = 0; i < 5; i++) ctx.fillRect(-470, 90 + i * 40, 440, 10), ctx.fillRect(30, 90 + i * 40, 440, 10); ctx.restore();
@@ -370,7 +384,7 @@ function b32(ctx, t) {   // $7.2M, about 2 cents an acre, more than twice the si
   meter(ctx, t);
 }
 function b33(ctx, t) {   // October, Sitka: soldiers line up · the Russian flag comes down… and gets stuck · three men free it · US flag up, cannons fire
-  const t0 = BS(33); let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9AB4CC'); g.addColorStop(0.62, '#D8E2EA'); g.addColorStop(0.62, '#6A7A5A'); g.addColorStop(1, '#4A5A3A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const t0 = BS(33); if (t < T(33, 'sitka') - 0.12) { docPhoto(ctx, 'doc_alaska', t, t0, 1.9, { maxW: 900, maxH: 1000, zoom: 1.5, focus: [0.5, 0.22], rot: -1, label: 'REAL DOCUMENT · ALASKA TRANSFER REPORT, 1868' }); meter(ctx, t); return; } let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9AB4CC'); g.addColorStop(0.62, '#D8E2EA'); g.addColorStop(0.62, '#6A7A5A'); g.addColorStop(1, '#4A5A3A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#5A6E84'; ctx.beginPath(); ctx.moveTo(0, 670); ctx.lineTo(300, 420); ctx.lineTo(560, 600); ctx.lineTo(820, 380); ctx.lineTo(1150, 640); ctx.lineTo(1480, 430); ctx.lineTo(W, 620); ctx.lineTo(W, 670); ctx.fill();
   dateCard(ctx, 'SITKA · OCTOBER 18, 1867', 760, 110, pop(t - t0 - 0.05), 70);
   for (let i = 0; i < 7; i++) { figure(ctx, 200 + i * 70, 900, 150, '#2A3550'); figure(ctx, 1260 + i * 70, 900, 150, '#22306E'); }
@@ -412,7 +426,7 @@ function scene(ctx, t) {
   const S = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33, b34, b35, b36];
   let i = 35; for (let j = 1; j < 36; j++) if (t < BS(j + 1)) { i = j - 1; break; } S[i](ctx, t);
   const cuts = []; for (let j = 2; j <= 36; j++) if (![2, 11, 15, 17, 19, 24, 30].includes(j)) cuts.push(BS(j));
-  [[4, 'piece'], [5, 'jefferson', 1], [13, 'spain'], [13, 'adams', 1], [20, 'mexico', 2], [21, 'polk\'s'], [22, 'polk'], [27, 'the', 2], [29, 'march'], [32, 'back'], [36, 'and', 0]].forEach(([b, w, n]) => cuts.push(T(b, w, n || 0) - 0.15));
+  [[4, 'piece'], [5, 'jefferson', 1], [13, 'spain'], [13, 'adams', 1], [20, 'mexico', 2], [21, 'polk\'s'], [22, 'polk'], [27, 'the', 2], [29, 'march'], [32, 'back'], [36, 'and', 0], [11, 'nearly'], [32, 'more'], [33, 'sitka']].forEach(([b, w, n]) => cuts.push(T(b, w, n || 0) - 0.15));
   cutFade(ctx, t, cuts);
   if (t > END) { const kc = clamp((t - END) / 0.4); dim(ctx, 0.9 * kc); if (t > END + 0.4) darkBg(ctx, '#07090D', '#111820');
     title(ctx, 'HOW DID AMERICA BUY HALF ITS LAND?', 300, pop(t - END - 0.05), 74); chip(ctx, 'SUBSCRIBE · EVERY BORDER HAS A STORY', W / 2, 780, pop(t - END - 0.6), { size: 34 }); atlasSeal(ctx, W / 2, 130, pop(t - END - 0.8)); }

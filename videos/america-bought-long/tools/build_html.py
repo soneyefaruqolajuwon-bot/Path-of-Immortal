@@ -9,6 +9,7 @@ def b64(path):
 
 assets = {os.path.splitext(os.path.basename(f))[0]: "data:image/svg+xml;base64," + b64(f)
           for f in sorted(glob.glob(os.path.join(R, "assets", "*.svg")))}
+assets.update({os.path.splitext(os.path.basename(f))[0]: "data:image/jpeg;base64," + b64(f) for f in sorted(glob.glob(os.path.join(R, "assets", "*.jpg")))})
 fonts = "".join(
     f'@font-face{{font-family:"{fam}";font-weight:800;src:url(data:font/woff2;base64,{b64(os.path.join(R, "assets", "fonts", fn))}) format("woff2")}}'
     for fam, fn in (("Montserrat", "montserrat-latin-800-normal.woff2"), ("Playfair Display", "playfair-display-latin-800-normal.woff2"), ("Anton", "anton-latin-400-normal.woff2")))
