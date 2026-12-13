@@ -61,3 +61,9 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - Second-person structure: you stand on Little Diomede (horizon view), top-down islands map for the treaty and Date Line, then walk to Tuesday.
 - scene.js = slave-short scene.js lines 1–12 + src/story.js + slave-short scene.js lines 171–189. alaskaPath() = GEO.usa[1].
 - Dec 12: added 3 user-supplied public-domain documents (assets/doc_*.jpg, docPhoto()): Louisiana handover 1804 (B11), Alaska $7.2M check (B32), 1868 transfer report (B33). build_html now also bundles assets/*.jpg.
+
+## continents-short — "How Many Continents Are There?" (Dec 13, 2026)
+- 9:16, 63.0 s, −13.6 LUFS (mix came out at −15.1; +1.1 dB with a limiter afterwards): out/continents_short.mp4 + _tiktok.mp4.
+- One morning, five classrooms (teachers in flag capes: tools/make_assets.py → t_usa/t_mex/t_esp/t_rus/coubertin) → the rule → 1913 flag → callback to the Mexico board.
+- Continents are painted by rough lon/lat polygons (CONT) clipped to the 'wide' land. The Olympic rings logo is NOT drawn (trademark): the flag shows five labeled continent badges instead.
+- Aligner gotcha: "Just mountains… and a line" has no real pause, so the "…" split shifted beat 05/06. Fixed by writing a comma in tools/script.txt (the tagged script is unchanged).
