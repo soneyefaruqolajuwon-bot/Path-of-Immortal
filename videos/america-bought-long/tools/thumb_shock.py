@@ -53,7 +53,7 @@ def tag(x, y, txt, size, rot=-8, fill=(255, 236, 120)):
     td.text((ox + 48 * S, oy + h / 2), txt, font=f, fill=(25, 60, 25), anchor='lm')
     t = t.rotate(rot, resample=Image.BICUBIC, expand=True); sh2 = Image.new('RGBA', t.size, (0, 0, 0, 0)); sh2.putalpha(t.getchannel('A').point(lambda v: int(v * 0.5)))
     img.alpha_composite(sh2, (int(x - t.width / 2 + 6 * S), int(y - t.height / 2 + 8 * S))); img.alpha_composite(t, (int(x - t.width / 2), int(y - t.height / 2)))
-tag(*P(-99, 42.5), '$15M', 54, -8); tag(*P(-117.5, 37.6), '$15M', 50, 7); tag(PA(-150, 62)[0] - 40 * S, PA(-150, 62)[1] + 150 * S, 'SOLD: $7.2M', 44, -6)
+tag(*P(-99, 42.5), '$15M', 54, -8); tag(*P(-117.5, 37.6), '$15M', 50, 7); tag(880 * S, 215 * S, 'SOLD: $7.2M', 40, -6)
 # character
 ch = Image.open('/tmp/rus_shock.png').convert('RGBA'); s = 660 * S / ch.height; ch = ch.resize((int(ch.width * s), int(ch.height * s)), Image.LANCZOS)
 cs = Image.new('RGBA', ch.size, (0, 0, 0, 0)); cs.putalpha(ch.getchannel('A').filter(ImageFilter.GaussianBlur(10 * S)).point(lambda v: int(v * 0.55)))
