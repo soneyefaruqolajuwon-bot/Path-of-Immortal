@@ -73,3 +73,8 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - New Shorts rule from channel data (Dec 14): the first line IS the surprise (Loophole/North Korea Short 73.5% stayed vs 49–52% for slow scene/belief openers). Hook text is on screen from frame 0.
 - Voice split with align_pauses.py; needed "So today…" and "steps, so" punctuation in script.txt to cut on the right pauses.
 - whisky-short already existed (rendered, posting status unknown): don't pitch the Whisky War again.
+
+## kuril-short — "Russia and Japan Never Made Peace" (Dec 14, 2026)
+- 9:16, 46.4 s, −14.0 LUFS: out/kuril_short.mp4 + out/kuril_short_tiktok.mp4. All on the map (Baarle lesson). Date-stamp calendar device carries 1945.
+- Map data: tools/build_geo.cjs builds src/geo_data.js from npm world-atlas (Natural Earth 10m) — Natural Earth's S3 isn't reachable from the sandbox, npm is. Install with `npm i world-atlas@2 topojson-client` in /tmp/geo and run with NODE_PATH=/tmp/geo/node_modules.
+- Baarle Short data (Dec 14): 59.8% stayed, 0:29 avg of 63 s — mid sagged on non-map scenes + back-to-back history; rule added to CLAUDE.md.
