@@ -67,3 +67,9 @@ Voice: ElevenLabs Jon, 1.2x via `tools/align_vo.py`. Build: `tools/build_html.py
 - One morning, five classrooms (teachers in flag capes: tools/make_assets.py → t_usa/t_mex/t_esp/t_rus/coubertin) → the rule → 1913 flag → callback to the Mexico board.
 - Continents are painted by rough lon/lat polygons (CONT) clipped to the 'wide' land. The Olympic rings logo is NOT drawn (trademark): the flag shows five labeled continent badges instead.
 - Aligner gotcha: "Just mountains… and a line" has no real pause, so the "…" split shifted beat 05/06. Fixed by writing a comma in tools/script.txt (the tagged script is unchanged).
+
+## baarle-short — "Your Front Door Picks Your Country" (Dec 14, 2026)
+- 9:16, 62.9 s, −14.1 LUFS: out/baarle_short.mp4 + out/baarle_short_tiktok.mp4. Built from the diomede-short tools; scene.js = src/_head_part.js + src/story.js + src/_tail_part.js (build_html.py concatenates).
+- New Shorts rule from channel data (Dec 14): the first line IS the surprise (Loophole/North Korea Short 73.5% stayed vs 49–52% for slow scene/belief openers). Hook text is on screen from frame 0.
+- Voice split with align_pauses.py; needed "So today…" and "steps, so" punctuation in script.txt to cut on the right pauses.
+- whisky-short already existed (rendered, posting status unknown): don't pitch the Whisky War again.
